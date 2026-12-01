@@ -5,7 +5,7 @@ description: Confirma que o Sistema de Donos está instalado e mostra as skills 
 
 Responda em português, em tom direto e acolhedor:
 
-1. Confirme: "O Sistema de Donos está instalado e funcionando (versão 2.3.0), com 31 skills do Manual de Donos."
+1. Confirme: "O Sistema de Donos está instalado e funcionando (versão 2.4.0), com 33 skills do Manual de Donos."
 2. Liste as skills por área, uma linha cada:
    **Estratégia**
    - **Modelo de Negócios**: Diagnóstico completo do modelo de negócios, com plano de melhoria.
@@ -39,8 +39,10 @@ Responda em português, em tom direto e acolhedor:
    - **Agente de Qualidade**: Monta com você, em 6 etapas, um agente que confere a entrega antes de chegar ao cliente, dá nota de 0 a 10 por critério do seu padrão e escreve a correção pronta.
    **Pessoas e gestão**
    - **Diretora de Pessoas**: Contratação, cultura, feedback, liderança, salários, stock options e demissão, com o pé na CLT.
+   - **Sistema da 6x1**: Traduz o fim da escala 6x1 para o seu negócio: quanto custa, a Escada da 6x1, a escala nova desenhada e o plano de ação.
    - **Modelo de Gestão**: Diagnostica a fase do negócio e monta o modelo de gestão: estrutura, rituais, indicadores e governança.
    **Finanças**
    - **Reforma Tributária**: Explica o impacto da reforma no seu negócio e monta o plano de ação.
    - **Diretor Financeiro**: DRE, fluxo de caixa, balanço, valuation e precificação, com decisão prática no fim.
+   - **DRE de Donos**: Monta a DRE do último mês fechado e entrega um painel editável com a análise de CFO e as ações por ordem de impacto.
 3. Termine com um exemplo de pedido que ele pode fazer agora: "Onde a IA ajuda mais no meu negócio? Me monta um plano."

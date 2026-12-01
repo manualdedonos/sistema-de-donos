@@ -1,0 +1,390 @@
+{
+ "negocio": {
+  "nome": "IA de Donos",
+  "segmento": "Serviços B2B: implementação de IA para PMEs",
+  "cidade_uf": "São Paulo, SP",
+  "regime_tributario": "presumido",
+  "funcionamento": "seg a sex, 9h às 18h, suporte no sábado de manhã"
+ },
+ "equipe": {
+  "grupos": [
+   {
+    "id": "consultores",
+    "nome": "Consultores de implementação",
+    "funcao": "Implementam IA nos clientes",
+    "n": 9,
+    "salario_medio": 8500,
+    "horas_semanais_atuais": 44,
+    "escala_atual": "5x2",
+    "comissionistas": 0,
+    "comissao_media_mensal": 0,
+    "horas_extras_mes": 36
+   },
+   {
+    "id": "comercial",
+    "nome": "Comercial",
+    "funcao": "SDRs e closers, comissionados",
+    "n": 5,
+    "salario_medio": 3800,
+    "horas_semanais_atuais": 44,
+    "escala_atual": "5x2",
+    "comissionistas": 5,
+    "comissao_media_mensal": 3200,
+    "horas_extras_mes": 0
+   },
+   {
+    "id": "suporte",
+    "nome": "Suporte e sucesso do cliente",
+    "funcao": "WhatsApp e portal, plantão no sábado",
+    "n": 4,
+    "salario_medio": 5000,
+    "horas_semanais_atuais": 44,
+    "escala_atual": "6x1",
+    "comissionistas": 0,
+    "comissao_media_mensal": 0,
+    "horas_extras_mes": 16
+   },
+   {
+    "id": "backoffice",
+    "nome": "Administrativo, financeiro e RH",
+    "funcao": "Backoffice",
+    "n": 2,
+    "salario_medio": 6000,
+    "horas_semanais_atuais": 44,
+    "escala_atual": "5x2",
+    "comissionistas": 0,
+    "comissao_media_mensal": 0,
+    "horas_extras_mes": 0
+   }
+  ],
+  "fora_da_regra": [
+   {
+    "quem": "Gerente de operações",
+    "n": 1,
+    "motivo": "cargo de confiança: fora da hora extra, mas tem as 2 folgas.",
+    "tem_2_folgas": true
+   },
+   {
+    "quem": "Desenvolvedores PJ",
+    "n": 2,
+    "motivo": "fora da CLT só se forem PJ de verdade. Horário fixo, e-mail da empresa e exclusividade são indício de vínculo.",
+    "tem_2_folgas": false
+   },
+   {
+    "quem": "Estagiários",
+    "n": 2,
+    "motivo": "lei do estágio, 30h por semana, fora da CLT.",
+    "tem_2_folgas": false
+   },
+   {
+    "quem": "Sócios",
+    "n": 3,
+    "motivo": "pró-labore, fora da regra.",
+    "tem_2_folgas": false
+   }
+  ]
+ },
+ "financeiro": {
+  "faturamento_mensal": 1000000,
+  "margem_liquida_pct": 40,
+  "fator_encargos": null
+ },
+ "estrategia": {
+  "resumo_em_uma_frase": "Tirar o suporte da 6x1 com rodízio no sábado e um agente de IA no WhatsApp, cortar 16 horas de reunião por semana e passar todo mundo para 4 dias de 8h30 e 1 de 8h. Sem contratar ninguém, a folha sobe cerca de R$ 10 mil por mês e a margem fica em 39%.",
+  "escala_recomendada": "Dez/26: consultores, comercial e backoffice de segunda a quinta das 9h às 18h30 e sexta das 9h às 18h (42h). Suporte em 2 duplas que revezam o sábado das 9h às 13h, com folga na sexta da semana do sábado. Dez/27: todos de segunda a sexta, das 9h às 18h.",
+  "escada": {
+   "42": {
+    "hora_morta": {
+     "pct": 40,
+     "como": "A reunião de status de segunda (1h com 9 consultores) vira painel no Claude e a daily cai de 30 para 15 minutos."
+    },
+    "escala": {
+     "pct": 30,
+     "como": "Todos em 4 dias de 8h30 e 1 de 8h. Suporte sai da 6x1: 2 duplas revezam o sábado e folgam na sexta."
+    },
+    "ferramenta": {
+     "pct": 30,
+     "tipo": "ia",
+     "custo_mensal": 3000,
+     "como": "Agente de IA no WhatsApp para o 1º nível (70% do sábado) e relatório semanal ao cliente montado pelo Claude."
+    },
+    "contratar": {
+     "pct": 0,
+     "como": "Não precisa."
+    }
+   },
+   "40": {
+    "hora_morta": {
+     "pct": 30,
+     "como": "Mesmo corte de reuniões, mais o fim do relatório manual."
+    },
+    "escala": {
+     "pct": 30,
+     "como": "Todos de segunda a sexta, 8h por dia. Suporte mantém o rodízio do sábado de manhã."
+    },
+    "ferramenta": {
+     "pct": 40,
+     "tipo": "ia",
+     "custo_mensal": 4500,
+     "como": "Agente de IA atende o 1º nível a semana toda e documenta os projetos dos consultores."
+    },
+    "contratar": {
+     "pct": 0,
+     "como": "Não precisa, se a IA entregar as 32h."
+    }
+   }
+  }
+ },
+ "escala": {
+  "grades": [
+   {
+    "fase": 42,
+    "titulo": "Semana-modelo a partir de 16/12/2026.",
+    "observacoes": "As 2 duplas do suporte trocam a cada semana: cada pessoa faz o sábado a cada 2 semanas. Dias acima de 8h só valem com acordo individual escrito de compensação semanal.",
+    "linhas": [
+     {
+      "grupo": "Consultores de implementação",
+      "pessoas": 9,
+      "dias": [
+       "09:00-18:30",
+       "09:00-18:30",
+       "09:00-18:30",
+       "09:00-18:30",
+       "09:00-18:00",
+       "folga",
+       "folga"
+      ]
+     },
+     {
+      "grupo": "Comercial",
+      "pessoas": 5,
+      "dias": [
+       "09:00-18:30",
+       "09:00-18:30",
+       "09:00-18:30",
+       "09:00-18:30",
+       "09:00-18:00",
+       "folga",
+       "folga"
+      ]
+     },
+     {
+      "grupo": "Suporte · dupla do sábado",
+      "pessoas": 2,
+      "dias": [
+       "09:00-18:30",
+       "09:00-18:30",
+       "09:00-18:30",
+       "09:00-18:30",
+       "folga",
+       "09:00-13:00",
+       "folga"
+      ],
+      "nota": "folga na sexta"
+     },
+     {
+      "grupo": "Suporte · dupla da semana",
+      "pessoas": 2,
+      "dias": [
+       "09:00-18:30",
+       "09:00-18:30",
+       "09:00-18:30",
+       "09:00-18:30",
+       "09:00-18:00",
+       "folga",
+       "folga"
+      ]
+     },
+     {
+      "grupo": "Administrativo, financeiro e RH",
+      "pessoas": 2,
+      "dias": [
+       "09:00-18:30",
+       "09:00-18:30",
+       "09:00-18:30",
+       "09:00-18:30",
+       "09:00-18:00",
+       "folga",
+       "folga"
+      ]
+     }
+    ]
+   },
+   {
+    "fase": 40,
+    "titulo": "Semana-modelo a partir de 16/12/2027.",
+    "observacoes": "O sábado de manhã continua em rodízio entre as 2 duplas do suporte, com o agente de IA na linha de frente.",
+    "linhas": [
+     {
+      "grupo": "Consultores de implementação",
+      "pessoas": 9,
+      "dias": [
+       "09:00-18:00",
+       "09:00-18:00",
+       "09:00-18:00",
+       "09:00-18:00",
+       "09:00-18:00",
+       "folga",
+       "folga"
+      ]
+     },
+     {
+      "grupo": "Comercial",
+      "pessoas": 5,
+      "dias": [
+       "09:00-18:00",
+       "09:00-18:00",
+       "09:00-18:00",
+       "09:00-18:00",
+       "09:00-18:00",
+       "folga",
+       "folga"
+      ]
+     },
+     {
+      "grupo": "Suporte · dupla do sábado",
+      "pessoas": 2,
+      "dias": [
+       "09:00-18:00",
+       "09:00-18:00",
+       "09:00-18:00",
+       "09:00-18:00",
+       "folga",
+       "09:00-13:00",
+       "folga"
+      ],
+      "nota": "folga na sexta"
+     },
+     {
+      "grupo": "Suporte · dupla da semana",
+      "pessoas": 2,
+      "dias": [
+       "09:00-18:00",
+       "09:00-18:00",
+       "09:00-18:00",
+       "09:00-18:00",
+       "09:00-18:00",
+       "folga",
+       "folga"
+      ]
+     },
+     {
+      "grupo": "Administrativo, financeiro e RH",
+      "pessoas": 2,
+      "dias": [
+       "09:00-18:00",
+       "09:00-18:00",
+       "09:00-18:00",
+       "09:00-18:00",
+       "09:00-18:00",
+       "folga",
+       "folga"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "textos": {
+  "diagnostico": [
+   "A IA de Donos tem <b>20 pessoas com jornada controlada</b>. 16 já trabalham em 5x2, mas com 44h, porque o sábado é compensado durante a semana. Para elas o problema não é folga, é hora: 2 horas a menos por semana em dezembro de 2026 e 4 em dezembro de 2027. São 40h por semana agora e 80h depois, o equivalente a 1 e depois 2 pessoas.",
+   "O ponto crítico é o <b>suporte</b>: 4 pessoas em 6x1 por causa do plantão de sábado. A partir de 16/12/2026 elas têm 2 folgas. Como 70% do que chega no sábado é dúvida de 1º nível, um agente de IA no WhatsApp resolve a maior parte e o plantão humano vira um rodízio de 2 pessoas.",
+   "O que mais pesa no bolso não são as horas, é a <b>comissão</b>. A folga paga (DSR) dos 5 do comercial passa de 4 para 8 dias no mês: quase R$ 6 mil por mês a mais com encargos, sem ninguém trabalhar 1 minuto a mais.",
+   "Com 40% de margem, a 6x1 não ameaça o resultado. Ameaça a entrega: o risco é perder 80 horas de trabalho por semana sem perceber. Por isso a escada começa cortando reunião e colocando IA, não contratando."
+  ],
+  "o_que_nao_pode": [
+   "Dividir 42h por 5 dias (8h24 todo dia): os 24 minutos viram hora extra. Use 4 dias de 8h30 e 1 de 8h, com acordo escrito.",
+   "Usar a 2ª folga do suporte para compensar o sábado ou qualquer hora a mais.",
+   "Reduzir salário ou comissão por causa das horas a menos.",
+   "Cobrir a falta de gente com mais PJ. Os 2 desenvolvedores PJ já têm indício de vínculo."
+  ],
+  "riscos": [
+   {
+    "nivel": "critico",
+    "titulo": "Desenvolvedores PJ com cara de CLT",
+    "texto": "Horário fixo, e-mail da empresa e exclusividade. Com o Tema 1389 do STF, os processos de vínculo voltaram a andar. O passivo é maior que toda a conta da 6x1."
+   },
+   {
+    "nivel": "alto",
+    "titulo": "Folga paga da comissão",
+    "texto": "Quase R$ 6 mil por mês a mais com encargos. Vale avaliar com o contador transformar parte da comissão em prêmio por meta, sem ninguém perder renda."
+   },
+   {
+    "nivel": "moderado",
+    "titulo": "Prazo dos projetos",
+    "texto": "80 horas a menos por semana em dez/27 viram prazo estourado se reunião e relatório manual continuarem iguais."
+   },
+   {
+    "nivel": "oportunidade",
+    "titulo": "IA no suporte e no relatório",
+    "texto": "O agente de 1º nível e o relatório automático devolvem 12 horas por semana agora e 32 em dez/27, por R$ 3 mil a R$ 4,5 mil por mês."
+   },
+   {
+    "nivel": "oportunidade",
+    "titulo": "Escala vira marca empregadora",
+    "texto": "2 folgas e 40h numa empresa de IA é argumento para atrair gente boa antes dos concorrentes."
+   }
+  ],
+  "plano": {
+   "agora": [
+    {
+     "acao": "Cortar a reunião de status de segunda e trocar por painel no Claude",
+     "quem": "Gerente de operações"
+    },
+    {
+     "acao": "Montar o agente de IA de 1º nível no WhatsApp (Manual de IA Nº 32)",
+     "quem": "Suporte"
+    },
+    {
+     "acao": "Levar o caso dos 2 desenvolvedores PJ ao advogado",
+     "quem": "Sócios"
+    }
+   ],
+   "ate_dez_2026": [
+    {
+     "acao": "Assinar acordo individual de compensação semanal (4 × 8h30 + 1 × 8h) com cada pessoa",
+     "quando": "até 10/12"
+    },
+    {
+     "acao": "Publicar a escala do suporte em duplas, com o sábado em rodízio",
+     "quando": "até 10/12"
+    },
+    {
+     "acao": "Ajustar ponto e folha: divisor 210 e folga paga da comissão por 8 dias",
+     "quem": "Contador"
+    },
+    {
+     "acao": "Comunicar o time por escrito",
+     "quando": "até 10/12"
+    }
+   ],
+   "ate_dez_2027": [
+    {
+     "acao": "Passar todos para 5 dias de 8h (40h)"
+    },
+    {
+     "acao": "Automatizar o relatório semanal ao cliente"
+    },
+    {
+     "acao": "Revisar a política de comissão com o contador"
+    }
+   ],
+   "monitorar": [
+    "PL 1838 (regras de DSR e hora extra)",
+    "Convenção do Sindpd SP",
+    "Horas entregues por consultor por semana"
+   ]
+  },
+  "pontos_a_confirmar": [
+   "Se a convenção do Sindpd SP tem cláusula de jornada que cai em 16/12/2026.",
+   "O fator de encargos real com o contador (usamos 1,75).",
+   "Se parte da comissão pode virar prêmio por meta sem reduzir o ganho de ninguém.",
+   "A situação dos 2 desenvolvedores PJ, com o advogado."
+  ],
+  "premissas": [
+   "Hora extra a 50%, com reflexo na folga paga.",
+   "Salários, comissões e horas extras da planilha de teste.",
+   "Custo do agente de IA e do relatório automático: R$ 3.000 por mês em dez/26 e R$ 4.500 em dez/27."
+  ]
+ }
+}

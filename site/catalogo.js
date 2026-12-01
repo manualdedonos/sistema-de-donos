@@ -135,6 +135,12 @@ export const SKILLS = [
     "exemplo": "Me ajuda a montar a DRE do meu negócio."
   },
   {
+    "nome": "DRE de Donos",
+    "area": "Finanças",
+    "paraQue": "Monta a DRE do último mês fechado e entrega um painel editável com a análise de CFO e as ações por ordem de impacto.",
+    "exemplo": "Monta a DRE do meu negócio do mês passado."
+  },
+  {
     "nome": "Criador de Agentes de Vendas",
     "area": "Vendas e marketing",
     "paraQue": "Lê o seu site e monta o prompt de um vendedor automático para o WhatsApp, nos 9 blocos do Manual.",
@@ -151,6 +157,12 @@ export const SKILLS = [
     "area": "Pessoas e gestão",
     "paraQue": "Contratação, cultura, feedback, liderança, salários, stock options e demissão, com o pé na CLT.",
     "exemplo": "Preciso contratar meu primeiro gerente. Como eu faço?"
+  },
+  {
+    "nome": "Sistema da 6x1",
+    "area": "Pessoas e gestão",
+    "paraQue": "Traduz o fim da escala 6x1 para o seu negócio: quanto custa, a Escada da 6x1, a escala nova desenhada e o plano de ação.",
+    "exemplo": "Como fica a escala da minha equipe com o fim da 6x1?"
   },
   {
     "nome": "Modelo de Gestão",

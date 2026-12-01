@@ -1,0 +1,470 @@
+{
+ "negocio": {
+  "nome": "Ressalva",
+  "segmento": "Varejo de moda masculina, 3 lojas em shopping",
+  "cidade_uf": "São Paulo, SP",
+  "regime_tributario": "presumido",
+  "funcionamento": "seg a sáb 10h às 22h, dom 14h às 20h"
+ },
+ "equipe": {
+  "grupos": [
+   {
+    "id": "vendedores",
+    "nome": "Vendedores",
+    "funcao": "5 por loja, comissão de 3% das vendas",
+    "n": 15,
+    "salario_medio": 2150,
+    "horas_semanais_atuais": 44,
+    "escala_atual": "6x1",
+    "comissionistas": 15,
+    "comissao_media_mensal": 1300,
+    "horas_extras_mes": 90
+   },
+   {
+    "id": "caixa",
+    "nome": "Caixa e estoque",
+    "funcao": "1 por loja",
+    "n": 3,
+    "salario_medio": 2300,
+    "horas_semanais_atuais": 44,
+    "escala_atual": "6x1",
+    "comissionistas": 0,
+    "comissao_media_mensal": 0,
+    "horas_extras_mes": 24
+   },
+   {
+    "id": "escritorio",
+    "nome": "Escritório",
+    "funcao": "Compras, financeiro e e-commerce",
+    "n": 3,
+    "salario_medio": 5500,
+    "horas_semanais_atuais": 44,
+    "escala_atual": "5x2",
+    "comissionistas": 0,
+    "comissao_media_mensal": 0,
+    "horas_extras_mes": 0
+   }
+  ],
+  "fora_da_regra": [
+   {
+    "quem": "Gerentes de loja",
+    "n": 3,
+    "motivo": "cargo de confiança com gratificação: fora da hora extra, mas têm as 2 folgas.",
+    "tem_2_folgas": true
+   },
+   {
+    "quem": "Sócios",
+    "n": 2,
+    "motivo": "pró-labore, fora da regra. Um cobre a loja Paulista no sábado à tarde.",
+    "tem_2_folgas": false
+   },
+   {
+    "quem": "Contabilidade e TI",
+    "n": 0,
+    "motivo": "terceirizados por contrato.",
+    "tem_2_folgas": false
+   }
+  ]
+ },
+ "financeiro": {
+  "faturamento_mensal": 833333,
+  "margem_liquida_pct": 10,
+  "fator_encargos": null
+ },
+ "estrategia": {
+  "resumo_em_uma_frase": "Abrir com 1 vendedor nas manhãs fracas, girar a escala em 5 turnos por loja e chamar intermitente só nos sábados de pico. Sem contratar, a folha sobe R$ 8,6 mil por mês e a margem cai de 10% para 9%: quase tudo é a folga paga da comissão.",
+  "escala_recomendada": "Dez/26: 5 turnos de rodízio por loja (abertura, fechamento, meio e 2 que fazem domingo), 4 dias de 8h30 e 1 de 8h, com o domingo girando entre os vendedores. Intermitente nos sábados de pico. Dez/27: turnos de 8h e 1 vendedor em tempo parcial por loja para sexta à noite, sábado e domingo.",
+  "escada": {
+   "42": {
+    "hora_morta": {
+     "pct": 57,
+     "como": "De segunda a quinta, das 10h às 12h, cada loja abre com 1 vendedor em vez de 2. São 2h × 4 dias × 3 lojas."
+    },
+    "escala": {
+     "pct": 29,
+     "como": "5 turnos de rodízio por loja e escritório em 4 dias de 8h30 e 1 de 8h."
+    },
+    "ferramenta": {
+     "pct": 14,
+     "tipo": "intermitente",
+     "como": "1 intermitente por loja, convocado em 2 sábados de pico por mês, das 16h às 22h."
+    },
+    "contratar": {
+     "pct": 0,
+     "como": "Não precisa em 2026."
+    }
+   },
+   "40": {
+    "hora_morta": {
+     "pct": 29,
+     "como": "Mesma abertura com 1 vendedor nas manhãs fracas."
+    },
+    "escala": {
+     "pct": 14,
+     "como": "Escritório em 5 dias de 8h; turnos das lojas em 8h."
+    },
+    "ferramenta": {
+     "pct": 57,
+     "tipo": "parcial",
+     "como": "1 vendedor em tempo parcial por loja: sexta à noite, sábado à tarde e domingo (cerca de 17h por semana)."
+    },
+    "contratar": {
+     "pct": 0,
+     "como": "Não precisa: o parcial cobre o fim de semana."
+    }
+   }
+  }
+ },
+ "escala": {
+  "grades": [
+   {
+    "fase": 42,
+    "titulo": "Semana-modelo de 1 loja a partir de 16/12/2026. Vale para as 3 lojas.",
+    "cobertura_minima": [
+     3,
+     3,
+     3,
+     3,
+     4,
+     5,
+     2
+    ],
+    "observacoes": "O domingo gira: troque a cada semana quem faz os turnos 3 e 4, para cada vendedor ter pelo menos 1 domingo de folga a cada 3 semanas (mulheres: a cada 2). Caixa e escritório não entram na contagem de vendedores. Dias acima de 8h só valem com acordo individual escrito de compensação semanal.",
+    "linhas": [
+     {
+      "grupo": "Vendedor 1 · abre",
+      "pessoas": 1,
+      "dias": [
+       "10:00-19:30",
+       "10:00-19:30",
+       "folga",
+       "10:00-19:30",
+       "10:00-19:30",
+       "10:00-19:00",
+       "folga"
+      ]
+     },
+     {
+      "grupo": "Vendedor 2 · fecha",
+      "pessoas": 1,
+      "dias": [
+       "folga",
+       "12:30-22:00",
+       "12:30-22:00",
+       "12:30-22:00",
+       "12:30-22:00",
+       "13:00-22:00",
+       "folga"
+      ]
+     },
+     {
+      "grupo": "Vendedor 3 · fecha e domingo",
+      "pessoas": 1,
+      "dias": [
+       "12:30-22:00",
+       "12:30-22:00",
+       "folga",
+       "folga",
+       "12:30-22:00",
+       "12:30-22:00",
+       "14:00-20:00"
+      ]
+     },
+     {
+      "grupo": "Vendedor 4 · abre e domingo",
+      "pessoas": 1,
+      "dias": [
+       "10:00-19:30",
+       "folga",
+       "10:00-19:30",
+       "10:00-19:30",
+       "folga",
+       "10:00-19:30",
+       "14:00-20:00"
+      ]
+     },
+     {
+      "grupo": "Vendedor 5 · meio",
+      "pessoas": 1,
+      "dias": [
+       "folga",
+       "11:00-20:30",
+       "11:00-20:30",
+       "11:00-20:30",
+       "11:00-20:30",
+       "11:00-20:00",
+       "folga"
+      ]
+     },
+     {
+      "grupo": "Intermitente · sábados de pico",
+      "pessoas": 1,
+      "dias": [
+       "folga",
+       "folga",
+       "folga",
+       "folga",
+       "folga",
+       "16:00-22:00",
+       "folga"
+      ],
+      "nota": "2 sábados por mês"
+     },
+     {
+      "grupo": "Caixa e estoque",
+      "pessoas": 1,
+      "dias": [
+       "folga",
+       "10:00-19:30",
+       "10:00-19:30",
+       "10:00-19:30",
+       "10:00-19:30",
+       "10:00-19:00",
+       "folga"
+      ],
+      "cobertura": false
+     },
+     {
+      "grupo": "Escritório",
+      "pessoas": 3,
+      "dias": [
+       "09:00-18:30",
+       "09:00-18:30",
+       "09:00-18:30",
+       "09:00-18:30",
+       "09:00-18:00",
+       "folga",
+       "folga"
+      ],
+      "cobertura": false
+     }
+    ]
+   },
+   {
+    "fase": 40,
+    "titulo": "Semana-modelo de 1 loja a partir de 16/12/2027. Vale para as 3 lojas.",
+    "cobertura_minima": [
+     3,
+     3,
+     3,
+     3,
+     4,
+     5,
+     2
+    ],
+    "observacoes": "O vendedor em tempo parcial cobre sexta à noite, sábado e domingo. O domingo continua girando entre os vendedores.",
+    "linhas": [
+     {
+      "grupo": "Vendedor 1 · abre",
+      "pessoas": 1,
+      "dias": [
+       "10:00-19:00",
+       "10:00-19:00",
+       "folga",
+       "10:00-19:00",
+       "10:00-19:00",
+       "10:00-19:00",
+       "folga"
+      ]
+     },
+     {
+      "grupo": "Vendedor 2 · fecha",
+      "pessoas": 1,
+      "dias": [
+       "folga",
+       "13:00-22:00",
+       "13:00-22:00",
+       "13:00-22:00",
+       "13:00-22:00",
+       "13:00-22:00",
+       "folga"
+      ]
+     },
+     {
+      "grupo": "Vendedor 3 · fecha e domingo",
+      "pessoas": 1,
+      "dias": [
+       "13:00-22:00",
+       "13:00-22:00",
+       "folga",
+       "folga",
+       "13:00-22:00",
+       "13:00-22:00",
+       "14:00-20:00"
+      ]
+     },
+     {
+      "grupo": "Vendedor 4 · abre e domingo",
+      "pessoas": 1,
+      "dias": [
+       "10:00-19:00",
+       "folga",
+       "10:00-19:00",
+       "10:00-19:00",
+       "folga",
+       "10:00-19:00",
+       "14:00-20:00"
+      ]
+     },
+     {
+      "grupo": "Vendedor 5 · meio",
+      "pessoas": 1,
+      "dias": [
+       "folga",
+       "11:00-20:00",
+       "11:00-20:00",
+       "11:00-20:00",
+       "11:00-20:00",
+       "11:00-20:00",
+       "folga"
+      ]
+     },
+     {
+      "grupo": "Vendedor parcial · fim de semana",
+      "pessoas": 1,
+      "dias": [
+       "folga",
+       "folga",
+       "folga",
+       "folga",
+       "17:00-22:00",
+       "14:00-22:00",
+       "14:00-20:00"
+      ],
+      "nota": "tempo parcial"
+     },
+     {
+      "grupo": "Caixa e estoque",
+      "pessoas": 1,
+      "dias": [
+       "folga",
+       "10:00-19:00",
+       "10:00-19:00",
+       "10:00-19:00",
+       "10:00-19:00",
+       "10:00-19:00",
+       "folga"
+      ],
+      "cobertura": false
+     },
+     {
+      "grupo": "Escritório",
+      "pessoas": 3,
+      "dias": [
+       "09:00-18:00",
+       "09:00-18:00",
+       "09:00-18:00",
+       "09:00-18:00",
+       "09:00-18:00",
+       "folga",
+       "folga"
+      ],
+      "cobertura": false
+     }
+    ]
+   }
+  ]
+ },
+ "textos": {
+  "diagnostico": [
+   "A Ressalva tem <b>21 pessoas com jornada controlada</b>: 15 vendedores e 3 de caixa e estoque em 6x1, e 3 no escritório em 5x2 com 44h. Somem 42 horas por semana em dezembro de 2026 e 84 em dezembro de 2027.",
+   "Aqui a 6x1 é <b>problema de margem</b>. O maior custo não é a hora que some: é a folga paga da comissão dos 15 vendedores, que passa de 4 para 8 dias no mês. Só isso custa cerca de R$ 7,2 mil por mês com encargos, mesmo sem repor hora nenhuma.",
+   "A loja tem hora morta clara: de segunda a quinta, das 10h às 12h, entram 5% a 6% das vendas do dia. Abrir com 1 vendedor nessas horas cobre mais da metade do buraco de 2026 sem custo.",
+   "O shopping define o horário, então fechar mais cedo não é opção. O fim de semana é onde a escala aperta: sábado concentra 27% das vendas e o domingo exige rodízio pela regra do comércio."
+  ],
+  "o_que_nao_pode": [
+   "Reduzir a comissão ou a garantia do comissionista para compensar a folga paga.",
+   "Contar o feriado como uma das 2 folgas.",
+   "Deixar o mesmo vendedor em todos os domingos: no comércio, o descanso cai no domingo pelo menos 1 vez a cada 3 semanas.",
+   "Usar o intermitente como vendedor fixo de todo fim de semana. Rotina fixa no intermitente vira vínculo comum."
+  ],
+  "riscos": [
+   {
+    "nivel": "critico",
+    "titulo": "Folga paga da comissão",
+    "texto": "Cerca de R$ 7,2 mil por mês a mais, quase 9% do lucro, sem nenhuma hora a mais de loja aberta."
+   },
+   {
+    "nivel": "alto",
+    "titulo": "Convenção dos comerciários",
+    "texto": "As cláusulas de jornada da convenção caem em 16/12/2026. Saber o que o sindicato patronal está negociando sobre domingo e compensação."
+   },
+   {
+    "nivel": "moderado",
+    "titulo": "Natal com 2 folgas",
+    "texto": "A primeira semana da regra nova é a de 16/12, no pico do Natal e com o shopping em horário estendido."
+   },
+   {
+    "nivel": "oportunidade",
+    "titulo": "Comissão por meta",
+    "texto": "Parte da comissão pode virar prêmio por meta, sem reflexo na folga paga. Só com o contador validando e sem ninguém perder renda."
+   },
+   {
+    "nivel": "oportunidade",
+    "titulo": "Manhã fraca",
+    "texto": "Abrir com 1 vendedor de segunda a quinta, das 10h às 12h, libera 24 horas por semana nas 3 lojas."
+   }
+  ],
+  "plano": {
+   "agora": [
+    {
+     "acao": "Ligar para o sindicato patronal e pedir o que muda na convenção dos comerciários",
+     "quem": "Sócios"
+    },
+    {
+     "acao": "Testar a abertura com 1 vendedor de segunda a quinta, das 10h às 12h",
+     "quem": "Gerentes de loja"
+    },
+    {
+     "acao": "Levar ao contador a conta da folga paga da comissão",
+     "quem": "Financeiro"
+    }
+   ],
+   "ate_dez_2026": [
+    {
+     "acao": "Publicar a escala de 5 turnos com o domingo em rodízio",
+     "quando": "até 12/12"
+    },
+    {
+     "acao": "Assinar o acordo individual de compensação semanal com cada pessoa",
+     "quando": "até 12/12"
+    },
+    {
+     "acao": "Contratar 1 intermitente por loja para os sábados de pico",
+     "quando": "até 12/12"
+    },
+    {
+     "acao": "Ajustar ponto e folha: divisor 210 e folga paga da comissão por 8 dias",
+     "quem": "Contador"
+    }
+   ],
+   "ate_dez_2027": [
+    {
+     "acao": "Contratar 1 vendedor em tempo parcial por loja para o fim de semana"
+    },
+    {
+     "acao": "Passar os turnos para 8h"
+    },
+    {
+     "acao": "Decidir a política de comissão para 2027 com o contador"
+    }
+   ],
+   "monitorar": [
+    "PL 1838 (regras de DSR e hora extra)",
+    "Convenção dos comerciários de São Paulo",
+    "Venda por hora em cada loja"
+   ]
+  },
+  "pontos_a_confirmar": [
+   "O que a convenção dos comerciários de São Paulo diz sobre domingo e compensação depois de 16/12/2026.",
+   "Se parte da comissão pode virar prêmio por meta sem reduzir o ganho de ninguém.",
+   "O fator de encargos real com o contador (usamos 1,75).",
+   "Se o horário estendido de Natal dos shoppings exige compensação mensal (só por convenção)."
+  ],
+  "premissas": [
+   "Hora extra a 50%, com reflexo na folga paga.",
+   "Comissão média de R$ 1.300 por vendedor (3% das vendas da loja).",
+   "Movimento por faixa de horário das 3 lojas, da planilha de teste."
+  ]
+ }
+}

@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema da 6x1</title>
+<!--
+  SISTEMA DA 6x1 · Manual de Donos · template (ID V2)
+  COMO USAR: só troque o bloco de dados (a tag script com id "dados", no fim do arquivo).
+  Use scripts/montar_sistema.py para validar o JSON e gerar o arquivo final. Não altere HTML, CSS ou JS.
+  A página recalcula tudo sozinha: horas, custo de cada caminho, margem, escada, escala e plano.
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=Big+Shoulders+Display:wght@700;800&display=swap">
+<style>
+:root{
+  --ast:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 892 911'%3E%3Cpath fill-rule='evenodd' d='M344 0 344 10 358 83 366 141 370 154 380 223 384 236 392 293 402 342 402 357 397 365 388 369 376 365 104 140 97 148 0 316 1 318 33 328 326 437 338 443 344 453 340 466 310 480 294 484 33 582 1 592 0 596 33 649 99 767 104 771 368 551 385 541 394 543 402 553 402 568 343 909 547 910 537 840 533 827 521 746 517 732 517 721 513 708 511 687 503 650 503 639 489 568 489 553 494 545 506 541 523 551 787 771 794 763 814 725 891 596 890 592 820 568 575 476 565 474 553 468 547 458 551 445 582 430 890 318 891 314 794 148 787 140 515 365 506 369 497 367 489 357 489 342 501 281 509 224 513 211 523 142 527 129 527 119 539 58 547 1Z'/%3E%3C/svg%3E");
+  --salmao:#FE4435; --chumbo:#212121; --print:#3F3F3F; --bordo:#350D0E; --bege:#FDF1E1;
+  --salmao-texto:#D42A1C; --bege-fundo:#F5E8D8; --bege-escuro:#E9D7C1; --papel:#FFFFFF; --bordo-claro:#4A1517;
+  --bordo-medio:#7A3A3B;
+  --linha:color-mix(in srgb,#3F3F3F 20%,transparent); --linha-forte:color-mix(in srgb,#3F3F3F 40%,transparent);
+  --mudo:#6B625B;
+  --positivo:#1E7A4A; --atencao:#96690A; --negativo:var(--salmao-texto);
+  --positivo-escuro:#6FD6A0; --atencao-escuro:#F2A93B;
+  --font-serif:"Instrument Serif","Times New Roman",serif;
+  --font-sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --font-display:"Big Shoulders Display","Arial Narrow",sans-serif;
+  --r-s:6px; --r-m:12px; --r-l:20px; --pill:999px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bege);color:var(--chumbo);font-family:var(--font-sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;caret-color:var(--salmao);accent-color:var(--salmao)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+::selection{background:var(--salmao);color:var(--bege)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--chumbo);outline-offset:2px;border-radius:4px}
+[hidden]{display:none!important}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px;flex-wrap:wrap}
+.logo{height:15px;width:auto;color:var(--bordo);display:block;flex:none}
+.top-acoes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.salvo{font-size:12px;color:var(--mudo);display:inline-flex;align-items:center;gap:6px;margin-right:4px}
+.salvo i{width:7px;height:7px;border-radius:50%;background:var(--mudo);display:inline-block}
+.salvo.ok i{background:var(--positivo)} .salvo.warn i{background:var(--atencao)}
+.head{display:flex;align-items:stretch;margin:10px 0 14px}
+.fresta{width:6px;background:var(--salmao);margin-right:14px;flex:none}
+.eyebrow,.label{font-stretch:118%;font-weight:800;font-size:11px;line-height:1.3;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow{color:var(--salmao-texto)}
+h1{font-family:var(--font-serif);font-weight:400;font-size:clamp(30px,4.6vw,44px);letter-spacing:-.025em;line-height:1.02;margin:6px 0 4px;text-wrap:balance}
+h2{font-family:var(--font-serif);font-weight:400;font-size:26px;letter-spacing:-.02em;line-height:1.12;margin:0 0 4px;text-wrap:balance}
+h3{font-size:14px;font-weight:700;margin:0 0 4px}
+.sub{color:var(--print);font-size:14px}
+.sec-sub{color:var(--mudo);font-size:13.5px;margin:0 0 14px;max-width:72ch}
+.ast{display:inline-block;width:.7em;aspect-ratio:892/911;vertical-align:.05em;background:currentColor;-webkit-mask:var(--ast) center/contain no-repeat;mask:var(--ast) center/contain no-repeat}
+.aviso-ia{border-left:6px solid var(--salmao);background:color-mix(in srgb,var(--salmao) 9%,var(--papel));border-radius:0 var(--r-m) var(--r-m) 0;padding:11px 16px;font-size:13px;color:var(--print);margin:0 0 18px;max-width:none}
+.aviso-ia b{color:var(--chumbo)}
+
+/* navegação */
+.nav{position:sticky;top:0;z-index:20;background:var(--bege);display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--linha);margin-bottom:22px}
+.tabs{display:inline-flex;background:var(--bege-fundo);border-radius:var(--pill);padding:3px;gap:2px;flex-wrap:wrap}
+.tab{border:0;background:transparent;border-radius:var(--pill);min-height:38px;padding:0 16px;font-stretch:118%;font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--print);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--bordo);color:var(--bege)}
+.tab .n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;margin-right:6px;font-size:10px;letter-spacing:0;background:color-mix(in srgb,var(--print) 14%,transparent)}
+.tab[aria-selected="true"] .n{background:var(--salmao);color:var(--bordo)}
+.fases{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mudo)}
+.fase-bt{border:1px solid var(--linha-forte);background:transparent;border-radius:var(--pill);min-height:34px;padding:0 13px;font-size:13px;font-weight:600;color:var(--print);white-space:nowrap}
+.fase-bt[aria-pressed="true"]{background:var(--salmao);border-color:var(--salmao);color:var(--bordo)}
+
+/* botões e chips */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 16px;border:1.5px solid transparent;border-radius:var(--pill);background:var(--salmao);color:var(--bordo);font-stretch:118%;font-weight:800;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background-color .12s}
+.btn:hover{background:var(--bordo);color:var(--bege)}
+.btn.contorno{background:transparent;color:var(--chumbo);border-color:var(--linha-forte)}
+.btn.contorno:hover{background:var(--bege-fundo);color:var(--chumbo)}
+.btn.sm{min-height:32px;padding:0 13px;font-size:10px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:var(--r-s);font-stretch:118%;font-weight:800;font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;border:1px solid currentColor;white-space:nowrap;line-height:1.5}
+.chip.ok{color:var(--positivo)} .chip.warn{color:var(--atencao)} .chip.bad{color:var(--negativo)} .chip.neutro{color:var(--mudo)}
+.pos{color:var(--positivo)} .neg{color:var(--negativo)} .mudo{color:var(--mudo)}
+
+/* blocos */
+.sec{margin:0 0 36px}
+.card{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);padding:16px 18px}
+.frase{background:var(--bordo);color:var(--bege);padding:20px 24px 22px;border-left:6px solid var(--salmao);border-radius:0 var(--r-m) var(--r-m) 0;margin:0 0 18px}
+.frase .label{color:var(--salmao);display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.frase p{font-family:var(--font-serif);font-size:clamp(21px,2.6vw,28px);line-height:1.2;margin:0;letter-spacing:-.01em;max-width:62ch;text-wrap:pretty}
+.frase .escala-rec{margin-top:14px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--bege) 22%,transparent);font-size:14px;color:color-mix(in srgb,var(--bege) 88%,transparent);max-width:90ch}
+.frase .escala-rec b{color:var(--salmao);font-stretch:118%;font-weight:800;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;display:block;margin-bottom:3px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+
+/* contagem e linha do tempo */
+.tempo{display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:16px;margin:0 0 30px}
+.contagem{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);padding:16px 18px;display:flex;flex-direction:column;justify-content:center}
+.contagem .big{font-family:var(--font-display);font-weight:800;font-size:64px;line-height:.9;color:var(--salmao-texto);font-variant-numeric:tabular-nums}
+.contagem .big small{font-size:.4em;margin-left:4px;color:var(--chumbo)}
+.contagem p{margin:6px 0 0;font-size:13.5px;color:var(--print)}
+.linha-tempo{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);padding:18px 22px 16px}
+.lt-track{position:relative;height:8px;background:var(--bege-fundo);border-radius:4px;margin:46px 8px 64px}
+.lt-fill{position:absolute;left:0;top:0;bottom:0;background:var(--bordo);border-radius:4px}
+.lt-marco{position:absolute;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:var(--papel);border:3px solid var(--bordo)}
+.lt-marco.chave{border-color:var(--salmao);background:var(--salmao)}
+.lt-marco .lt-data{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);font-family:var(--font-display);font-weight:800;font-size:18px;white-space:nowrap;color:var(--chumbo)}
+.lt-marco .lt-txt{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);font-size:12px;line-height:1.3;color:var(--print);width:170px;text-align:center}
+.lt-marco.ini .lt-data,.lt-marco.ini .lt-txt{left:0;transform:none;text-align:left}
+.lt-marco.fim .lt-data,.lt-marco.fim .lt-txt{left:auto;right:0;transform:none;text-align:right}
+.lt-hoje{position:absolute;top:-14px;bottom:-14px;width:2px;background:var(--salmao-texto)}
+.lt-hoje span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-stretch:118%;font-weight:800;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--salmao-texto);white-space:nowrap}
+
+/* indicadores */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);padding:14px 16px 13px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.kpi.destaque{background:var(--bordo);color:var(--bege);border-color:var(--bordo)}
+.kpi-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.kpi .label{color:var(--print)} .kpi.destaque .label{color:var(--salmao)}
+.kpi-num{font-family:var(--font-display);font-weight:800;font-size:38px;line-height:.95;font-variant-numeric:tabular-nums;letter-spacing:.005em;white-space:nowrap}
+.kpi-num small{font-size:.5em;font-weight:700;margin-left:3px}
+.kpi-num .seta{font-size:.6em;color:var(--mudo);margin:0 4px}
+.kpi.destaque .kpi-num .seta{color:color-mix(in srgb,var(--bege) 60%,transparent)}
+.kpi-sec{font-size:13px;color:var(--print);font-variant-numeric:tabular-nums} .kpi.destaque .kpi-sec{color:color-mix(in srgb,var(--bege) 82%,transparent)}
+.kpi-pe{font-size:12px;color:var(--mudo);margin-top:auto;padding-top:4px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-variant-numeric:tabular-nums}
+.kpi.destaque .kpi-pe{color:color-mix(in srgb,var(--bege) 70%,transparent)}
+.kpi.destaque .chip.ok{color:var(--positivo-escuro)} .kpi.destaque .chip.warn{color:var(--atencao-escuro)} .kpi.destaque .chip.bad{color:var(--salmao)}
+.q{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--linha-forte);background:transparent;font-size:12px;font-weight:700;color:var(--mudo);line-height:1;padding:0}
+.q:hover,.q[aria-expanded="true"]{background:var(--bordo);color:var(--bege);border-color:var(--bordo)}
+.kpi.destaque .q{border-color:color-mix(in srgb,var(--bege) 45%,transparent);color:var(--bege)}
+.ajuda{font-size:13px;line-height:1.45;color:var(--print);background:var(--bege-fundo);border-radius:var(--r-s);padding:9px 11px;margin-top:6px;font-weight:400;text-transform:none;letter-spacing:0;max-width:64ch;white-space:normal}
+.kpi.destaque .ajuda{background:var(--bordo-claro);color:var(--bege)}
+
+/* tabelas */
+.tabela{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);overflow:auto}
+.tabela-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--linha);font-size:13px;color:var(--mudo)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+thead th{font-size:10.5px;font-weight:800;font-stretch:118%;letter-spacing:.1em;text-transform:uppercase;color:var(--print);background:var(--bege-fundo);text-align:right;padding:9px 12px;white-space:nowrap}
+thead th:first-child{text-align:left;padding-left:16px}
+tbody th{text-align:left;font-weight:400;padding:9px 12px 9px 16px;vertical-align:top}
+tbody td{text-align:right;padding:9px 12px;vertical-align:top;white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--linha)}
+tbody tr:last-child{border-bottom:0}
+tbody td small,tbody th small{display:block;color:var(--mudo);font-size:12px}
+tr.rec th,tr.rec td{background:var(--bordo);color:var(--bege)}
+tr.rec td small,tr.rec th small{color:color-mix(in srgb,var(--bege) 70%,transparent)}
+tr.rec .chip{color:var(--salmao)}
+
+/* listas, avisos */
+.lista{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:14px;color:var(--print)}
+.lista li{padding-left:16px;position:relative} .lista li::before{content:"·";position:absolute;left:3px;font-weight:900;color:var(--salmao-texto)}
+.lista li b{color:var(--chumbo)}
+.nao-pode{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.nao-pode li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;font-size:14px;color:var(--print);background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-s);padding:9px 12px}
+.nao-pode li span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--salmao-texto);color:var(--papel);font-weight:800;font-size:12px}
+.diag p{margin:0 0 10px;font-size:15px;max-width:76ch} .diag p:last-child{margin-bottom:0}
+
+/* escada */
+.escada{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;margin:8px 0 6px}
+.degrau{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m) var(--r-m) 0 0;padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px;position:relative;border-bottom:0}
+.degrau::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-6px;height:6px;background:var(--bordo)}
+.degrau.d1{min-height:210px}.degrau.d2{min-height:260px}.degrau.d3{min-height:310px}.degrau.d4{min-height:360px}
+.degrau.vazio{opacity:.62}
+.degrau .dn{font-family:var(--font-display);font-weight:800;font-size:40px;line-height:.85;color:var(--salmao)}
+.degrau h3{font-family:var(--font-serif);font-weight:400;font-size:20px;line-height:1.1;margin:2px 0 0}
+.degrau .horas{font-family:var(--font-display);font-weight:800;font-size:30px;line-height:1;font-variant-numeric:tabular-nums;margin-top:auto}
+.degrau .horas small{font-size:.45em;font-weight:700;margin-left:3px;color:var(--mudo)}
+.degrau .custo{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.degrau .como{font-size:13px;color:var(--print);line-height:1.4}
+.degrau .barra{height:6px;border-radius:3px;background:var(--bege-fundo);overflow:hidden}
+.degrau .barra i{display:block;height:100%;background:var(--bordo)}
+.degrau.d3 .barra i,.degrau.d4 .barra i{background:var(--salmao)}
+.escada-pe{display:flex;justify-content:space-between;font-size:12px;color:var(--mudo);margin-top:14px;gap:10px;flex-wrap:wrap}
+.escada-pe b{color:var(--chumbo)}
+.buraco{display:flex;height:34px;border-radius:var(--r-s);overflow:hidden;background:var(--bege-fundo);margin:10px 0 8px}
+.buraco span{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--bege);white-space:nowrap;overflow:hidden;min-width:0}
+.buraco .s1{background:var(--bordo)} .buraco .s2{background:var(--bordo-medio)} .buraco .s3{background:var(--salmao);color:var(--bordo)} .buraco .s4{background:var(--salmao-texto)}
+.legenda{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--print);margin-top:8px}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.legenda i{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+/* escala */
+.grade{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);overflow:auto}
+.grade table{min-width:860px}
+.grade thead th{text-align:center}
+.grade thead th:first-child{text-align:left}
+.grade tbody td{text-align:center;padding:8px 6px;white-space:normal}
+.turno{display:inline-block;background:var(--bege-fundo);border-radius:var(--r-s);padding:5px 6px;font-size:12px;font-weight:600;line-height:1.25;min-width:72px}
+.turno small{display:block;font-weight:400;color:var(--mudo);font-size:11px}
+.turno.folga{background:transparent;border:1.5px dashed var(--salmao-texto);color:var(--salmao-texto);font-stretch:118%;font-weight:800;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:7px 6px}
+.turno.longo{background:color-mix(in srgb,var(--atencao) 14%,var(--papel))}
+td.txt{text-align:left;white-space:normal}
+.grade td.total{text-align:right;white-space:nowrap;font-weight:700}
+.grade td.total .chip{margin-top:4px}
+.grade tr.cobertura th,.grade tr.cobertura td{background:var(--bege-fundo);font-size:12.5px;font-weight:700}
+.grade tr.cobertura td.falta{color:var(--negativo)}
+.checks{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+
+/* simulação */
+.barras{display:grid;gap:10px}
+.barra-row{display:grid;grid-template-columns:minmax(130px,240px) minmax(0,1fr) minmax(96px,auto);gap:12px;align-items:center;font-size:13.5px}
+.barra-row.rec{font-weight:700}
+.barra-track{position:relative;height:20px}
+.barra-track b{position:absolute;left:0;top:0;bottom:0;background:var(--bordo);border-radius:0 4px 4px 0;min-width:2px}
+.barra-row.rec .barra-track b{background:var(--salmao)}
+.barra-row.hoje .barra-track b{background:var(--positivo)}
+.barra-val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.barra-val small{color:var(--mudo);font-weight:400;margin-left:6px;font-size:12px}
+.ajuste{display:grid;gap:12px}
+.aj-row{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:13.5px}
+.aj-row output{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:28px;margin:0}
+.aj-tot{font-size:12.5px;color:var(--mudo);border-top:1px solid var(--linha);padding-top:10px}
+select.sel{border:1px solid var(--linha-forte);border-radius:var(--r-s);background:var(--papel);min-height:34px;padding:0 10px;font-size:13.5px}
+
+/* plano */
+.plano{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.col{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);padding:14px 14px 10px}
+.col.agora{border-top:5px solid var(--salmao)} .col.d26{border-top:5px solid var(--bordo)} .col.d27{border-top:5px solid var(--bordo-medio)} .col.mon{border-top:5px solid var(--mudo)}
+.col-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.col-top .label{color:var(--print)}
+.col-top small{font-size:12px;color:var(--mudo);font-variant-numeric:tabular-nums}
+.prog{height:4px;background:var(--bege-fundo);border-radius:2px;margin:-4px 0 10px;overflow:hidden} .prog i{display:block;height:100%;background:var(--positivo)}
+.item{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--linha);font-size:13.5px;line-height:1.4;cursor:pointer}
+.item input{width:18px;height:18px;margin:1px 0 0}
+.item.feito span{color:var(--mudo);text-decoration:line-through}
+.item small{display:block;color:var(--mudo);font-size:12px;text-decoration:none}
+.risco{border-top:5px solid var(--mudo)} .risco.critico{border-top-color:var(--salmao)} .risco.alto{border-top-color:var(--atencao)} .risco.moderado{border-top-color:var(--bege-escuro)} .risco.oportunidade{border-top-color:var(--positivo)}
+.risco h3{font-family:var(--font-serif);font-weight:400;font-size:19px;line-height:1.2;margin:8px 0 6px}
+.risco p{margin:0;font-size:14px;color:var(--print)}
+
+/* dados */
+.vin{width:100%;max-width:130px;text-align:right;font-variant-numeric:tabular-nums;border:1px solid transparent;border-bottom-color:var(--linha-forte);background:transparent;border-radius:var(--r-s) var(--r-s) 0 0;padding:4px 8px;min-height:32px;font-size:14px}
+.vin:hover{border-color:var(--linha-forte);border-radius:var(--r-s);background:var(--bege)}
+.vin:focus{outline:0;border-color:var(--salmao);border-radius:var(--r-s);background:var(--bege);box-shadow:inset 0 0 0 1px var(--salmao)}
+.apoio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.apoio label{display:flex;flex-direction:column;gap:6px;background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);padding:12px 14px;font-size:13px;color:var(--print)}
+.apoio .vin{max-width:none;text-align:left;font-size:16px;font-weight:600;color:var(--chumbo);padding-left:0}
+.apoio small{font-size:12px;color:var(--mudo)}
+
+.rodape{margin-top:40px;padding-top:16px;border-top:1px solid var(--linha);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mudo)}
+.modal{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--bordo) 55%,transparent);display:grid;place-items:center;padding:16px}
+.modal-box{background:var(--papel);border-radius:var(--r-l);padding:22px;max-width:620px;width:100%}
+.modal-box textarea{width:100%;height:220px;border:1px solid var(--linha-forte);border-radius:var(--r-s);padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;margin:12px 0;background:var(--bege)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--bordo);color:var(--bege);padding:10px 18px;border-radius:var(--pill);font-size:13.5px;z-index:60;max-width:calc(100vw - 32px)}
+.proximo{display:flex;justify-content:flex-end;margin-top:8px}
+
+@media (max-width:960px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.plano{grid-template-columns:repeat(2,minmax(0,1fr))}.apoio{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .grid2,.grid3,.grid4,.plano,.tempo{grid-template-columns:1fr}
+  .escada{grid-template-columns:1fr;gap:8px}
+  .degrau{min-height:0!important;border-radius:var(--r-m);border-bottom:1px solid var(--linha)}
+  .degrau::after{display:none}
+  .escada-pe span:first-child,.escada-pe span:last-child{display:none}
+  .degrau.d2{margin-left:14px}.degrau.d3{margin-left:28px}.degrau.d4{margin-left:42px}
+  .nav{gap:8px} .tabs{width:100%} .tab{flex:1;padding:0 6px;font-size:10px;letter-spacing:.08em} .tab .n{display:none}
+  .kpi-num{font-size:32px} .contagem .big{font-size:52px}
+  .barra-row{grid-template-columns:minmax(96px,130px) minmax(0,1fr) auto;gap:8px;font-size:12.5px}
+  .barra-val small{display:none}
+  .aj-row{grid-template-columns:1fr 52px}.aj-row label{grid-column:1/-1}
+  .lt-marco .lt-txt{width:110px;font-size:11px}
+  .top-acoes .btn{min-height:32px;padding:0 11px;font-size:9.5px}
+}
+@media (max-width:420px){.kpis{gap:8px}.kpi{padding:12px}.kpi-num{font-size:28px}.apoio{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  body{background:#fff;font-size:12px} body::after{display:none}
+  .wrap{max-width:none;padding:0} .no-print,.nav,.q{display:none!important}
+  .pagina{display:block!important;break-before:page} .pagina:first-of-type{break-before:auto}
+  .card,.kpi,.col,.degrau,.grade{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="top">
+    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2277 198" role="img" aria-label="Manual de Donos"><title>Manual de Donos</title><path fill="currentColor" fill-rule="evenodd" d="M519 63 520 77 537 77 541 80 544 85 543 92 545 99 545 144 543 158 545 161 545 168 547 174 557 189 568 195 573 195 576 197 591 197 594 195 599 195 605 193 613 187 620 178 622 173 626 170 628 193 680 192 679 178 662 178 655 174 652 170 651 62 643 60 606 60 597 63 598 77 617 77 625 83 627 89 627 96 625 99 625 128 627 131 627 142 625 145 625 152 619 165 610 174 601 178 586 178 582 176 574 169 570 160 570 62 566 62 563 60 532 60ZM1965 58 1953 62 1944 68 1932 85 1932 92 1930 95 1930 106 1932 109 1932 114 1941 127 1955 135 1961 137 1972 137 1975 139 1992 139 1995 141 2002 141 2006 143 2014 151 2016 157 2016 166 2010 177 2002 184 1996 186 1977 186 1967 182 1958 176 1949 164 1941 148 1941 145 1933 144 1930 147 1930 154 1936 196 1944 197 1949 189 1967 195 1972 195 1975 197 1996 197 1999 195 2004 195 2014 191 2022 185 2033 170 2033 165 2035 162 2035 141 2029 129 2022 122 2008 116 1999 116 1996 114 1983 114 1980 112 1969 112 1966 110 1961 110 1951 100 1951 95 1949 91 1951 88 1951 83 1956 75 1967 69 1974 69 1978 67 1981 69 1992 71 1999 75 2008 84 2014 93 2018 104 2020 105 2023 103 2028 103 2029 99 2027 96 2027 81 2025 78 2023 59 2017 58 2012 66 2007 66 1996 60 1991 60 1988 58ZM1854 58 1846 60 1835 60 1829 62 1808 74 1798 84 1786 105 1783 125 1784 142 1788 154 1798 171 1808 181 1817 187 1837 195 1847 196 1868 195 1890 185 1900 177 1903 172 1907 169 1915 156 1919 144 1919 135 1921 132 1921 119 1919 116 1919 111 1915 99 1901 78 1880 64 1868 60 1857 60ZM1843 69 1860 69 1874 78 1882 91 1886 103 1886 114 1888 117 1888 140 1886 143 1886 152 1880 165 1880 168 1873 178 1864 184 1858 186 1845 186 1836 182 1825 170 1821 162 1819 151 1817 148 1817 133 1815 130 1815 125 1817 122 1817 105 1821 93 1829 79ZM1743 66 1726 58 1707 58 1690 66 1682 74 1678 82 1674 84 1672 78 1673 63 1671 61 1636 60 1633 62 1628 61 1622 63 1622 75 1624 77 1639 77 1643 79 1647 85 1647 170 1639 178 1622 178 1622 193 1693 192 1693 179 1683 178 1674 172 1674 139 1672 136 1672 117 1674 114 1674 105 1677 102 1681 90 1690 81 1699 77 1714 77 1726 85 1730 93 1730 170 1726 176 1722 178 1712 179 1712 192 1781 192 1780 178 1765 178 1757 172 1757 135 1755 132 1755 85 1749 73ZM1557 58 1553 60 1534 60 1521 66 1518 66 1509 72 1493 89 1483 111 1483 120 1481 123 1483 127 1483 144 1491 162 1497 171 1512 185 1528 193 1533 193 1536 195 1565 195 1568 193 1573 193 1585 187 1594 181 1606 169 1616 150 1616 145 1618 142 1618 111 1612 98 1612 95 1606 86 1592 72 1579 64 1567 60 1560 60ZM1542 69 1559 69 1570 75 1575 81 1583 97 1583 102 1585 105 1587 134 1583 158 1575 173 1568 180 1557 186 1544 186 1538 184 1526 173 1518 158 1516 143 1514 140 1514 119 1516 116 1516 105 1518 102 1518 97 1530 76ZM1170 58 1167 60 1162 60 1146 68 1129 85 1121 101 1117 113 1117 148 1119 151 1121 162 1131 179 1141 187 1152 193 1163 195 1166 197 1187 197 1190 195 1195 195 1207 189 1220 177 1226 168 1232 154 1232 149 1234 146 1233 144 1222 142 1219 152 1213 161 1208 166 1197 172 1192 172 1189 174 1170 172 1157 164 1148 150 1144 138 1144 119 1147 117 1153 117 1156 119 1217 119 1220 117 1229 118 1232 116 1233 110 1232 95 1226 81 1220 72 1209 64 1193 58ZM1146 101 1152 87 1158 78 1172 69 1189 69 1199 77 1205 93 1205 106 1203 108 1148 108 1146 106ZM699 68 693 74 689 81 688 94 692 103 698 107 713 107 720 100 721 94 720 87 717 82 718 75 726 69 731 69 735 67 747 71 757 81 761 91 761 116 759 118 748 118 745 120 736 120 733 122 728 122 710 128 697 136 691 142 683 157 683 172 689 185 693 189 704 195 709 195 712 197 729 197 732 195 737 195 749 189 763 176 775 191 784 195 803 195 812 191 822 179 822 163 824 160 823 143 809 143 809 170 807 174 799 180 791 176 787 168 788 95 786 92 786 87 776 70 763 62 752 60 749 58 722 58 719 60 714 60ZM759 129 761 131 761 164 749 176 737 180 726 180 719 176 712 168 711 162 712 153 716 146 730 135 742 131ZM488 66 471 58 452 58 435 66 421 81 420 63 417 60 369 61 369 76 387 77 391 80 395 89 393 93 395 99 394 168 393 172 385 178 369 179 370 193 438 192 438 179 428 178 424 176 420 170 420 107 422 104 422 99 428 88 433 83 444 77 459 77 467 81 473 87 477 99 477 166 475 172 471 176 467 178 457 179 457 192 526 192 525 178 510 178 502 170 502 91 496 75ZM245 66 235 77 231 89 231 94 238 105 242 107 255 107 262 103 264 100 265 93 260 77 263 73 270 69 281 68 291 71 301 81 305 93 305 116 303 118 280 120 277 122 264 124 257 128 254 128 241 136 233 144 227 157 227 174 233 185 242 193 253 195 256 197 271 197 274 195 281 195 298 185 306 177 309 178 309 180 316 189 328 195 347 195 358 189 366 179 366 151 368 147 365 142 352 142 351 144 353 147 353 164 351 167 351 174 343 180 336 178 332 174 330 170 330 89 324 76 313 66 301 60 294 60 291 58 266 58 263 60 252 62ZM303 128 305 130 305 164 293 176 290 176 283 180 270 180 262 176 256 168 255 160 256 153 260 146 265 141 278 133 289 131 292 129ZM2167 8 2166 18 2168 21 2168 30 2170 33 2172 52 2174 55 2174 62 2176 65 2176 76 2172 80 2169 80 2158 72 2153 66 2146 62 2141 56 2134 52 2129 46 2117 37 2114 39 2096 71 2097 73 2111 79 2126 83 2133 87 2158 95 2162 102 2154 108 2145 110 2138 114 2129 116 2122 120 2097 128 2096 130 2110 156 2117 164 2125 159 2132 151 2149 139 2164 125 2172 121 2176 125 2176 136 2174 139 2174 148 2172 151 2172 158 2170 161 2170 170 2168 173 2166 192 2206 193 2207 189 2205 186 2205 179 2203 176 2203 167 2201 164 2199 145 2197 142 2197 131 2195 128 2197 123 2199 121 2202 121 2211 127 2216 133 2223 137 2228 143 2235 147 2255 165 2257 164 2276 130 2270 126 2261 124 2238 114 2223 110 2215 106 2211 102 2211 99 2219 93 2234 89 2241 85 2250 83 2276 72 2259 41 2255 38 2248 42 2231 58 2214 70 2209 76 2202 80 2199 80 2195 76 2195 73 2197 70 2197 61 2199 58 2199 49 2201 46 2201 39 2203 36 2203 25 2205 22 2205 13 2207 10 2206 8ZM1292 8 1292 23 1303 23 1306 25 1313 25 1319 33 1319 168 1317 172 1309 178 1292 178 1291 192 1395 193 1398 191 1411 189 1427 181 1444 169 1464 142 1464 139 1472 120 1473 108 1472 83 1470 80 1470 75 1460 53 1454 44 1438 28 1419 16 1401 10 1392 10 1389 8ZM1352 19 1356 21 1362 19 1377 19 1380 21 1391 21 1405 27 1414 33 1425 47 1433 63 1433 68 1437 79 1437 92 1439 99 1437 122 1435 125 1433 138 1427 152 1421 161 1412 170 1399 178 1388 180 1385 182 1348 182 1346 180 1346 23ZM0 9 1 23 18 23 22 25 28 33 28 168 26 172 18 178 1 178 1 193 68 192 68 179 50 178 46 176 40 164 40 63 43 48 47 49 57 69 61 82 71 101 77 118 85 133 91 150 95 158 99 160 113 153 116 150 126 128 126 125 134 110 138 97 158 54 158 51 163 46 167 49 167 168 165 172 157 178 140 178 139 192 222 192 221 178 204 178 200 176 194 168 194 33 200 25 221 25 221 8 166 8 163 11 153 33 153 36 147 47 147 50 139 65 135 78 121 107 121 110 113 124 110 124 106 118 106 115 100 104 100 101 94 90 94 87 88 76 88 73 82 62 78 49 60 9ZM1036 0 1035 14 1040 17 1055 17 1061 25 1061 77 1058 78 1043 64 1027 58 1008 58 996 62 983 70 971 82 959 105 959 110 957 113 957 142 959 145 959 150 967 166 973 175 981 183 990 189 1008 197 1025 197 1028 195 1033 195 1048 187 1059 176 1061 177 1062 193 1113 193 1113 178 1096 178 1092 176 1086 168 1086 1ZM1020 69 1027 69 1040 75 1047 82 1055 95 1057 106 1059 109 1059 116 1061 119 1059 148 1049 170 1042 178 1027 185 1014 184 1002 175 994 162 990 150 990 141 988 138 988 117 990 114 990 105 992 102 992 97 1002 80 1010 73ZM826 0 825 14 832 17 845 17 850 23 849 28 851 32 849 35 849 172 841 178 826 178 825 192 901 193 901 178 884 178 876 170 876 1Z"/></svg>
+    <div class="top-acoes no-print">
+      <span class="salvo" id="salvo" role="status"><i></i><span>Carregando</span></span>
+      <button class="btn contorno sm" id="bt-copiar" type="button" title="Copia os números do sistema para você colar no Claude e pedir um ajuste ou um documento">Copiar para o Claude</button>
+      <button class="btn contorno sm" id="bt-print" type="button">Imprimir</button>
+    </div>
+  </div>
+  <header class="head"><span class="fresta"></span>
+    <div>
+      <div class="eyebrow" id="h-eyebrow">Sistema da 6x1</div>
+      <h1 id="h-negocio">Seu negócio</h1>
+      <div class="sub" id="h-sub"></div>
+    </div>
+  </header>
+  <p class="aviso-ia"><b>Plano sugestivo feito por IA.</b> Esse é um plano sugestivo feito por uma IA 100% baseada na legislação, no cenário "ideal". Use como consultor, mas contrate um advogado para tomar as melhores decisões, uma vez que isso pode ter um impacto grande no negócio.</p>
+  <nav class="nav no-print" aria-label="Navegação do sistema">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-aba="impacto" aria-selected="true" type="button"><span class="n">1</span>Seu impacto</button>
+      <button class="tab" role="tab" data-aba="escada" aria-selected="false" type="button"><span class="n">2</span>Escada e escala</button>
+      <button class="tab" role="tab" data-aba="custo" aria-selected="false" type="button"><span class="n">3</span>Quanto custa</button>
+      <button class="tab" role="tab" data-aba="plano" aria-selected="false" type="button"><span class="n">4</span>Plano de ação</button>
+      <button class="tab" role="tab" data-aba="dados" aria-selected="false" type="button"><span class="n">5</span>Seus dados</button>
+    </div>
+    <div class="fases" aria-label="Fase da lei">
+      <span>Ver a fase de</span>
+      <button class="fase-bt" type="button" data-fase="42" aria-pressed="true">42h · dez/26</button>
+      <button class="fase-bt" type="button" data-fase="40" aria-pressed="false">40h · dez/27</button>
+    </div>
+  </nav>
+  <main>
+    <section class="pagina" id="pg-impacto"></section>
+    <section class="pagina" id="pg-escada" hidden></section>
+    <section class="pagina" id="pg-custo" hidden></section>
+    <section class="pagina" id="pg-plano" hidden></section>
+    <section class="pagina" id="pg-dados" hidden></section>
+  </main>
+  <footer class="rodape">
+    <span>Manual de Donos · De quem fez, pra quem faz.</span>
+    <span id="rodape-info"></span>
+  </footer>
+</div>
+<div id="modal" class="modal no-print" hidden></div>
+<div id="toast" class="toast no-print" role="status" hidden></div>
+<script type="application/json" id="dados">{}</script>
+<script>
+(function(){
+'use strict';
+/* ============================================================
+   Sistema da 6x1 · Manual de Donos
+   1. utilidades  2. regras e cálculo  3. dados e salvamento
+   4. abas  5. ações e partida
+   As fórmulas são as mesmas de scripts/montar_sistema.py e references/calculos.md.
+   ============================================================ */
+
+/* ---------- 1. utilidades ---------- */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich = s => esc(s).replace(/&lt;(\/?)(b|i|br)&gt;/g, '<$1$2>');
+const clone = o => JSON.parse(JSON.stringify(o));
+const num = v => (v == null || v === '' || isNaN(Number(v))) ? null : Number(v);
+const nf0 = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 0});
+const nf1 = new Intl.NumberFormat('pt-BR', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const nf2 = new Intl.NumberFormat('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const MENOS = '−';
+const sinal = v => v < 0 ? MENOS : '';
+const reais = v => v == null ? 'sem dado' : sinal(v) + 'R$ ' + nf0.format(Math.abs(Math.round(v)));
+const reais2 = v => v == null ? 'sem dado' : sinal(v) + 'R$ ' + nf2.format(Math.abs(v));
+const maisReais = v => (v > 0.5 ? '+' : '') + reais(v);
+const pct = (v, d) => v == null || !isFinite(v) ? 'sem dado' : sinal(v) + (d === 0 ? nf0 : nf1).format(Math.abs(v)) + '%';
+const horas = v => nf0.format(Math.round(v)) + 'h';
+function curto(v){
+  if (v == null || !isFinite(v)) return {n: 'sem dado', u: ''};
+  const a = Math.abs(v), s = sinal(v);
+  if (a >= 1e6) return {n: s + 'R$ ' + nf2.format(a / 1e6), u: 'mi'};
+  if (a >= 1e4) return {n: s + 'R$ ' + (a >= 1e5 ? nf0 : nf1).format(a / 1e3), u: 'mil'};
+  return {n: s + 'R$ ' + nf0.format(Math.round(a)), u: ''};
+}
+const curtoTxt = v => { const c = curto(v); return c.n + (c.u ? ' ' + c.u : ''); };
+function lerNumero(txt){
+  let s = String(txt == null ? '' : txt).toLowerCase().replace(/r\$/g, '').replace(/\s+/g, '');
+  if (!s || s === '-') return null;
+  let mult = 1;
+  if (/(mi|mm|milh[õo]es|milh[ãa]o)$/.test(s)) { mult = 1e6; s = s.replace(/(mi|mm|milh[õo]es|milh[ãa]o)$/, ''); }
+  else if (/(mil|k)$/.test(s)) { mult = 1e3; s = s.replace(/(mil|k)$/, ''); }
+  s = s.replace(/−/g, '-').replace(/[^0-9.,-]/g, '');
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  const v = parseFloat(s);
+  return isNaN(v) ? undefined : v * mult;
+}
+const slug = s => String(s || 'negocio').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'negocio';
+function toast(msg, ms){ const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, ms || 2800); }
+
+/* ---------- 2. regras e cálculo ---------- */
+const DIVISOR = {44: 220, 42: 210, 40: 200};
+const FATOR = {simples: 1.35, mei: 1.35, presumido: 1.75, real: 1.75};
+const ADICIONAL_HE = 0.5;
+const SEMANAS_MES = 4.345;
+const DATAS = {promulgacao: '2026-10-16', f42: '2026-12-16', f40: '2027-12-16'};
+const DEGRAUS = [
+  {k: 'hora_morta', n: 1, nome: 'Cortar a hora morta', curto: 'Hora morta', custo: 'custo zero'},
+  {k: 'escala', n: 2, nome: 'Redesenhar a escala', curto: 'Nova escala', custo: 'custo zero'},
+  {k: 'ferramenta', n: 3, nome: 'Cobrir com a ferramenta mais barata', curto: 'Ferramenta', custo: ''},
+  {k: 'contratar', n: 4, nome: 'Contratar só o que sobrou', curto: 'Contratar', custo: ''}
+];
+const FERRAMENTA = {parcial: 'Tempo parcial', intermitente: 'Intermitente', hora_extra: 'Hora extra pontual', ia: 'IA e automação'};
+const ESCALA_NOME = {'6x1': '6x1', '5x2': '5x2 com sábado compensado', '5x2-dsr8': '5x2', '12x36': '12x36', 'parcial': 'tempo parcial'};
+
+function grupos(eq){
+  return (eq.grupos || []).map((g, i) => ({
+    id: g.id || ('g' + i), nome: String(g.nome || 'Grupo ' + (i + 1)), funcao: g.funcao || '',
+    n: Number(g.n) || 0, sal: Number(g.salario_medio) || 0, h: Number(g.horas_semanais_atuais) || 44,
+    escala: String(g.escala_atual || '6x1').toLowerCase(), ncom: Number(g.comissionistas) || 0,
+    com: Number(g.comissao_media_mensal) || 0, he: Number(g.horas_extras_mes) || 0
+  }));
+}
+function dsrDias(escala, hoje){
+  if (hoje) return /dsr8$/.test(escala) ? [22, 8] : [26, 4];
+  return [22, 8];
+}
+function escadaDaFase(est, fase){
+  let e = est.escada || {};
+  if (e['42'] || e['40']) e = e[String(fase)] || e['42'] || e['40'];
+  const out = {}; let soma = 0;
+  DEGRAUS.forEach(d => { const it = e[d.k] || {}; out[d.k] = Object.assign({}, it, {pct: Math.max(0, Number(it.pct) || 0)}); soma += out[d.k].pct; });
+  if (soma <= 0) { out.hora_morta.pct = 0; out.escala.pct = 0; out.ferramenta.pct = 0; out.contratar.pct = 100; soma = 100; }
+  DEGRAUS.forEach(d => { out[d.k].share = out[d.k].pct / soma; });
+  out.ferramenta.tipo = FERRAMENTA[out.ferramenta.tipo] ? out.ferramenta.tipo : 'parcial';
+  return out;
+}
+function calc(D){
+  const neg = D.negocio || {}, fin = D.financeiro || {}, est = D.estrategia || {};
+  const regime = String(neg.regime_tributario || 'simples').toLowerCase();
+  const fator = num(fin.fator_encargos) || FATOR[regime] || 1.5;
+  const fat = Number(fin.faturamento_mensal) || 0, margem = (Number(fin.margem_liquida_pct) || 0) / 100, lucroHoje = fat * margem;
+  const G = grupos(D.equipe || {}), nTot = G.reduce((a, g) => a + g.n, 0) || 0;
+  const salMed = nTot ? G.reduce((a, g) => a + g.n * g.sal, 0) / nTot : 0;
+  const fases = {};
+  [['hoje', null], ['42', 42], ['40', 40]].forEach(([chave, alvo]) => {
+    const hoje = alvo == null;
+    const T = {gap: 0, folha: 0, com: 0, dsr: 0, heHoje: 0, heGap: 0, parcial: 0, pessoas: 0, vh: 0, salGap: 0};
+    const porGrupo = G.map(g => {
+      const hN = hoje ? g.h : Math.min(g.h, alvo), div = DIVISOR[hN] || Math.round(hN * 5), vh = div ? g.sal / div : 0;
+      const [trab, desc] = dsrDias(g.escala, hoje), reflexo = desc / trab;
+      const gap = g.n * (g.h - hN), gapMes = gap * SEMANAS_MES;
+      const dsr = g.ncom * g.com / trab * desc;
+      const com = (g.ncom * g.com + dsr) * fator;
+      const heHoje = g.he * vh * (1 + ADICIONAL_HE) * (1 + reflexo) * fator;
+      const heGap = gapMes * vh * (1 + ADICIONAL_HE) * (1 + reflexo) * fator;
+      const pessoas = hN ? gap / hN : 0, parcial = pessoas * g.sal * fator;
+      T.gap += gap; T.folha += g.n * g.sal * fator; T.com += com; T.dsr += dsr; T.heHoje += heHoje; T.heGap += heGap;
+      T.parcial += parcial; T.pessoas += pessoas; T.vh += vh * g.n; T.salGap += g.sal * gap;
+      return {id: g.id, nome: g.nome, n: g.n, h: g.h, hN: hN, escala: g.escala, vh: vh, gap: gap, pessoas: pessoas, dsr: dsr, ncom: g.ncom, com: g.com};
+    });
+    const base = T.folha + T.com + T.heHoje;
+    const salContr = T.gap > 0 ? T.salGap / T.gap : salMed;
+    const cab = T.pessoas > 1e-9 ? Math.ceil(T.pessoas - 1e-9) : 0;
+    const F = {chave: chave, alvo: alvo, base: base, gap: T.gap, pessoas: T.pessoas, vh: nTot ? T.vh / nTot : 0, dsr: T.dsr, heGap: T.heGap, parcial: T.parcial, salContr: salContr, grupos: porGrupo};
+    F.cen = {absorver: base, hora_extra: base + T.heGap, parcial: base + T.parcial, contratar: base + cab * salContr * fator};
+    F.cabecas = cab;
+    if (!hoje) {
+      const E = escadaDaFase(est, alvo), ft = E.ferramenta.tipo;
+      let cF = 0;
+      if (E.ferramenta.share > 0) cF = ft === 'hora_extra' ? E.ferramenta.share * T.heGap : ft === 'ia' ? (Number(E.ferramenta.custo_mensal) || 0) : E.ferramenta.share * T.parcial;
+      const pessoasC = E.contratar.share > 0 ? Math.ceil(E.contratar.share * T.pessoas - 1e-9) : 0;
+      const cC = pessoasC * salContr * fator;
+      F.escada = {E: E, horas: {}, custo: {hora_morta: 0, escala: 0, ferramenta: cF, contratar: cC}, pessoasContratar: pessoasC};
+      DEGRAUS.forEach(d => { F.escada.horas[d.k] = E[d.k].share * T.gap; });
+      F.cen.escada = base + cF + cC;
+    }
+    fases[chave] = F;
+  });
+  const ref = fases.hoje.base;
+  ['42', '40'].forEach(k => {
+    const F = fases[k]; F.res = {};
+    Object.keys(F.cen).forEach(c => {
+      const delta = F.cen[c] - ref, lucro = lucroHoje - delta;
+      F.res[c] = {custo: F.cen[c], delta: delta, deltaPct: ref ? delta / ref * 100 : 0, lucro: lucro, margem: fat ? lucro / fat * 100 : 0, repasse: fat ? delta / fat * 100 : 0};
+    });
+  });
+  const foraFolgas = (D.equipe && D.equipe.fora_da_regra || []).filter(f => f.tem_2_folgas).reduce((a, f) => a + (Number(f.n) || 0), 0);
+  return {fator: fator, regime: regime, fat: fat, lucroHoje: lucroHoje, margemHoje: margem * 100, nClt: nTot, foraFolgas: foraFolgas,
+    nComissionistas: G.reduce((a, g) => a + g.ncom, 0), folhaHoje: ref, fases: fases};
+}
+
+/* escala: "09:00-18:00" -> horas de trabalho (desconta intervalo) */
+function minutos(t){ const m = /^(\d{1,2})[:h]?(\d{2})?$/.exec(String(t).trim()); return m ? Number(m[1]) * 60 + Number(m[2] || 0) : null; }
+function turno(txt, intervaloPadrao){
+  const s = String(txt || '').trim().toLowerCase();
+  if (!s || /folga|^-$|off/.test(s)) return {folga: true};
+  const p = s.split(/\s*(?:-|–|a|às|as)\s*/).filter(Boolean);
+  if (p.length < 2) return {folga: false, horas: 0, txt: txt, erro: true};
+  const a = minutos(p[0]), b = minutos(p[1]);
+  if (a == null || b == null) return {folga: false, horas: 0, txt: txt, erro: true};
+  let bruto = (b - a + 1440) % 1440;
+  const intv = intervaloPadrao != null ? intervaloPadrao : (bruto > 6 * 60 ? 60 : bruto > 4 * 60 ? 15 : 0);
+  return {folga: false, horas: Math.max(0, bruto - intv) / 60, ini: p[0], fim: p[1], intv: intv};
+}
+const fmtH = h => { const hh = Math.floor(h + 1e-9), mm = Math.round((h - hh) * 60); return hh + 'h' + (mm ? String(mm).padStart(2, '0') : ''); };
+
+/* ---------- 3. dados e salvamento ---------- */
+let SEED = null, D = null, C = null;
+const S = {aba: 'impacto', fase: '42', modo: 'memoria', db: null, salvoEm: null, pronto: false, checks: {}, editado: false};
+
+function normalizar(src){
+  const d = clone(src || {});
+  d.negocio = d.negocio || {}; d.equipe = d.equipe || {}; d.equipe.grupos = d.equipe.grupos || []; d.equipe.fora_da_regra = d.equipe.fora_da_regra || [];
+  d.financeiro = d.financeiro || {}; d.estrategia = d.estrategia || {}; d.escala = d.escala || {}; d.textos = d.textos || {};
+  const t = d.textos; ['diagnostico', 'o_que_nao_pode', 'riscos', 'pontos_a_confirmar', 'premissas'].forEach(k => { t[k] = Array.isArray(t[k]) ? t[k] : []; });
+  t.plano = t.plano || {}; ['agora', 'ate_dez_2026', 'ate_dez_2027', 'monitorar'].forEach(k => { t.plano[k] = Array.isArray(t.plano[k]) ? t.plano[k] : []; });
+  d.equipe.grupos.forEach((g, i) => { g.id = g.id || ('g' + i); });
+  return d;
+}
+function pacote(){
+  return {v: 2, base: SEED.geradoEm || '', salvoEm: new Date().toISOString(), checks: S.checks,
+    edicoes: S.editado ? {grupos: D.equipe.grupos.map(g => ({id: g.id, n: g.n, salario_medio: g.salario_medio, horas_semanais_atuais: g.horas_semanais_atuais, comissionistas: g.comissionistas, comissao_media_mensal: g.comissao_media_mensal, horas_extras_mes: g.horas_extras_mes})),
+      financeiro: D.financeiro, escada: D.estrategia.escada} : null};
+}
+function aplicar(p){
+  D = normalizar(SEED); S.checks = {}; S.editado = false;
+  if (!p) return;
+  if (p.checks && typeof p.checks === 'object') S.checks = p.checks;
+  const e = p.edicoes;
+  if (e && String(p.salvoEm || '') > String(SEED.geradoEm || '')) {
+    if (Array.isArray(e.grupos)) e.grupos.forEach(x => { const g = D.equipe.grupos.find(y => y.id === x.id); if (g) Object.keys(x).forEach(k => { if (k !== 'id' && x[k] != null) g[k] = x[k]; }); });
+    if (e.financeiro) Object.assign(D.financeiro, e.financeiro);
+    if (e.escada) D.estrategia.escada = e.escada;
+    S.editado = true;
+  }
+}
+const chaveLS = () => 'sistema-6x1:' + slug(SEED.negocio && SEED.negocio.nome);
+function lerLS(){ try { const t = localStorage.getItem(chaveLS()); return t ? JSON.parse(t) : null; } catch (e) { return undefined; } }
+function setSalvo(){
+  const el = $('#salvo');
+  const txt = S.modo === 'db' ? 'Salvo na sua página' : S.modo === 'local' ? 'Salvo neste navegador' : 'Vale só com a página aberta';
+  el.className = 'salvo ' + (S.modo === 'memoria' ? 'warn' : 'ok');
+  el.lastElementChild.textContent = S.pronto ? txt : 'Carregando';
+}
+let tSalvar = null;
+function salvar(){
+  clearTimeout(tSalvar);
+  tSalvar = setTimeout(async () => {
+    const p = pacote(); S.salvoEm = p.salvoEm;
+    if (S.modo === 'db' && S.db) { try { await S.db.doc('sistema6x1/estado').set(p); setSalvo(); return; } catch (e) { S.modo = 'local'; } }
+    if (S.modo !== 'memoria') { try { localStorage.setItem(chaveLS(), JSON.stringify(p)); } catch (e) { S.modo = 'memoria'; } }
+    setSalvo();
+  }, 500);
+}
+async function iniciarSalvamento(){
+  const local = lerLS();
+  S.modo = local === undefined ? 'memoria' : 'local';
+  if (local) { aplicar(local); tudo(); }
+  let db = null;
+  try { db = await Promise.race([Promise.resolve(window.claude && window.claude.use ? window.claude.use('db') : null), new Promise(r => setTimeout(() => r(null), 8000))]); } catch (e) { db = null; }
+  if (db) {
+    S.db = db; let primeira = true;
+    const fim = setTimeout(() => { if (primeira) { primeira = false; S.pronto = true; setSalvo(); } }, 8000);
+    try {
+      db.doc('sistema6x1/estado').onSnapshot(s => {
+        const p = s && s.exists ? s.data() : null;
+        if (primeira) { primeira = false; clearTimeout(fim); S.modo = 'db'; S.pronto = true; if (p) { aplicar(p); tudo(); } setSalvo(); return; }
+        if (p && p.salvoEm && p.salvoEm !== S.salvoEm && !(document.activeElement && document.activeElement.classList.contains('vin'))) { S.salvoEm = p.salvoEm; aplicar(p); tudo(); }
+      }, () => { if (primeira) { primeira = false; clearTimeout(fim); S.pronto = true; setSalvo(); } });
+    } catch (e) { S.pronto = true; setSalvo(); }
+  } else { S.pronto = true; setSalvo(); }
+}
+
+/* ---------- 4. abas ---------- */
+const F = () => C.fases[S.fase];
+const faseTxt = f => f === '42' ? '42h, a partir de 16/12/2026' : '40h, a partir de 16/12/2027';
+const faseCurta = f => f === '42' ? 'dez/26' : 'dez/27';
+const dia = s => new Date(s + 'T00:00:00');
+function diasAte(s){ const h = new Date(); h.setHours(0, 0, 0, 0); return Math.round((dia(s) - h) / 864e5); }
+
+function kpi(o){
+  return '<article class="kpi' + (o.destaque ? ' destaque' : '') + '"><div class="kpi-top"><span class="label">' + esc(o.nome) + '</span>' +
+    (o.ajuda ? '<button class="q no-print" type="button" aria-expanded="false" aria-label="O que é ' + esc(o.nome) + '">?</button>' : '') + '</div>' +
+    (o.ajuda ? '<div class="ajuda" hidden>' + rich(o.ajuda) + '</div>' : '') +
+    '<div class="kpi-num">' + o.big + '</div><div class="kpi-sec">' + o.sec + '</div>' + (o.pe ? '<div class="kpi-pe">' + o.pe + '</div>' : '') + '</article>';
+}
+function bigReais(v){ const c = curto(v); return c.n + (c.u ? '<small>' + c.u + '</small>' : ''); }
+
+function renderImpacto(){
+  const f = F(), r = f.res.escada, h0 = C.fases.hoje, est = D.estrategia, t = D.textos;
+  const d42 = diasAte(DATAS.f42), d40 = diasAte(DATAS.f40);
+  let h = '<div class="frase"><div class="label"><span class="ast" aria-hidden="true"></span>Em uma frase</div><p>' + rich(est.resumo_em_uma_frase || 'Preencha a estratégia para ver a recomendação.') + '</p>' +
+    (est.escala_recomendada ? '<div class="escala-rec"><b>Escala recomendada</b>' + rich(est.escala_recomendada) + '</div>' : '') + '</div>';
+
+  // contagem e linha do tempo
+  const ini = dia(DATAS.promulgacao), meio = dia(DATAS.f42), fim = dia(DATAS.f40), pos = x => x <= ini ? 0 : x >= fim ? 100 : x <= meio ? (x - ini) / (meio - ini) * 50 : 50 + (x - meio) / (fim - meio) * 50;
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const contagem = d42 > 0 ? '<div class="big">' + d42 + '<small>dias</small></div><p>para a 2ª folga e as 42h valerem no seu negócio, em <b>16/12/2026</b>.</p>'
+    : d40 > 0 ? '<div class="big">' + d40 + '<small>dias</small></div><p>para as 40h, em <b>16/12/2027</b>. As 2 folgas e as 42h já valem desde 16/12/2026.</p>'
+    : '<div class="big">Em vigor</div><p>As 40h e as 2 folgas já valem. Confira se a escala está em dia.</p>';
+  h += '<section class="sec" aria-label="Quando cada coisa passa a valer"><h2>Quando cada coisa passa a valer</h2><p class="sec-sub">A mudança vem em 2 degraus. O primeiro é o que tem prazo agora.</p><div class="tempo">' +
+    '<div class="contagem">' + contagem + '</div><div class="linha-tempo"><div class="lt-track"><span class="lt-fill" style="width:' + pos(hoje) + '%"></span>' +
+    (hoje > ini && hoje < fim ? '<span class="lt-hoje" style="left:' + pos(hoje) + '%"><span>hoje</span></span>' : '') +
+    '<span class="lt-marco ini" style="left:0"><span class="lt-data">16/10/2026</span><span class="lt-txt">Emenda 141 promulgada</span></span>' +
+    '<span class="lt-marco chave" style="left:50%"><span class="lt-data">16/12/2026</span><span class="lt-txt">2 folgas por semana e teto de 42h. Cláusulas da convenção que conflitam caem.</span></span>' +
+    '<span class="lt-marco fim" style="left:100%"><span class="lt-data">16/12/2027</span><span class="lt-txt">Teto de 40h, regra definitiva</span></span>' +
+    '</div></div></div></section>';
+
+  // KPIs
+  const comExtra = (f.dsr - h0.dsr) * C.fator;
+  const K = [];
+  K.push({nome: 'Pessoas alcançadas', big: nf0.format(C.nClt + C.foraFolgas), sec: nf0.format(C.nClt) + ' com jornada controlada' + (C.foraFolgas ? ' e ' + nf0.format(C.foraFolgas) + ' só com as 2 folgas' : ''),
+    ajuda: 'Todo empregado CLT ganha 2 folgas por semana. Quem tem jornada controlada também tem as horas reduzidas. Gerente com cargo de confiança fica fora da hora extra, mas não fora das folgas.'});
+  K.push({nome: 'Horas que somem por semana', big: nf0.format(f.gap) + '<small>h</small>', sec: 'Na fase de ' + S.fase + 'h. ' + (S.fase === '42' ? 'Em dez/27 vão ser ' + nf0.format(C.fases['40'].gap) + 'h.' : 'Em dez/26 eram ' + nf0.format(C.fases['42'].gap) + 'h.'),
+    ajuda: 'É a soma, pessoa por pessoa, das horas que deixam de existir: quem faz 44h passa a fazer ' + S.fase + 'h. Quem já faz menos não perde hora.'});
+  K.push({nome: 'Pessoas equivalentes', big: nf1.format(f.pessoas), sec: 'É o tamanho do buraco em gente de jornada inteira.',
+    ajuda: 'Horas que somem divididas pela nova jornada. Não quer dizer que você precisa contratar isso: a escada mostra quanto dá para cobrir sem gente nova.'});
+  K.push({nome: 'Valor da hora', big: reais2(h0.vh).replace('R$ ', 'R$ ') , sec: '→ <b>' + reais2(f.vh) + '</b> com ' + S.fase + 'h · <b>+' + pct((f.vh / (h0.vh || 1) - 1) * 100) + '</b>',
+    ajuda: 'O salário não muda e as horas diminuem, então cada hora fica mais cara. É a base de toda hora extra e adicional.'});
+  K.push({nome: 'Folga paga dos comissionistas', big: C.nComissionistas ? maisReais(comExtra).replace('R$ ', 'R$ ') : 'Sem comissão',
+    sec: C.nComissionistas ? nf0.format(C.nComissionistas) + ' comissionistas · por mês, com encargos' : 'Ninguém da equipe recebe comissão.',
+    ajuda: 'O DSR (a folga paga) de quem ganha comissão é calculado pelos dias de descanso. Com 2 folgas, os dias de descanso no mês passam de 4 para 8 e o DSR mais que dobra. Quem tem só salário fixo não muda.'});
+  K.push({nome: 'Custo a mais por mês', destaque: true, big: bigReais(r.delta), sec: 'No caminho recomendado, fase de ' + S.fase + 'h. São ' + curtoTxt(r.delta * 12) + ' por ano.',
+    pe: '<span class="chip ' + (r.repasse > 3 ? 'bad' : r.repasse > 1 ? 'warn' : 'ok') + '">' + (r.repasse > 3 ? 'impacto alto' : r.repasse > 1 ? 'atenção' : 'impacto baixo') + '</span><span>' + pct(r.deltaPct) + ' sobre a folha de hoje</span>',
+    ajuda: 'Diferença entre a folha com encargos hoje e a folha no caminho da escada, já com o novo DSR dos comissionistas e as horas extras que você já paga recalculadas.'});
+  K.push({nome: 'Margem líquida', big: nf1.format(C.margemHoje) + '<span class="seta">→</span>' + nf1.format(r.margem) + '<small>%</small>', sec: 'Lucro de ' + curtoTxt(C.lucroHoje) + ' → <b>' + curtoTxt(r.lucro) + '</b> por mês',
+    pe: '<span class="' + (r.margem < C.margemHoje - 0.05 ? 'neg' : 'mudo') + '">' + (r.margem < C.margemHoje - 0.05 ? '↓ ' + nf1.format(C.margemHoje - r.margem) + ' p.p.' : '→ igual') + '</span>',
+    ajuda: 'Margem de hoje contra a margem se nada mais mudar no negócio além da folha. É o pior caso, sem repassar preço.'});
+  K.push({nome: 'Repasse de preço para manter o lucro', big: pct(r.repasse) , sec: 'Quanto o preço médio teria que subir para o lucro ficar igual ao de hoje.',
+    ajuda: 'Custo a mais dividido pelo faturamento. Conta aproximada, sem o imposto sobre o repasse.'});
+  h += '<section class="sec"><h2>Os números do seu negócio</h2><p class="sec-sub">Fase de ' + faseTxt(S.fase) + '. Troque a fase no topo para ver a outra. Toque no "?" de cada número para ver a conta.</p><div class="kpis">' + K.map(kpi).join('') + '</div></section>';
+
+  // diagnóstico
+  const f42 = C.fases['42'], f40 = C.fases['40'];
+  h += '<section class="sec"><h2>Diagnóstico resumido</h2><p class="sec-sub">O que muda neste negócio, grupo a grupo.</p>' +
+    (t.diagnostico.length ? '<div class="card diag" style="margin-bottom:14px">' + t.diagnostico.map(p => '<p>' + rich(p) + '</p>').join('') + '</div>' : '') +
+    '<div class="tabela"><table><thead><tr><th scope="col">Grupo</th><th scope="col">Pessoas</th><th scope="col" style="text-align:left">Escala hoje</th><th scope="col">Horas/semana<br>hoje → 42h → 40h</th><th scope="col">Horas que somem<br>42h · 40h</th><th scope="col">Valor da hora<br>hoje → 40h</th><th scope="col">Folga paga da comissão<br>por pessoa/mês</th></tr></thead><tbody>' +
+    h0.grupos.map((g, i) => {
+      const a = f42.grupos[i], b = f40.grupos[i];
+      const dsrP = g.ncom ? (b.dsr - g.dsr) / g.ncom : 0;
+      return '<tr><th scope="row"><b>' + esc(g.nome) + '</b>' + (D.equipe.grupos[i].funcao ? '<small>' + esc(D.equipe.grupos[i].funcao) + '</small>' : '') + '</th><td>' + nf0.format(g.n) + '</td><td class="txt">' + esc(ESCALA_NOME[g.escala] || g.escala) + '</td>' +
+        '<td>' + g.h + 'h → ' + a.hN + 'h → ' + b.hN + 'h</td><td>' + (a.gap || b.gap ? nf0.format(a.gap) + 'h · ' + nf0.format(b.gap) + 'h' : '<span class="chip ok">sem perda</span>') + '</td>' +
+        '<td>' + reais2(g.vh) + ' → ' + reais2(b.vh) + '</td><td>' + (g.ncom ? '+' + reais(dsrP) + '<small>de ' + reais(g.dsr / g.ncom) + ' para ' + reais(b.dsr / g.ncom) + '</small>' : '<span class="mudo">sem comissão</span>') + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+  if ((D.equipe.fora_da_regra || []).length) h += '<div class="card" style="margin-top:14px"><h3>Quem fica fora da conta de horas</h3><ul class="lista" style="margin-top:8px">' +
+    D.equipe.fora_da_regra.map(x => '<li><b>' + esc(x.quem) + (x.n ? ' (' + nf0.format(x.n) + ')' : '') + ':</b> ' + rich(x.motivo || '') + '</li>').join('') + '</ul></div>';
+  if (t.o_que_nao_pode.length) h += '<h3 style="margin:22px 0 10px">O que você não pode fazer</h3><ul class="nao-pode">' + t.o_que_nao_pode.map(x => '<li><span aria-hidden="true">✕</span><div>' + rich(x) + '</div></li>').join('') + '</ul>';
+  h += '</section><div class="proximo no-print"><button class="btn" type="button" data-ir="escada">Ver a escada do seu negócio →</button></div>';
+  $('#pg-impacto').innerHTML = h;
+}
+
+function renderEscada(){
+  const f = F(), e = f.escada, E = e.E, tot = f.gap || 0, maxH = Math.max.apply(null, DEGRAUS.map(d => e.horas[d.k])) || 1;
+  let h = '<section class="sec"><h2>A Escada da 6x1 no seu negócio</h2><p class="sec-sub">Na fase de ' + faseTxt(S.fase) + ', somem <b>' + nf0.format(tot) + ' horas por semana</b> (' + nf1.format(f.pessoas) + ' pessoas equivalentes). A regra é subir do degrau mais barato pro mais caro e só subir quando o de baixo acabou.</p>';
+  h += '<div class="escada">' + DEGRAUS.map(d => {
+    const hrs = e.horas[d.k], custo = e.custo[d.k], vazio = hrs < 0.05 && !(d.k === 'ferramenta' && E.ferramenta.tipo === 'ia' && custo > 0);
+    let cTxt = d.k === 'hora_morta' || d.k === 'escala' ? '<span class="chip ok">custo zero</span>' : custo > 0 ? '<span class="custo">' + reais(custo) + ' por mês</span>' : '<span class="chip neutro">não usado</span>';
+    let extra = d.k === 'ferramenta' ? '<span class="chip neutro">' + esc(FERRAMENTA[E.ferramenta.tipo]) + '</span>' : d.k === 'contratar' && e.pessoasContratar ? '<span class="chip warn">' + e.pessoasContratar + (e.pessoasContratar > 1 ? ' pessoas' : ' pessoa') + '</span>' : '';
+    return '<div class="degrau d' + d.n + (vazio ? ' vazio' : '') + '"><div class="dn">' + d.n + '</div><h3>' + esc(d.nome) + '</h3>' +
+      '<div class="horas">' + nf0.format(hrs) + '<small>h/semana · ' + pct(E[d.k].share * 100, 0) + '</small></div><div class="barra"><i style="width:' + (hrs / maxH * 100) + '%"></i></div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">' + cTxt + extra + '</div>' + (E[d.k].como ? '<div class="como">' + rich(E[d.k].como) + '</div>' : '') + '</div>';
+  }).join('') + '</div><div class="escada-pe"><span>← mais barato</span><span>Total coberto: <b>' + nf0.format(tot) + 'h/semana</b> · custo da escada: <b>' + reais(e.custo.ferramenta + e.custo.contratar) + ' por mês</b> além da folha nova</span><span>mais caro →</span></div>';
+  // buraco
+  if (tot > 0) {
+    h += '<div class="card" style="margin-top:22px"><h3>O buraco de ' + nf0.format(tot) + ' horas e quem cobre cada pedaço</h3><div class="buraco" role="img" aria-label="Divisão das horas que somem por degrau">' +
+      DEGRAUS.map(d => { const v = e.horas[d.k], w = v / tot * 100; return w > 0.4 ? '<span class="s' + d.n + '" style="width:' + w + '%" title="' + esc(d.nome) + ': ' + nf0.format(v) + 'h">' + (w > 9 ? nf0.format(v) + 'h' : '') + '</span>' : ''; }).join('') +
+      '</div><div class="legenda">' + DEGRAUS.map(d => '<span><i class="" style="background:' + ['var(--bordo)', 'var(--bordo-medio)', 'var(--salmao)', 'var(--salmao-texto)'][d.n - 1] + '"></i>' + d.n + '. ' + esc(d.curto) + ': ' + nf0.format(e.horas[d.k]) + 'h</span>').join('') + '</div></div>';
+  }
+  h += '</section>';
+  h += renderGrade();
+  h += '<div class="proximo no-print"><button class="btn" type="button" data-ir="custo">Ver quanto custa cada caminho →</button></div>';
+  $('#pg-escada').innerHTML = h;
+}
+const DIAS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+function renderGrade(){
+  const grades = (D.escala && D.escala.grades) || [];
+  if (!grades.length) return '<section class="sec"><h2>Escala recomendada</h2><div class="card"><p class="mudo" style="margin:0">' + rich(D.estrategia.escala_recomendada || 'Peça ao Claude para desenhar a escala da sua equipe.') + '</p></div></section>';
+  const g = grades.find(x => String(x.fase) === S.fase) || grades[0], teto = Number(g.fase) || Number(S.fase);
+  let cob = [0, 0, 0, 0, 0, 0, 0];
+  const linhas = (g.linhas || []).map(l => {
+    const ts = (l.dias || []).slice(0, 7).map(x => turno(x, l.intervalo_min)), p = Number(l.pessoas) || 1;
+    while (ts.length < 7) ts.push({folga: true});
+    const total = ts.reduce((a, x) => a + (x.folga ? 0 : x.horas), 0), folgas = ts.filter(x => x.folga).length, maior = Math.max.apply(null, ts.map(x => x.folga ? 0 : x.horas));
+    if (l.cobertura !== false) ts.forEach((x, i) => { if (!x.folga) cob[i] += p; });
+    const ch = [];
+    ch.push('<span class="chip ' + (total <= teto + 0.01 ? 'ok' : 'bad') + '">' + fmtH(total) + ' de ' + teto + 'h</span>');
+    ch.push('<span class="chip ' + (folgas >= 2 ? 'ok' : 'bad') + '">' + folgas + (folgas === 1 ? ' folga' : ' folgas') + '</span>');
+    if (maior > 10.01) ch.push('<span class="chip bad">dia acima de 10h</span>');
+    else if (maior > 8.01) ch.push('<span class="chip neutro" title="Dia acima de 8h só vale compensado na mesma semana, com acordo individual escrito">acordo escrito</span>');
+    return '<tr><th scope="row"><b>' + esc(l.grupo) + '</b><small>' + nf0.format(p) + (p > 1 ? ' pessoas' : ' pessoa') + (l.nota ? ' · ' + esc(l.nota) : '') + '</small></th>' +
+      ts.map(x => '<td>' + (x.folga ? '<span class="turno folga">folga</span>' : '<span class="turno' + (x.horas > 8.01 ? ' longo' : '') + '">' + esc(x.ini) + ' às ' + esc(x.fim) + '<small>' + fmtH(x.horas) + '</small></span>') + '</td>').join('') +
+      '<td class="total"><div class="checks">' + ch.join('') + '</div></td></tr>';
+  });
+  const min = Array.isArray(g.cobertura_minima) ? g.cobertura_minima : null;
+  const rodape = '<tr class="cobertura"><th scope="row">Pessoas trabalhando' + (min ? '<small>mínimo necessário</small>' : '') + '</th>' + cob.map((v, i) => '<td class="' + (min && v < (Number(min[i]) || 0) ? 'falta' : '') + '">' + v + (min ? ' <span class="mudo">/ ' + (Number(min[i]) || 0) + '</span>' : '') + '</td>').join('') + '<td></td></tr>';
+  return '<section class="sec"><h2>Escala recomendada</h2><p class="sec-sub">' + rich(g.titulo || ('Fase de ' + faseTxt(S.fase))) + ' O sistema confere sozinho cada linha: horas da semana dentro do teto, 2 folgas e nenhum dia acima de 10h.</p>' +
+    '<div class="grade"><table><thead><tr><th scope="col">Grupo</th>' + DIAS.map(x => '<th scope="col">' + x + '</th>').join('') + '<th scope="col">Conferência</th></tr></thead><tbody>' + linhas.join('') + rodape + '</tbody></table></div>' +
+    (g.observacoes ? '<p class="sec-sub" style="margin-top:10px">' + rich(g.observacoes) + '</p>' : '') + '</section>';
+}
+
+const CEN = [
+  {k: 'absorver', nome: 'Absorver tudo', ajuda: 'Reorganizar sem repor hora nenhuma. É o piso de custo, mas quase nunca cabe na operação.'},
+  {k: 'hora_extra', nome: 'Cobrir tudo com hora extra', ajuda: 'O teto: repor todas as horas com extra a 50%, já com o reflexo no DSR.'},
+  {k: 'parcial', nome: 'Cobrir tudo com tempo parcial', ajuda: 'Contratar a fração exata de horas em contratos parciais.'},
+  {k: 'contratar', nome: 'Contratar jornada inteira', ajuda: 'Cabeças inteiras, arredondando para cima. Sobra hora ociosa.'},
+  {k: 'escada', nome: 'Caminho recomendado (escada)', ajuda: 'Os 4 degraus na proporção que a consultora recomendou.'}
+];
+function renderCusto(){
+  const f = F(), f42 = C.fases['42'], f40 = C.fases['40'], R = f.res;
+  let h = '<section class="sec"><h2>Simulação: quanto custa cada caminho</h2><p class="sec-sub">Folha de hoje com encargos: <b>' + reais(C.folhaHoje) + '</b> por mês (fator de encargos ' + nf2.format(C.fator) + ', ' + esc(C.regime === 'simples' ? 'Simples Nacional' : C.regime === 'presumido' ? 'Lucro Presumido' : C.regime === 'real' ? 'Lucro Real' : C.regime) + '). Lucro de hoje: <b>' + reais(C.lucroHoje) + '</b> por mês.</p>';
+  const maxD = Math.max.apply(null, CEN.map(c => Math.max(0, R[c.k].delta))) || 1;
+  h += '<div class="grid2"><div class="card"><h3>Custo a mais por mês · fase de ' + S.fase + 'h</h3><p class="sec-sub" style="margin-bottom:12px">Quanto a folha sobe em cada caminho, contra a folha de hoje.</p><div class="barras">' +
+    CEN.map(c => { const v = R[c.k].delta; return '<div class="barra-row' + (c.k === 'escada' ? ' rec' : '') + '"><span>' + esc(c.nome) + '</span><div class="barra-track" title="' + esc(c.nome) + ': ' + reais(v) + '"><b style="width:' + Math.max(0, v) / maxD * 100 + '%"></b></div><span class="barra-val">' + maisReais(v) + '<small>' + pct(R[c.k].deltaPct) + '</small></span></div>'; }).join('') + '</div></div>';
+  // margem
+  const ms = [{k: 'hoje', nome: 'Hoje', m: C.margemHoje}].concat(CEN.map(c => ({k: c.k, nome: c.nome, m: R[c.k].margem})));
+  const mMax = Math.max.apply(null, ms.map(x => x.m).concat([0.1]));
+  h += '<div class="card"><h3>Margem líquida · fase de ' + S.fase + 'h</h3><p class="sec-sub" style="margin-bottom:12px">Hoje contra cada caminho, sem repassar preço.</p><div class="barras">' +
+    ms.map(x => '<div class="barra-row' + (x.k === 'escada' ? ' rec' : x.k === 'hoje' ? ' hoje' : '') + '"><span>' + esc(x.nome) + '</span><div class="barra-track" title="' + esc(x.nome) + ': ' + pct(x.m) + '"><b style="width:' + Math.max(0, x.m) / mMax * 100 + '%"></b></div><span class="barra-val">' + pct(x.m) + (x.k === 'hoje' ? '' : '<small>' + (x.m < C.margemHoje ? MENOS + nf1.format(C.margemHoje - x.m) + ' p.p.' : 'igual') + '</small>') + '</span></div>').join('') +
+    '</div><p style="margin:14px 0 0;font-size:14px">No caminho recomendado a margem vai de <b>' + pct(C.margemHoje) + '</b> para <b>' + pct(R.escada.margem) + '</b>. Para manter o lucro, o preço médio teria que subir <b>' + pct(R.escada.repasse) + '</b>.</p></div></div>';
+  // tabela
+  h += '<div class="tabela" style="margin-top:16px"><table><thead><tr><th scope="col">Caminho</th><th scope="col">Folha/mês · 42h<br><small>dez/2026</small></th><th scope="col">Margem · 42h</th><th scope="col">Folha/mês · 40h<br><small>dez/2027</small></th><th scope="col">Margem · 40h</th><th scope="col">Repasse de preço<br>para manter o lucro</th></tr></thead><tbody>' +
+    CEN.map(c => { const x = f42.res[c.k], y = f40.res[c.k]; return '<tr class="' + (c.k === 'escada' ? 'rec' : '') + '"><th scope="row"><b>' + esc(c.nome) + '</b>' + (c.k === 'escada' ? ' <span class="chip">recomendado</span>' : '') + '<small>' + esc(c.ajuda) + '</small></th>' +
+      '<td>' + reais(x.custo) + '<small>' + maisReais(x.delta) + '</small></td><td>' + pct(x.margem) + '</td><td>' + reais(y.custo) + '<small>' + maisReais(y.delta) + '</small></td><td>' + pct(y.margem) + '</td><td>' + pct(y.repasse) + '<small>em dez/27</small></td></tr>'; }).join('') +
+    '</tbody></table></div></section>';
+  // ajuste
+  const E = f.escada.E;
+  h += '<section class="sec no-print"><h2>Ajuste a sua escada</h2><p class="sec-sub">Mexa na divisão das ' + nf0.format(f.gap) + ' horas da fase de ' + S.fase + 'h e veja o custo mudar em todo o sistema. O que você mexer fica salvo.</p><div class="grid2"><div class="card ajuste">' +
+    DEGRAUS.map(d => '<div class="aj-row"><label for="aj-' + d.k + '">' + d.n + '. ' + esc(d.nome) + '</label><input type="range" id="aj-' + d.k + '" data-aj="' + d.k + '" min="0" max="100" step="5" value="' + Math.round(E[d.k].pct) + '"><output id="aj-o-' + d.k + '">' + Math.round(E[d.k].share * 100) + '%</output></div>').join('') +
+    '<div class="aj-row"><label for="aj-tipo">Ferramenta do degrau 3</label><select class="sel" id="aj-tipo">' + Object.keys(FERRAMENTA).map(k => '<option value="' + k + '"' + (E.ferramenta.tipo === k ? ' selected' : '') + '>' + FERRAMENTA[k] + '</option>').join('') + '</select><span></span></div>' +
+    '<div class="aj-tot">Os 4 degraus são lidos como proporção: o sistema sempre fecha em 100% das horas.</div></div>' +
+    '<div class="card"><h3>Com o seu ajuste</h3><div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px">' +
+    kpi({nome: 'Custo a mais por mês', destaque: true, big: bigReais(R.escada.delta), sec: 'fase de ' + S.fase + 'h'}) + kpi({nome: 'Margem líquida', big: nf1.format(R.escada.margem) + '<small>%</small>', sec: 'hoje ' + pct(C.margemHoje)}) +
+    '</div><p class="sec-sub" style="margin:12px 0 0">Voltar ao que a consultora recomendou: <button class="btn contorno sm" type="button" id="bt-reset-escada">Restaurar</button></p></div></div></section>';
+  h += '<div class="proximo no-print"><button class="btn" type="button" data-ir="plano">Ver o plano de ação →</button></div>';
+  $('#pg-custo').innerHTML = h;
+}
+
+const COLS = [['agora', 'Fazer agora', 'agora'], ['ate_dez_2026', 'Até 16/12/2026', 'd26'], ['ate_dez_2027', 'Até 16/12/2027', 'd27'], ['monitorar', 'Monitorar', 'mon']];
+const NIVEL = {critico: ['bad', 'Crítico'], alto: ['warn', 'Alto'], moderado: ['neutro', 'Moderado'], oportunidade: ['ok', 'Oportunidade']};
+function renderPlano(){
+  const t = D.textos; let feitos = 0, todos = 0;
+  let h = '<section class="sec"><h2>Plano de ação</h2><p class="sec-sub">Marque o que já fez. O progresso fica salvo e você acompanha até dez/2027.</p><div class="plano">' +
+    COLS.map(([k, nome, cls]) => {
+      const its = t.plano[k] || []; let f = 0;
+      const lis = its.map((x, i) => { const id = k + ':' + i, o = typeof x === 'string' ? {acao: x} : x, ok = !!S.checks[id]; if (ok) f++;
+        return '<label class="item' + (ok ? ' feito' : '') + '"><input type="checkbox" data-check="' + esc(id) + '"' + (ok ? ' checked' : '') + '><span>' + rich(o.acao) + (o.quem || o.quando ? '<small>' + esc([o.quem, o.quando].filter(Boolean).join(' · ')) + '</small>' : '') + '</span></label>'; }).join('');
+      feitos += f; todos += its.length;
+      return '<div class="col ' + cls + '"><div class="col-top"><span class="label">' + nome + '</span><small>' + f + ' de ' + its.length + '</small></div><div class="prog"><i style="width:' + (its.length ? f / its.length * 100 : 0) + '%"></i></div>' + (lis || '<p class="mudo" style="font-size:13px">Nada aqui.</p>') + '</div>';
+    }).join('') + '</div><p class="sec-sub" style="margin-top:10px">' + feitos + ' de ' + todos + ' ações feitas.</p></section>';
+  if (t.riscos.length) h += '<section class="sec"><h2>Riscos e oportunidades</h2><p class="sec-sub">Do mais grave para a oportunidade.</p><div class="grid3">' +
+    t.riscos.slice().sort((a, b) => Object.keys(NIVEL).indexOf(a.nivel) - Object.keys(NIVEL).indexOf(b.nivel)).map(r => { const n = NIVEL[r.nivel] || NIVEL.moderado;
+      return '<article class="card risco ' + esc(r.nivel) + '"><span class="chip ' + n[0] + '">' + n[1] + '</span><h3>' + rich(r.titulo) + '</h3><p>' + rich(r.texto) + '</p></article>'; }).join('') + '</div></section>';
+  const fim = [];
+  if (t.pontos_a_confirmar.length) fim.push('<div class="card"><h2>Pontos a confirmar</h2><p class="sec-sub">Com o contador, o sindicato ou o advogado, antes de decidir.</p><ul class="lista">' + t.pontos_a_confirmar.map(x => '<li>' + rich(x) + '</li>').join('') + '</ul></div>');
+  fim.push('<div class="card"><h2>Peça ao Claude</h2><p class="sec-sub">Documentos prontos a partir deste sistema. O botão copia o pedido com os seus números.</p><div style="display:grid;gap:8px">' +
+    [['comunicado', 'Comunicado para a equipe'], ['contador', 'Roteiro da conversa com o contador'], ['sindicato', 'Roteiro da conversa com o sindicato patronal'], ['aditivo', 'Lista de documentos e aditivos']].map(([k, n]) => '<button class="btn contorno" type="button" data-pedir="' + k + '" style="justify-content:flex-start">' + n + '</button>').join('') + '</div></div>');
+  h += '<section class="sec"><div class="grid2">' + fim.join('') + '</div></section>';
+  $('#pg-plano').innerHTML = h;
+}
+
+const CAMPOS = [['n', 'Pessoas', 0], ['salario_medio', 'Salário médio (R$)', 0], ['horas_semanais_atuais', 'Horas/semana hoje', 0], ['comissionistas', 'Comissionistas', 0], ['comissao_media_mensal', 'Comissão média (R$)', 0], ['horas_extras_mes', 'Horas extras/mês (grupo)', 0]];
+function renderDados(){
+  const fin = D.financeiro, t = D.textos;
+  let h = '<section class="sec"><h2>Seus dados</h2><p class="sec-sub">Tudo o que o sistema usa para calcular. Clique em qualquer número para corrigir: o sistema inteiro recalcula na hora e guarda a sua edição.</p>' +
+    '<div class="tabela"><div class="tabela-topo"><span>Equipe com jornada controlada, por grupo</span>' + (S.editado ? '<button class="btn contorno sm no-print" type="button" id="bt-reset">Voltar aos números originais</button>' : '') + '</div><table><thead><tr><th scope="col">Grupo</th>' + CAMPOS.map(c => '<th scope="col">' + c[1] + '</th>').join('') + '</tr></thead><tbody>' +
+    D.equipe.grupos.map((g, i) => '<tr><th scope="row"><b>' + esc(g.nome) + '</b><small>' + esc(ESCALA_NOME[String(g.escala_atual).toLowerCase()] || g.escala_atual) + '</small></th>' +
+      CAMPOS.map(c => '<td><input class="vin" data-g="' + i + '" data-k="' + c[0] + '" inputmode="decimal" autocomplete="off" aria-label="' + esc(g.nome + ': ' + c[1]) + '" value="' + (g[c[0]] == null ? '' : nf0.format(g[c[0]])) + '"></td>').join('') + '</tr>').join('') +
+    '</tbody></table></div><div class="apoio">' +
+    [['faturamento_mensal', 'Faturamento por mês (R$)', 'Média dos últimos meses.'], ['margem_liquida_pct', 'Margem líquida (%)', 'Lucro líquido sobre o faturamento.'], ['fator_encargos', 'Fator de encargos', 'Vazio = padrão do regime (' + nf2.format(FATOR[C.regime] || 1.5) + '). Use o do seu contador se tiver.']]
+      .map(([k, n, d]) => '<label><span>' + n + '</span><input class="vin" data-f="' + k + '" inputmode="decimal" autocomplete="off" value="' + (fin[k] == null ? '' : (k === 'fator_encargos' || k === 'margem_liquida_pct' ? nf2.format(fin[k]) : nf0.format(fin[k]))) + '" placeholder="padrão"><small>' + d + '</small></label>').join('') + '</div></section>';
+  if (t.premissas.length) h += '<section class="sec"><h2>Premissas</h2><p class="sec-sub">O que entrou no cálculo sem ser um número exato seu.</p><div class="card"><ul class="lista">' + t.premissas.map(x => '<li>' + rich(x) + '</li>').join('') + '</ul></div></section>';
+  h += '<section class="sec"><p class="sec-sub" style="max-width:none">Base legal: Emenda Constitucional 141/2026 (promulgada em 16/10/2026) e CLT. A simulação usa médias e as premissas acima: hora extra com adicional de 50% e reflexo no DSR, 4,345 semanas por mês, divisor 220 → 210 → 200, folga paga dos comissionistas de 4 para 8 dias no mês. Não substitui contador, advogado nem a convenção coletiva da sua categoria.</p></section>';
+  $('#pg-dados').innerHTML = h;
+}
+
+/* ---------- 5. ações e partida ---------- */
+const REGIME = {simples: 'Simples Nacional', presumido: 'Lucro Presumido', real: 'Lucro Real', mei: 'MEI'};
+function renderHead(){
+  const n = D.negocio;
+  $('#h-negocio').textContent = n.nome || 'Seu negócio';
+  $('#h-sub').textContent = [n.segmento, n.cidade_uf, n.funcionamento, REGIME[String(n.regime_tributario).toLowerCase()]].filter(Boolean).join(' · ');
+  $('#h-eyebrow').textContent = 'Sistema da 6x1 · Emenda 141/2026';
+  const g = SEED.geradoEm ? new Date(SEED.geradoEm) : null;
+  $('#rodape-info').textContent = ['Sistema da 6x1', g && !isNaN(g) ? 'análise de ' + g.toLocaleDateString('pt-BR') : '', 'valores em R$ por mês'].filter(Boolean).join(' · ');
+  document.title = 'Sistema da 6x1 · ' + (n.nome || 'Seu negócio');
+  $$('.fase-bt').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fase === S.fase)));
+}
+function mostrarAba(){
+  $$('.pagina').forEach(p => { p.hidden = p.id !== 'pg-' + S.aba; });
+  $$('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.aba === S.aba)));
+}
+function tudo(){ C = calc(D); renderHead(); renderImpacto(); renderEscada(); renderCusto(); renderPlano(); renderDados(); mostrarAba(); setSalvo(); }
+function refrescarMenosDados(){ C = calc(D); renderHead(); renderImpacto(); renderEscada(); renderCusto(); renderPlano(); mostrarAba(); setSalvo(); }
+
+function textoParaClaude(pedido){
+  const P = {
+    comunicado: 'Escreva o comunicado para a equipe sobre a nova escala, em linguagem simples, com data de início, como fica a folga de cada grupo e quem procurar com dúvida.',
+    contador: 'Monte o roteiro da conversa com o meu contador: o que levar, o que perguntar e o que preciso que ele ajuste na folha e no ponto.',
+    sindicato: 'Monte o roteiro da conversa com o sindicato patronal da minha categoria: o que perguntar sobre a convenção e o que pode ser negociado.',
+    aditivo: 'Liste os documentos e aditivos que preciso assinar e publicar até 16/12/2026, grupo a grupo.'
+  };
+  const f = C.fases['42'], g = C.fases['40'];
+  const resumo = {negocio: D.negocio, equipe: D.equipe, financeiro: D.financeiro, escada: D.estrategia.escada,
+    resultado: {folha_hoje: Math.round(C.folhaHoje), custo_a_mais_42h: Math.round(f.res.escada.delta), custo_a_mais_40h: Math.round(g.res.escada.delta), margem_hoje: +C.margemHoje.toFixed(1), margem_40h: +g.res.escada.margem.toFixed(1)},
+    plano_feito: Object.keys(S.checks).filter(k => S.checks[k])};
+  return (pedido ? P[pedido] : 'Revise o meu Sistema da 6x1 com os números abaixo, que estão no meu painel agora, e me diga o que mudou na recomendação.') +
+    '\n\nUse a skill Consultora do Fim da Escala 6x1. Dados do meu Sistema da 6x1:\n\n' + JSON.stringify(resumo, null, 1);
+}
+async function copiar(pedido){
+  const t = textoParaClaude(pedido);
+  try { await navigator.clipboard.writeText(t); toast('Copiado. Cole no chat com o Claude.', 3500); }
+  catch (e) {
+    const m = $('#modal');
+    m.innerHTML = '<div class="modal-box" role="dialog" aria-modal="true" aria-label="Copiar"><h2>Copie e cole no chat com o Claude</h2><p class="sec-sub" style="margin:0">Selecione tudo, copie e cole na conversa.</p><textarea readonly></textarea><button class="btn" type="button" data-fechar>Fechar</button></div>';
+    m.hidden = false; const ta = $('textarea', m); ta.value = t; ta.focus(); ta.select();
+  }
+}
+let EMBUTIDO = false; try { EMBUTIDO = window.self !== window.top; } catch (e) { EMBUTIDO = true; }
+function confirmar(inp){
+  const v = lerNumero(inp.value);
+  if (v === undefined) { toast('Não entendi esse número. Use só algarismos, como 2500 ou 2,5 mil.'); tudo(); return; }
+  if (inp.dataset.g != null) { const g = D.equipe.grupos[Number(inp.dataset.g)]; if (g[inp.dataset.k] === v) return; g[inp.dataset.k] = v == null ? 0 : v; }
+  else if (inp.dataset.f) { if (D.financeiro[inp.dataset.f] === v) return; D.financeiro[inp.dataset.f] = v; }
+  S.editado = true; salvar(); refrescarMenosDados();
+  if (!$('#bt-reset')) renderDados();
+}
+function ajustar(k, valor){
+  const fase = S.fase; let e = D.estrategia.escada || {};
+  if (!(e['42'] || e['40'])) e = {'42': clone(e), '40': clone(e)};
+  e[fase] = e[fase] || {}; e[fase][k] = e[fase][k] || {};
+  if (k === 'tipo') { e[fase].ferramenta = e[fase].ferramenta || {}; e[fase].ferramenta.tipo = valor; }
+  else e[fase][k].pct = Number(valor);
+  D.estrategia.escada = e; S.editado = true; salvar(); refrescarMenosDados();
+}
+function ligar(){
+  if (EMBUTIDO) $('#bt-print').hidden = true;
+  document.addEventListener('click', ev => {
+    const t = ev.target.closest('button, [data-fechar]');
+    if (!t) { if (ev.target.id === 'modal') ev.target.hidden = true; return; }
+    if (t.classList.contains('tab') || t.dataset.ir) { S.aba = t.dataset.aba || t.dataset.ir; mostrarAba(); window.scrollTo({top: 0}); }
+    else if (t.dataset.fase) { S.fase = t.dataset.fase; tudo(); }
+    else if (t.classList.contains('q')) { const box = t.closest('.kpi'), a = box && $('.ajuda', box); if (a) { a.hidden = !a.hidden; t.setAttribute('aria-expanded', String(!a.hidden)); } }
+    else if (t.id === 'bt-copiar') copiar();
+    else if (t.dataset.pedir) copiar(t.dataset.pedir);
+    else if (t.id === 'bt-print') window.print();
+    else if (t.id === 'bt-reset') { const ch = S.checks; D = normalizar(SEED); S.checks = ch; S.editado = false; salvar(); tudo(); toast('Números originais de volta.'); }
+    else if (t.id === 'bt-reset-escada') { D.estrategia.escada = clone(SEED.estrategia.escada); salvar(); refrescarMenosDados(); toast('Escada da consultora restaurada.'); }
+    else if ('fechar' in t.dataset) $('#modal').hidden = true;
+  });
+  document.addEventListener('change', ev => {
+    const t = ev.target;
+    if (t.dataset && t.dataset.check) { S.checks[t.dataset.check] = t.checked; salvar(); renderPlano(); }
+    else if (t.id === 'aj-tipo') ajustar('tipo', t.value);
+    else if (t.dataset && t.dataset.aj) ajustar(t.dataset.aj, t.value);
+  });
+  document.addEventListener('input', ev => { const t = ev.target; if (t.dataset && t.dataset.aj) { const o = $('#aj-o-' + t.dataset.aj); if (o) o.textContent = t.value + '*'; } });
+  document.addEventListener('focusin', ev => { if (ev.target.classList && ev.target.classList.contains('vin')) setTimeout(() => { try { ev.target.select(); } catch (e) {} }, 0); });
+  document.addEventListener('focusout', ev => { if (ev.target.classList && ev.target.classList.contains('vin')) confirmar(ev.target); });
+  document.addEventListener('keydown', ev => {
+    const t = ev.target;
+    if (ev.key === 'Escape' && !$('#modal').hidden) $('#modal').hidden = true;
+    if (ev.key === 'Enter' && t.classList && t.classList.contains('vin')) { ev.preventDefault(); const todos = $$('#pg-dados .vin'), i = todos.indexOf(t); if (todos[i + 1]) todos[i + 1].focus(); else t.blur(); }
+  });
+}
+function iniciar(){
+  try { SEED = JSON.parse($('#dados').textContent); } catch (e) { SEED = null; }
+  if (!SEED || !SEED.equipe || !(SEED.equipe.grupos || []).length) {
+    $('main').innerHTML = '<div class="card"><h2>Os números deste sistema não carregaram</h2><p class="sec-sub" style="margin:6px 0 0">Volte ao chat e peça ao Claude: "monta meu Sistema da 6x1 de novo". Se você abriu o arquivo de modelo, ele ainda está sem dados.</p></div>';
+    $('#salvo').hidden = true; $$('.top-acoes .btn, .nav').forEach(b => { b.hidden = true; }); return;
+  }
+  D = normalizar(SEED);
+  S.fase = diasAte(DATAS.f42) <= 0 ? '40' : '42';
+  ligar(); tudo(); iniciarSalvamento();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();
+</script>
+</body>
+</html>
