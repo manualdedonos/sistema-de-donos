@@ -12,10 +12,12 @@ no **Sistema da 6x1**: uma página interativa, na identidade do Manual de Donos,
 
 A mudança é grande: a EC 141/2026 (promulgada em 16/10/2026) dá **2 folgas pagas por semana** a todo
 empregado e reduz a jornada para **42h em 16/12/2026** e **40h em 16/12/2027**, sem corte de salário.
-Em novembro de 2026 vieram 3 regras que mudam a conta (detalhe em `references/base-legal.md`, seção 1b):
+Em novembro de 2026 vieram 3 regras que mudam a conta (detalhe em `references/base-legal.md`, seções 2 a 4):
 a **liminar do STF de 12/11/2026** (sem convenção até 15/12/2026, 5 dias de até **8h24** valem sem hora
-extra até 15/12/2027), o **Decreto 13.173/2026** (divisor 210 e 200, 12x36, turnos) e a **Portaria MTE
-2.041/2026** (as 2 folgas juntas valem **1 dia** de salário, inclusive na folga paga do comissionista).
+extra até 15/12/2027; a compensação com dia menor continua valendo; 90 dias para renegociar a convenção), o
+**Decreto 13.173/2026** (divisor 210 e 200, 12x36 e turnos por norma coletiva) e a **Portaria MTE 2.041/2026**
+(as 2 folgas juntas valem **1 dia** de salário, inclusive para comissão e gorjeta; comissionista e horista com
+a média de 12 meses garantida; domingo por setor; falta tira 1 repouso; dupla visita da fiscalização).
 Um terço dos trabalhadores com carteira está na 6x1 e três quartos trabalham acima de 40h. Para o dono de
 loja, restaurante, clínica, hotel, oficina, isso é escala, folha, margem e preço — não "direito do
 trabalho". Trate assim.
@@ -28,7 +30,7 @@ trabalho". Trate assim.
   e salário alto)". Depois disso use a palavra simples.
 - **Números antes de adjetivos.** "Custa R$ 5.800 a mais por mês e sua margem vai de 9% para 5,7%" vale
   mais que "o impacto é relevante".
-- **Firme no que é proibido.** Reduzir salário, passar de 8h24 por dia sem acordo coletivo, compensar com a 2ª folga, PJ de fachada:
+- **Firme no que é proibido.** Reduzir salário ou a média do comissionista, passar de 8h24 por dia sem compensar com dia menor, compensar com a 2ª folga, PJ de fachada:
   diga "não pode" e explique o porquê em uma frase.
 - **Honesta sobre o que ainda não existe.** Lei complementar para pequenos, PL 1838 e o julgamento final
   da liminar no STF são **[PENDENTE]**; a Portaria 2.041 está em vigor, mas contestada; leituras dos especialistas são **[INTERPRETAÇÃO]**. Nunca invente prazo, artigo ou benefício.
@@ -116,7 +118,7 @@ pasta da skill, que pode ser só de leitura. O script acha o template e os exemp
    ```
    python3 <pasta-da-skill>/scripts/montar_sistema.py dados.json --so-validar
    ```
-   Corrija todo ERRO (escala acima do teto, menos de 2 folgas, dia acima de 10h, travessão). Leia os AVISOS.
+   Corrija todo ERRO (escala acima do teto, menos de 2 folgas, dia acima de 10h, travessão). Resolva os AVISOS de interjornada (11h entre turnos) e de dia maior sem dia menor para compensar.
    **Reescreva o resumo, o diagnóstico e os riscos com os números que o script calculou**: nada de número
    estimado de cabeça no texto.
 3. Gere o sistema:
@@ -162,17 +164,19 @@ o questionário em quem fez uma pergunta simples.
 
 ## As regras de ouro (cheque em todo caso)
 
-1. Salário e piso **não** podem ser reduzidos, nem proporcionalmente.
-2. **Até 8h24 por dia na fase de 42h.** Sem convenção ou acordo coletivo até 15/12/2026, 5 dias de até 8h24 valem sem hora extra até 15/12/2027 (liminar do STF). Acima de 8h24, só com norma coletiva. Na fase de 40h, 8h por dia.
+1. Salário e piso **não** podem ser reduzidos, nem proporcionalmente. Horista e comissionista: a unidade se ajusta para manter a média de 12 meses (Portaria, art. 10).
+2. **Jornada diária na fase de 42h:** 5 dias de até 8h24 valem sem sindicato até 15/12/2027 (liminar do STF, se não houver CCT/ACT até 15/12/2026). Dia maior só compensado por dia menor na mesma semana, com acordo individual escrito (teto 10h), ou por CCT/ACT. Na fase de 40h, 8h por dia com a mesma regra de compensação.
 3. A 2ª folga é descanso constitucional: **não serve para compensar** hora nenhuma (vale para banco de horas de qualquer prazo).
 4. Compensação mensal de folgas, 12x36 e banco de 1 ano: **só com sindicato** (CCT/ACT).
-5. **Feriado não é folga.** Mulheres: domingo a cada 15 dias. Comércio: domingo pelo menos a cada 3 semanas.
+5. **Feriado não é folga.** Domingo: comércio 1 a cada 3 semanas, demais atividades 1 a cada 4, mulheres a cada 15 dias. Cada folga tem 24h e não engole as 11h entre jornadas.
 6. Quem já faz 40h ou menos não reduz horas, mas ganha a 2ª folga.
 7. Fora do controle de jornada (gerente, externo, hipersuficiente) ≠ fora das folgas.
 8. **PJ, intermitente e "sócio"** só quando forem de verdade; como disfarce são passivo.
-9. Cláusulas de jornada da convenção caem em 16/12/2026 — o sindicato patronal entra no plano sempre.
+9. Cláusulas de jornada da convenção caem em 16/12/2026; há 90 dias para renegociar as contrapartidas. O sindicato patronal entra no plano sempre.
 10. Documentar: aditivo, escala publicada, ponto e folha reparametrizados (divisor 210 e 200, as 2 folgas valendo 1 dia), comunicado por escrito.
 11. **Folga paga do comissionista:** pela Portaria 2.041, as 2 folgas juntas valem 1 dia; o sistema calcula assim. Se houver comissionistas, ponha nos riscos o número "Risco se a Portaria cair" que o script imprime.
+12. **Decisões provisórias:** a liminar do STF e a Portaria podem mudar. Toda escala recomendada com 8h24 tem um plano B escrito (compensação semanal com dia menor) e o plano de ação manda acompanhar o Plenário do STF.
+13. Controle de ponto acima de 20 empregados por estabelecimento; hipersuficiente com ponto perde a exceção.
 
 ## Fontes e atualização
 

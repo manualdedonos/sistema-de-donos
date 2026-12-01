@@ -7,14 +7,14 @@ revisar o texto final.
 
 | Documento | Quando é obrigatório | O que precisa ter |
 | --- | --- | --- |
-| **Aditivo ao contrato de trabalho** | Recomendado para todos (a redução sem corte de salário é favorável, mas registra a nova jornada e escala). | Nova jornada semanal (42h → 40h), distribuição diária, dias de folga ou critério de rodízio, data de início, salário mantido. |
+| **Aditivo ao contrato de trabalho** | Recomendado para todos, **assinado antes de 16/12/2026**, em 2 vias com 2 testemunhas (assinatura eletrônica vale). Os horários de cada dia ficam na escala, não no contrato: o aditivo traz o total semanal, a regra de compensação, as 2 folgas e se a pessoa tem controle de jornada. | Nova jornada semanal (42h → 40h), distribuição diária, dias de folga ou critério de rodízio, data de início, salário mantido. |
 | **Acordo individual escrito de compensação** | Sempre que um dia tiver mais de 8h compensado por dia menor na mesma semana (42h em 5 dias; 4x3). | Horário por dia da semana, dia de compensação, teto de 10h, assinatura. |
-| **Acordo de banco de horas (6 meses)** | Se vai acumular saldo além do mês. | Prazo de compensação (≤ 6 meses), regra de consulta ao saldo, pagamento do saldo na rescisão. |
+| **Acordo de banco de horas (6 meses)** | Se vai acumular saldo além do mês. | Prazo de compensação (≤ 6 meses), compensação só em dia trabalhado (nunca na 2ª folga), extrato mensal ao empregado com aceite, pagamento do saldo na rescisão. Saldo formado até 15/12/2026 segue as regras antigas: zere ou documente. |
 | **Contrato de tempo parcial** | Novas contratações de até 30h (ou 26h + 6 extras). | Jornada semanal, salário proporcional, férias conforme regra do parcial. |
 | **Contrato intermitente** | Reforços para demanda descontínua. | Valor-hora (≥ mínimo-hora e ≥ do colega na mesma função), forma de convocação (3 dias), local e prazo. Guardar cada convocação e aceite. |
 | **Escala publicada** | Sempre. | Quadro mensal com dias e horários por pessoa, com antecedência (ideal 30 dias; mínimo o que a CCT exigir). |
 | **Registro de ponto reparametrizado** | Sempre. | Novo divisor (210 / 200), 2 folgas, compensação configurada. |
-| **Folha reparametrizada** | Sempre. | Divisor 210 e 200, as 2 folgas valendo juntas 1 dia (Portaria 2.041), reflexos de extras, comissionistas. |
+| **Folha reparametrizada** | Sempre. | Divisor 210 e 200, as 2 folgas valendo juntas 1 dia (Portaria 2.041), falta tira 1 repouso, horistas e comissionistas com a unidade ajustada para manter a média de 12 meses, eSocial só com horas semanais, escala e tempo parcial (art. 18). |
 | **Comunicado escrito à equipe** | Sempre. | Modelo abaixo. |
 | **Consulta ao sindicato patronal** | Se usa 12x36, compensação mensal de folgas, banco anual, domingo/feriado no comércio. | Pedir minuta ou posição da nova CCT; registrar a resposta. |
 

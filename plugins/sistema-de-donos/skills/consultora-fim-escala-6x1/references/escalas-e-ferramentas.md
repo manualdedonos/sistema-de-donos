@@ -7,12 +7,14 @@ papel que precisa assinar e o risco. Combine opções — a resposta certa quase
 
 | Escala | Como funciona | Serve para | Papel necessário | Atenção |
 | --- | --- | --- | --- | --- |
-| **42h em 5 dias (transição dez/26 → dez/27)** | 5 dias de até 8h24 (ex.: 9h às 18h24, 1h de almoço). | Todo mundo que hoje faz 44h. | Sem convenção: vale pela liminar do STF de 12/11/2026, até 15/12/2027. Aditivo e escala publicada. | Dia acima de 8h24 (8h30, 9h) só com convenção ou acordo coletivo. Se a liminar cair, volta o limite de 8h com compensação. |
+| **42h em 5 dias de até 8h24 (dez/26 a dez/27)** | 5 × 8h24 (ex.: 9h às 18h24, 1h de almoço). | Todo mundo que hoje faz 44h. A opção mais simples. | Sem CCT/ACT até 15/12/2026, vale pela liminar do STF até 15/12/2027, sem extra nos 24 min. Aditivo e escala publicada. | Decisão provisória: se o Plenário derrubar, volta o limite de 8h com compensação. Tenha o plano B (linha abaixo). |
+| **42h com dia menor (compensação semanal)** | 4 × 9h + 1 × 6h; 4 × 8h30 + 1 × 8h; 3 × 10h + 2 × 6h. | Quem prefere não depender da liminar, ou quer um dia curto (sábado de 6h no salão, dia curto no rodízio da loja). | **Acordo individual escrito** de compensação semanal (vale com ou sem a liminar). | Teto de 10h por dia; intervalo de 1h acima de 6h; compensa só dentro da semana, nunca com a 2ª folga. |
 | **5x2 · 8h/dia (padrão das 40h)** | 5 dias de 8h, 2 folgas (fixas ou em rodízio). | Modelo-base de dez/2027. Escritórios, clínicas, serviços. | Aditivo contratual + ajuste de ponto e folha. | Folgas não precisam ser seguidas nem fixas. |
-| **5x2 em rodízio** | Equipe dividida em grupos; cada grupo folga 2 dias diferentes; o negócio abre 6 ou 7 dias. | Varejo, food, farmácia, academia, pet, beleza. | Escala publicada com antecedência + acordo escrito. | Mulheres: domingo a cada 15 dias (art. 386). Comércio: domingo a cada 3 semanas (Lei 10.101). |
+| **5x2 em rodízio** | Equipe dividida em grupos; cada grupo folga 2 dias diferentes; o negócio abre 6 ou 7 dias. | Varejo, food, farmácia, academia, pet, beleza. | Escala publicada com antecedência + acordo escrito. | Domingo: comércio 1 a cada 3 semanas; demais atividades 1 a cada 4 (Portaria 2.041); mulheres a cada 15 dias (art. 386). Folga começa depois das 11h de interjornada. |
 | **4x3 · 10h/dia** | 4 dias de 10h = 40h, 3 folgas. | Operações com pico concentrado (eventos, obras, clínicas com dias cheios). | Acordo individual escrito de compensação (dentro da semana). | 10h é o teto diário absoluto. Intervalo de 1h. |
-| **Compensação mensal de folgas (§ 2º do art. 7º)** | Média de 2 folgas/semana no mês-calendário, mínimo 1 por semana. Ex.: semana de 6 dias + semana de 4 dias. | Alta temporada, fim de ano, turismo, eventos. | **Só por convenção ou acordo coletivo.** | Sem CCT/ACT não existe. Procure o sindicato patronal. |
-| **12x36** | 12h de trabalho, 36h de descanso. Média ≈ 42h/semana. | Saúde, segurança, portaria, hotelaria, indústria contínua. | Hoje: acordo individual escrito ou norma coletiva (art. 59-A). **Após dez/2026: só CCT/ACT** [INTERPRETAÇÃO]. | Para caber em 40h (dez/2027) pode precisar de folga extra no mês (14 plantões em vez de 15) ou ajuste negociado. Feriado dentro do plantão já é compensado pela escala (art. 59-A, § único). |
+| **Compensação de folgas (§ 2º do art. 7º)** | Folgas distribuídas no mês: semana com 1 folga, outra com 3. | Alta temporada, Natal em shopping, turismo, hotelaria, eventos. | **Só por convenção ou acordo coletivo.** | A liminar tirou as travas de semana e mês (os 2 repousos têm que ser gozados por inteiro); a Portaria 2.041 recolocou: repousos no mês ≥ 2 × dias ÷ 7, arredondado para cima (31 dias = 9), e 1 folga depois de no máximo 6 dias seguidos. Siga a Portaria por cautela. Nos 90 dias a partir de 16/12, portaria conjunta pode suprir a falta de acordo. |
+| **12x36** | 12h de trabalho, 36h de descanso. Média ≈ 42h/semana. | Saúde, segurança, portaria, hotelaria, indústria contínua. | Hoje: acordo individual escrito ou norma coletiva (art. 59-A). **Após 16/12/2026: só CCT/ACT** (Decreto 13.173). | Média do mês dentro de 42h (depois 40h); se passar, compensa ou paga extra. Em dez/2027 pode precisar de 14 plantões no mês em vez de 15. Feriado no plantão já compensado (art. 59-A, § único). |
+| **Turnos ininterruptos de revezamento** | 6h por dia, salvo CCT/ACT (Decreto 13.173), média mensal no limite e 2 repousos. | Indústria contínua, centrais 24h. | CCT/ACT para jornada maior. | Não confundir com rodízio de loja. |
 | **Turnos / escalas por função** | Cada função tem sua escala (cozinha ≠ salão ≠ caixa ≠ administrativo). | Qualquer negócio com mais de uma frente. | Escalas documentadas por grupo. | Resolve 80% dos casos: o administrativo vai para 5x2 fixo e a operação para rodízio. |
 
 ### Quem já está em 40h ou menos
@@ -26,7 +28,7 @@ dia por acordo individual pode não caber: negociar coletivamente ou ir para 30h
 ### Quem já faz 5x2 com 44h (sábado compensado)
 
 Folgas já estão resolvidas; o problema é de horas. Hoje: 8h48/dia compensando o sábado. Em dez/2026
-o sábado deixa de compensar. Use 5 × 8h24 (liminar do STF, sem convenção, até 15/12/2027). Em dez/2027: 5 × 8h.
+o sábado deixa de compensar. Use 5 × 8h24 (liminar do STF, sem convenção, até 15/12/2027) ou 4 dias maiores e 1 menor com acordo escrito. Em dez/2027: 5 × 8h.
 
 ## 2. Ferramentas para cobrir a operação
 
@@ -54,11 +56,18 @@ multiplicando pelos dias pagos de descanso. Pela Portaria MTE 2.041/2026, as 2 f
 - Com a EC 141 e a portaria: R$ 3.000 ÷ 22 × 4 = **R$ 545,45** (+18%)
 - Risco, se a portaria cair: R$ 3.000 ÷ 22 × 8 = **R$ 1.090,91** (+136%)
 
-Mensalista com salário fixo **não** tem aumento automático (o DSR já está no salário). A conta muda
-para quem ganha por produção ou comissão. Alternativa a avaliar com o contador: converter parte da
-comissão em fixo (respeitando a média apurada — não pode reduzir ganho) e pagar **prêmio por meta**
-(CLT art. 457, § 4º: sem natureza salarial, sem reflexos). Com a portaria em vigor, essa conversa deixou
-de ser urgente: só vale a pena se a portaria cair.
+Gorjeta segue a mesma lógica da comissão. Mensalista com salário fixo **não** tem aumento automático
+(o DSR já está no salário).
+
+**Garantia da média (Portaria, art. 10, §§ 4º e 5º):** quem ganha por hora, dia, tarefa, peça ou comissão
+não pode ter a remuneração mensal reduzida: o valor da unidade é ajustado para manter a média dos 12 meses
+anteriores a 16/12/2026. Se o vendedor vender menos porque trabalha menos, a empresa ajusta o percentual ou
+garante a média. O sistema assume a comissão média mantida; se o dono espera queda de venda por pessoa,
+avise que o custo dessa garantia entra por cima.
+
+Alternativa a avaliar com o contador: converter a comissão em fixo (pela média dos 12 meses) e pagar
+**prêmio por meta** (CLT art. 457, § 4º: sem natureza salarial, sem reflexos). É estudo caso a caso, mais
+útil se a Portaria cair e a folga paga dobrar.
 
 ## 4. Como escolher — a ordem que a consultora segue
 

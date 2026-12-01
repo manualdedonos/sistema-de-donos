@@ -119,6 +119,7 @@ picos; intermitente custa só as horas chamadas (+ ~30% de proporcionais de fér
 | --- | --- | --- |
 | 5 × 8h24 | 42h | **Sim**, sem convenção, até 15/12/2027 (liminar do STF de 12/11/2026). É a escala padrão da fase de 42h |
 | 4 × 8h24 + 1 × 8h | 41h36 | Sim, mesma regra |
-| 4 × 8h30 + 1 × 8h | 42h | Só com convenção ou acordo coletivo **[INTERPRETAÇÃO]**: sem isso, os 6 min acima de 8h24 viram extra |
-| 4 × 9h + 1 × 6h ou 3 × 10h + 2 × 6h | 42h | Só com convenção ou acordo coletivo (EC 141, art. 7º). 10h é o teto diário |
+| 4 × 8h30 + 1 × 8h | 42h | Sim, compensação semanal com **acordo individual escrito** (vale com ou sem a liminar) |
+| 4 × 9h + 1 × 6h ou 3 × 10h + 2 × 6h | 42h | Sim, com acordo individual escrito. 10h é o teto diário; intervalo de 1h acima de 6h |
+| 5 × 8h30 | 42h30 | **Não**: passa de 42h e de 8h24 sem dia menor; o excesso é extra |
 | 6 dias × 7h | 42h | **Não** — só 1 folga |

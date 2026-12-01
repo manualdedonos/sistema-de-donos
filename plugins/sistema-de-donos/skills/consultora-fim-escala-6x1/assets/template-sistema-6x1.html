@@ -655,8 +655,13 @@ function renderGrade(){
     const ch = [];
     ch.push('<span class="chip ' + (total <= teto + 0.01 ? 'ok' : 'bad') + '">' + fmtH(total) + ' de ' + teto + 'h</span>');
     ch.push('<span class="chip ' + (folgas >= 2 ? 'ok' : 'bad') + '">' + folgas + (folgas === 1 ? ' folga' : ' folgas') + '</span>');
+    const menor = Math.min.apply(null, ts.map(x => x.folga ? 99 : x.horas)), lim = teto === 42 ? 8.41 : 8.01;
+    let inter = false;
+    ts.forEach((x, i) => { const y = ts[(i + 1) % 7]; if (!x.folga && !y.folga && x.ini && y.ini) { const fi = minutos(x.fim), ii = minutos(x.ini), nx = minutos(y.ini); const fim = fi > ii ? fi : fi + 1440; if (1440 + nx - fim < 660) inter = true; } });
+    if (inter) ch.push('<span class="chip bad" title="Precisa de 11h de descanso entre o fim de um turno e o começo do outro">interjornada</span>');
+    if (maior > lim && menor > 7.99) ch.push('<span class="chip bad" title="Dia acima do limite sem um dia menor na mesma semana para compensar: o excesso vira hora extra">sem dia menor</span>');
     if (maior > 10.01) ch.push('<span class="chip bad">dia acima de 10h</span>');
-    else if (teto === 42 && maior > 8.41) ch.push('<span class="chip neutro" title="Dia acima de 8h24 na fase de 42h só com convenção ou acordo coletivo; sem isso, o que passa de 8h24 é hora extra">acordo coletivo</span>');
+    else if (teto === 42 && maior > 8.41) ch.push('<span class="chip neutro" title="Dia acima de 8h24 só vale compensado por um dia menor na mesma semana, com acordo individual escrito (ou por convenção coletiva)">acordo escrito</span>');
     else if (teto === 42 && maior > 8.01) ch.push('<span class="chip ok" title="Liminar do STF de 12/11/2026: sem convenção até 15/12/2026, 5 dias de até 8h24 valem sem hora extra até 15/12/2027">até 8h24 (STF)</span>');
     else if (maior > 8.01) ch.push('<span class="chip neutro" title="Dia acima de 8h só vale compensado na mesma semana, com acordo escrito">acordo escrito</span>');
     return '<tr><th scope="row"><b>' + esc(l.grupo) + '</b><small>' + nf0.format(p) + (p > 1 ? ' pessoas' : ' pessoa') + (l.nota ? ' · ' + esc(l.nota) : '') + '</small></th>' +
@@ -741,7 +746,7 @@ function renderDados(){
     [['faturamento_mensal', 'Faturamento por mês (R$)', 'Média dos últimos meses.'], ['margem_liquida_pct', 'Margem líquida (%)', 'Lucro líquido sobre o faturamento.'], ['fator_encargos', 'Fator de encargos', 'Vazio = padrão do regime (' + nf2.format(FATOR[C.regime] || 1.5) + '). Use o do seu contador se tiver.']]
       .map(([k, n, d]) => '<label><span>' + n + '</span><input class="vin" data-f="' + k + '" inputmode="decimal" autocomplete="off" value="' + (fin[k] == null ? '' : (k === 'fator_encargos' || k === 'margem_liquida_pct' ? nf2.format(fin[k]) : nf0.format(fin[k]))) + '" placeholder="padrão"><small>' + d + '</small></label>').join('') + '</div></section>';
   if (t.premissas.length) h += '<section class="sec"><h2>Premissas</h2><p class="sec-sub">O que entrou no cálculo sem ser um número exato seu.</p><div class="card"><ul class="lista">' + t.premissas.map(x => '<li>' + rich(x) + '</li>').join('') + '</ul></div></section>';
-  h += '<section class="sec"><p class="sec-sub" style="max-width:none">Base legal: Emenda Constitucional 141/2026 (promulgada em 16/10/2026), Decreto 13.173/2026, Portaria MTE 2.041/2026 e CLT. A simulação usa médias e as premissas acima: hora extra com adicional de 50% e reflexo no DSR, 4,345 semanas por mês, divisor 220 → 210 → 200, as 2 folgas valendo juntas 1 dia de salário (Portaria MTE 2.041/2026), dias de até 8h24 sem convenção na fase de 42h (liminar do STF de 12/11/2026, até 15/12/2027). Não substitui contador, advogado nem a convenção coletiva da sua categoria.</p></section>';
+  h += '<section class="sec"><p class="sec-sub" style="max-width:none">Base legal: Emenda Constitucional 141/2026 (promulgada em 16/10/2026), Decreto 13.173/2026, Portaria MTE 2.041/2026 e CLT. A simulação usa médias e as premissas acima: hora extra com adicional de 50% e reflexo no DSR, 4,345 semanas por mês, divisor 220 → 210 → 200, as 2 folgas valendo juntas 1 dia de salário (Portaria MTE 2.041/2026), dias de até 8h24 sem convenção na fase de 42h (liminar do STF de 12/11/2026, até 15/12/2027) e dias maiores compensados na mesma semana com acordo escrito. Não substitui contador, advogado nem a convenção coletiva da sua categoria.</p></section>';
   $('#pg-dados').innerHTML = h;
 }
 

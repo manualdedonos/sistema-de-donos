@@ -140,7 +140,7 @@
    {
     "fase": 42,
     "titulo": "Semana-modelo a partir de 16/12/2026.",
-    "observacoes": "As 2 duplas do suporte trocam a cada semana: cada pessoa faz o sábado a cada 2 semanas. Dias de até 8h24 valem sem convenção até 15/12/2027 (liminar do STF de 12/11/2026). Acima disso, só com acordo ou convenção coletiva.",
+    "observacoes": "As 2 duplas do suporte trocam a cada semana: cada pessoa faz o sábado a cada 2 semanas. Dias de até 8h24 valem sem convenção até 15/12/2027 (liminar do STF de 12/11/2026). Dia maior só compensado por um dia menor na mesma semana, com acordo escrito.",
     "linhas": [
      {
       "grupo": "Consultores de implementação",
@@ -293,7 +293,7 @@
    "Com 40% de margem, a 6x1 não ameaça o resultado. Ameaça a entrega: o risco é perder 80 horas de trabalho por semana sem perceber. Por isso a escada começa cortando reunião e colocando IA, não contratando."
   ],
   "o_que_nao_pode": [
-   "Passar de 8h24 por dia em dez/26 sem acordo ou convenção coletiva: o que passar disso vira hora extra.",
+   "Fazer dia acima de 8h24 sem acordo escrito e sem um dia menor na mesma semana: o excesso vira hora extra.",
    "Usar a 2ª folga do suporte para compensar o sábado ou qualquer hora a mais.",
    "Reduzir salário ou comissão por causa das horas a menos.",
    "Cobrir a falta de gente com mais PJ. Os 2 desenvolvedores PJ já têm indício de vínculo."

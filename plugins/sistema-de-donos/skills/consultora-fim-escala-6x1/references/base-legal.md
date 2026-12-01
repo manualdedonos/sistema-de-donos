@@ -1,128 +1,182 @@
-# Base legal — o que a lei diz, sem juridiquês
+# Base legal: o que a lei diz, sem juridiquês
 
-Posição em 01/12/2026. Antes de concluir qualquer diagnóstico, confirme na internet se houve novidade
-(julgamento da liminar no STF, novas portarias do MTE, PL 1838/2026, lei complementar para pequenos, novas convenções coletivas).
+**Posição em 01/12/2026.** Antes de concluir qualquer diagnóstico, confirme na internet se houve novidade:
+julgamento da liminar no Plenário do STF, portaria conjunta ou novas portarias do MTE, PL 1838/2026, lei para
+micro e pequenas empresas e regimes diferenciados (o STF pediu ao Congresso em 180 dias), novas convenções.
 
 Legenda usada em toda a skill:
-- **[CONFIRMADO]** está na Constituição ou na CLT hoje.
-- **[INTERPRETAÇÃO]** leitura majoritária dos especialistas, mas ainda sem lei ou decisão fechando o ponto.
-- **[PENDENTE]** depende de lei que ainda não existe ou está tramitando.
+- **[CONFIRMADO]** está na Constituição, na CLT, no Decreto 13.173/2026 ou na Portaria MTE 2.041/2026.
+- **[LIMINAR]** vale pela decisão provisória do STF de 12/11/2026, até o Plenário julgar.
+- **[INTERPRETAÇÃO]** leitura majoritária dos especialistas, sem lei ou decisão fechando o ponto.
+- **[PENDENTE]** depende de lei ou decisão que ainda não existe.
+
+A ordem das normas: **Constituição (EC 141) > liminar do STF > lei (CLT, Lei 605/49) > Decreto 13.173 > Portaria
+MTE 2.041**. A portaria não pode contrariar a liminar; onde ela recoloca algo que a liminar afastou, há insegurança.
 
 ---
 
 ## 1. A Emenda Constitucional 141/2026, artigo por artigo
 
-Promulgada pelo Congresso em **16/10/2026** (sem sanção presidencial — emenda constitucional não passa pelo
-Presidente). Veio da PEC 221/2019; aprovada na Câmara em 27/05/2026 (461 a 19) e no Senado em 14/10/2026 (75 a 1).
+Promulgada pelo Congresso em **16/10/2026**, sem sanção presidencial. Veio da PEC 221/2019: Câmara em
+27/05/2026 (461 a 19) e Senado em 14/10/2026 (75 a 1, texto idêntico, sem voltar à Câmara).
 
 | Artigo | O que diz | Tradução para o dono |
 | --- | --- | --- |
-| Art. 1º — novo inciso XIII do art. 7º da CF | Jornada normal de no máximo **8h por dia e 40h por semana**; compensação e redução por acordo ou convenção coletiva. | O teto cai de 44h para 40h. O limite de 8h/dia continua. |
-| Art. 1º — novo inciso XV do art. 7º | **Repouso semanal remunerado de 2 dias**, um deles preferencialmente aos domingos. | Todo mundo passa a ter 2 folgas pagas por semana. Domingo é preferência, não obrigação (ver exceções abaixo). |
-| Art. 1º — § 2º do art. 7º | Em casos excepcionais, **convenção ou acordo coletivo** pode criar regime compensatório que garanta, **na média do mês-calendário, 2 folgas por semana**, com pelo menos 1 folga a cada semana. | É a "compensação mensal de folgas": semanas com 1 folga compensadas por semanas com 3. **Só com sindicato** (CCT/ACT), nunca por acordo individual. |
-| Art. 1º — § 3º do art. 7º | Lei poderá criar regimes diferenciados de jornada e descanso dentro dos limites dos incisos XIII a XV. | Porta aberta para regras especiais por categoria (12x36, turnos ininterruptos etc.), via lei. |
-| Art. 2º | Vale para contratos em vigor, **sem redução de salário, nominal ou proporcional**. Parágrafo único: vale também para pisos salariais. | Ninguém pode ter salário ou piso reduzido porque trabalha menos horas. |
-| Art. 3º | **Dois meses após a publicação**, cláusulas de acordos e convenções coletivas sobre jornada e descanso incompatíveis com a emenda **perdem eficácia**. | Em 16/12/2026 a parte da sua convenção que fala de escala/folga pode simplesmente deixar de valer. O resto da convenção continua. |
-| Art. 4º | Jornadas já fixadas em até 40h não sofrem redução proporcional; o inciso XV (2 folgas) se aplica. | Quem já faz 40h, 36h ou 30h não reduz mais horas — mas passa a ter 2 folgas semanais. |
-| Art. 5º | **Lei complementar poderá** criar medidas de transição para **MEI, microempresa e empresa de pequeno porte**, condicionadas à manutenção dos empregos. | **[PENDENTE]** Não existe projeto, texto nem prazo. Até lá, o calendário é o mesmo para todos os portes. |
-| Art. 6º | Transição: **I —** 2 meses após a publicação, teto de **42h**; **II —** 1 ano depois disso, teto de **40h**. | 16/12/2026 → 42h. 16/12/2027 → 40h. |
-| Art. 7º | Durante a fase de 42h, convenção ou acordo coletivo pode ampliar a jornada diária para distribuir as 42h, respeitadas as 2 folgas. | O sindicato pode autorizar dias maiores que 8h para fechar 42h em 5 dias. Sem CCT/ACT, o teto diário continua 8h + compensação dentro da semana. |
-| Art. 8º — "hipersuficientes" | Empregado com **diploma de nível superior** e remuneração **≥ 2,5× o teto do INSS** (hoje **R$ 21.188,87**; teto RGPS 2026 = R$ 8.475,55) fica **fora das regras de duração e controle de jornada**, salvo opção do empregador ou previsão coletiva. **Mantém as 2 folgas.** Justiça do Trabalho é competente. | Gerente/diretor com diploma e salário alto não marca ponto nem gera hora extra — mas tem direito às 2 folgas. O valor muda todo ano com o teto do INSS. |
-| Art. 9º | Contratos com o poder público que dependem de mão de obra: aplicação via aditivo com reequilíbrio, em até 1 ano. | Quem presta serviço para prefeitura/estado/União (terceirização, concessão): negociar aditivo. |
-| Art. 10 | Vigência: inciso XV (2 folgas) em 2 meses; o resto na publicação. | — |
+| Art. 1º, inciso XIII do art. 7º da CF | Jornada normal de até **8h por dia e 40h por semana**; compensação e redução por acordo ou convenção coletiva. | O teto cai de 44h para 40h. O limite de 8h por dia continua (ver a liminar, seção 2). |
+| Art. 1º, inciso XV do art. 7º | **Repouso semanal remunerado de 2 dias**, um deles preferencialmente aos domingos. | Todo mundo tem 2 folgas pagas por semana. Domingo é preferência, não obrigação. |
+| Art. 1º, § 2º do art. 7º | Em casos excepcionais, **convenção ou acordo coletivo** pode criar regime compensatório com média de 2 folgas por semana no mês, com pelo menos 1 por semana. | "Compensação de folgas": semana com 1 folga compensada por outra com 3. **Só com sindicato.** A liminar tirou as travas de semana e mês; a Portaria recolocou uma fórmula (seção 4). |
+| Art. 1º, § 3º do art. 7º | Lei poderá criar regimes diferenciados dentro dos limites dos incisos XIII a XV. | Porta para regras por setor. O STF pediu ao Congresso uma lei em 180 dias (comércio sazonal, agro, turismo, embarcações). |
+| Art. 2º | Vale para contratos em vigor, **sem redução de salário, nominal ou proporcional**, inclusive pisos. | Ninguém tem salário ou piso reduzido por trabalhar menos. |
+| Art. 3º | Em 2 meses, cláusulas coletivas sobre jornada e descanso incompatíveis **perdem eficácia**. | Em 16/12/2026 essa parte da convenção cai; o resto continua. A liminar deu 90 dias para renegociar as contrapartidas. |
+| Art. 4º | Jornadas já fixadas em até 40h não são reduzidas; as 2 folgas valem. | Quem faz 40h, 36h ou 30h não reduz horas, mas ganha a 2ª folga. |
+| Art. 5º | Lei complementar **poderá** criar transição para MEI, ME e EPP, condicionada à manutenção do emprego. | **[PENDENTE]** Não existe. O STF apelou ao Congresso por uma lei em 180 dias, sem reduzir as 42h nem as folgas. Até lá, mesmo calendário para todos. |
+| Art. 6º | Transição: 42h em 2 meses; 40h 1 ano depois. | 16/12/2026: 42h. 16/12/2027: 40h. |
+| Art. 7º | Na fase de 42h, convenção ou acordo coletivo pode ampliar a jornada diária para distribuir as 42h, respeitadas as 2 folgas. | Com sindicato, dias maiores que 8h. Sem sindicato, ver a liminar (8h24) e a compensação semanal. |
+| Art. 8º, hipersuficientes | Diploma de nível superior e remuneração **≥ 2,5× o teto do INSS** (hoje **R$ 21.188,87**): fora das regras de duração e controle de jornada, salvo opção do empregador ou norma coletiva. **Mantém as 2 folgas.** Justiça do Trabalho competente. | Não marca ponto nem gera extra, mas folga 2 dias. Se a empresa controlar o ponto, perde a exceção (Portaria, art. 9º). Remuneração variável conta pela média de 12 meses. O valor muda todo ano. |
+| Art. 9º | Contratos com o poder público que dependem de mão de obra: aditivo com reequilíbrio. | A liminar reduziu o prazo de 1 ano para **180 dias** da publicação (até 14/04/2027), inclusive licitações em andamento. |
+| Art. 10 | Vigência: 2 folgas em 2 meses; o resto na publicação. | — |
 
-### As datas, sem ambiguidade
+### As datas
 
 | Data | O que acontece |
 | --- | --- |
-| 16/10/2026 | Promulgação. Prazos começam a contar. |
-| Até 15/12/2026 | Valem as regras e convenções atuais (44h, 1 folga). |
-| **16/12/2026** | Teto de **42h** + **2 folgas semanais** para todos. Cláusulas coletivas incompatíveis caem. |
-| **16/12/2027** | Teto de **40h**. Regra definitiva. |
+| 16/10/2026 | Promulgação. |
+| 12/11/2026 | Liminar do STF (ADIs 8.041 e 8.042). |
+| 19/11/2026 | Decreto 13.173/2026 (DOU extra). |
+| 23/11/2026 | Portaria MTE 2.041/2026 (DOU extra; retificada em 25/11/2026). |
+| Até 15/12/2026 | Regras atuais (44h, 1 folga). Último dia para ter CCT/ACT que distribua as 42h; sem ela, vale a regra das 8h24 da liminar. Saldo de banco de horas formado até aqui segue as regras antigas. |
+| **16/12/2026** | **42h** e **2 folgas** para todos os portes. Cláusulas coletivas incompatíveis caem. Começam os 90 dias para renegociar contrapartidas e os 90 dias de fiscalização orientadora (dupla visita). |
+| 14/04/2027 | Fim do prazo de adaptação dos contratos com o poder público (180 dias da publicação). |
+| 15/12/2027 | Último dia da regra das 8h24 sem convenção. |
+| **16/12/2027** | **40h**. Novos 90 dias de dupla visita. |
 
-Algumas fontes falam em 17/12 ("dois meses" contados de forma diferente). Trate **16/12** como data-limite segura:
-tudo pronto antes disso.
+Algumas fontes falam em 17/12. Trate **16/12** como data-limite segura.
 
-### Quem a emenda NÃO alcança
+### Quem a emenda alcança e quem não
 
-- Servidores públicos estatutários (União, estados, DF, municípios).
-- PJ e autônomos de verdade (estão fora da CLT inteira — ver seção 4).
-- Sócios que trabalham no próprio negócio (não são empregados).
+- Alcança empregados urbanos, rurais, domésticos e, no que couber, avulsos (Decreto 13.173), inclusive tempo parcial e regimes especiais.
+- Não alcança: servidores estatutários; PJ e autônomos de verdade (fora da CLT); sócios.
+- Empregados de estatais em concorrência passam a ter o tratamento de hipersuficiente do setor privado (liminar).
 
 ---
 
-## 1b. O que veio em novembro de 2026 (muda a conta)
+## 2. A liminar do STF de 12/11/2026 [LIMINAR]
 
-| Norma | O que diz | Tradução para o dono |
+Decisão monocrática do min. Flávio Dino nas ADIs 8.041 (CNC) e 8.042 (CNI), com efeito para todos. Foi levada ao
+Plenário presencial, sem data; pode ser confirmada, mudada ou derrubada. **O que não muda:** 42h e 2 repousos em
+16/12/2026 e 40h em 16/12/2027, em nenhuma hipótese. Os 8 pontos:
+
+1. **42h em 5 dias:** sem CCT ou ACT celebrado até 15/12/2026, a empresa pode distribuir as 42h em **5 dias de até 8h24**, sem adicional pelos 24 minutos, até 15/12/2027. A negociação coletiva segue preferencial e **a compensação com dia menor na mesma semana continua válida** (ex.: 4 × 9h + 6h; 4 × 8h30 + 8h), por acordo individual escrito. O que passar de 8h24 sem compensação, ou de 42h na semana, é hora extra.
+2. **Normas coletivas:** cláusulas incompatíveis caem em 16/12/2026; as demais valem até o fim da vigência. **90 dias**, a partir de 16/12, para renegociar as contrapartidas. Não renegociar não extingue contrapartidas nem autoriza mudança unilateral.
+3. **Neutralidade salarial:** salários e pisos mantidos. Manter o salário de quem teve a jornada reduzida não gera equiparação com quem foi contratado em outras condições.
+4. **Compensação de folgas por CCT ou ACT:** caem as travas de semana e mês, desde que os 2 repousos sejam integralmente gozados. Nos primeiros 90 dias, portaria conjunta dos ministérios pode regular onde a negociação falhar; depois, só norma coletiva.
+5. **Regimes diferenciados por setor:** apelo ao Congresso para legislar em 180 dias (comércio sazonal, agro, turismo, embarcações). A lei pode modular a forma de gozo, nunca afastar as 42h nem os 2 repousos.
+6. **ME e EPP:** apelo ao Congresso para disciplinar em 180 dias, sem reduzir jornada nem repousos. Até lá, regras gerais.
+7. **Contratos com o poder público:** 180 dias da publicação da emenda, inclusive licitações em andamento.
+8. **Estatais e hipersuficientes:** empregados de estatais em concorrência com o mesmo tratamento dos hipersuficientes do setor privado.
+
+---
+
+## 3. Decreto 13.173/2026 (19/11/2026) [CONFIRMADO]
+
+| Tema | Regra |
+| --- | --- |
+| Salário-hora (art. 5º) | Divisor **210** com 42h e **200** com 40h (hoje 220). Prevalece divisor menor mais favorável (lei, CCT, ACT, contrato). Ex.: salário de R$ 3.000: R$ 13,64 → R$ 14,29 → R$ 15,00. Não é reajuste do salário mensal. |
+| Turnos ininterruptos de revezamento | 6h por dia, salvo CCT ou ACT, com média mensal dentro do limite semanal e 2 repousos. |
+| 12x36 | Depende de norma coletiva. Se a média do mês passar do limite semanal (42h, depois 40h), compensa ou paga extra. |
+| Alcance | Urbanos, rurais, domésticos e, no que couber, avulsos. Efeitos nos prazos da emenda. |
+| Complemento | O MTE regula o repouso semanal e os regimes especiais (feito pela Portaria 2.041). Não trata das 8h24 nem dos 90 dias, que seguem a liminar. |
+
+**[INTERPRETAÇÃO]** O TST validou, em tese vinculante (Tema 316), cláusula coletiva que fixa divisor 220 para 40h
+semanais; não está claro como isso convive com o decreto. Se a CCT do cliente tiver divisor próprio, mande ao advogado.
+
+---
+
+## 4. Portaria MTE 2.041/2026 (DOU 23/11/2026, retificada em 25/11) [CONFIRMADO, contestada]
+
+| Tema | Regra | Tradução para o dono |
 | --- | --- | --- |
-| **Liminar do STF, 12/11/2026** (min. Flávio Dino, ADIs 8.041 da CNC e 8.042 da CNI) | Sem convenção ou acordo coletivo celebrado até 15/12/2026, as 42h podem ser distribuídas em **5 dias de até 8h24**, sem adicional de hora extra sobre os 24 minutos, até 15/12/2027. Afastou limites semanais e mensais para a distribuição das folgas, que pode ser definida em norma coletiva, garantidos os 2 repousos. Caso levado ao plenário presencial, sem data; a liminar vale até o julgamento. | Em dez/26, a escala mais simples (5 × 8h24, ex.: 9h às 18h24 com 1h de almoço) é lícita sem sindicato. **[INTERPRETAÇÃO]** A liminar cobre só dias de até 8h24: dia maior (8h30, 9h) ou o que passar de 42h na semana continua hora extra, salvo norma coletiva. |
-| **Decreto 13.173/2026** (DOU extra de 19/11/2026) | Salário-hora com divisor **210** (42h) e **200** (40h); vale o divisor menor se lei ou norma coletiva fixar. 12x36: se a média semanal do mês passar do limite, compensa ou paga extra, nas condições da norma coletiva. Turno ininterrupto: 6h/dia, salvo norma coletiva. MTE edita os atos complementares. | Confirma a conta do sistema (divisor 220 → 210 → 200). |
-| **Portaria MTE 2.041/2026** (DOU extra de 23/11/2026) | As 2 folgas, **em conjunto, valem 1 dia de trabalho** (mensalista: continuam dentro do salário). Reflexo de horas extras habituais e de parcelas variáveis (**comissões incluídas**) limitado a 1/6 do total semanal. Falta injustificada tira 1 DSR. Regime compensatório por norma coletiva com pelo menos 1 folga a cada 6 dias seguidos. Trabalho em dia de repouso: em dobro, salvo folga na mesma semana. | A folga paga do comissionista **não dobra**: o sistema calcula com 22 dias trabalhados e 4 dias pagos de repouso no mês (antes, 26 e 4). **[INTERPRETAÇÃO]** A portaria é contestada (há quem defenda que cada folga vale 1 dia): mostre sempre o risco de a folga paga dobrar (22 e 8), que o script calcula. |
+| Valor dos 2 repousos (art. 11) | Os 2 repousos, **em conjunto, valem 1 dia de trabalho** (mensalista: já no salário). Horista: a jornada semanal dividida por 6; pode incorporar 16,667% à hora, discriminado no recibo (salário complessivo segue proibido). Reflexo de extras habituais e variáveis (**comissões e gorjetas incluídas**) em 1/6 do apurado na semana. | A folga paga do comissionista sobe pouco: R$ 3.000 de comissão → R$ 461 hoje, R$ 545 com a portaria (comissão ÷ 22 dias trabalhados × 4). Se cada repouso valesse 1 dia (tese de sindicatos), iria a R$ 1.091. |
+| Remuneração por unidade (art. 10, §§ 4º e 5º) | Para quem ganha por hora, dia, tarefa, peça ou **comissão**, o valor da unidade é ajustado para **manter a remuneração mensal**, pela média dos 12 meses anteriores a 16/12/2026 (ou do contrato, se menor). Divisores mais favoráveis ficam preservados. | Horista e comissionista não podem ganhar menos por trabalhar menos. Se a comissão do mês cair por causa das horas, a empresa ajusta o percentual ou a base. O sistema assume a comissão média mantida. |
+| Falta injustificada (art. 12) | Retira o "valor único" do repouso da semana (segunda a domingo), e o feriado da semana. DSR e feriado no mesmo dia não se acumulam. | Desconte 1 repouso, não 2. Quem descontou 2 responde pela diferença. |
+| Os repousos | 24h consecutivas cada, podem ser seguidos, **não absorvem o intervalo de 11h entre jornadas**. Trabalho no repouso: pago em dobro, salvo folga na mesma semana. | Folga começa a contar depois das 11h de descanso entre jornadas. |
+| Domingo | Comércio: repouso no domingo pelo menos **1 a cada 3 semanas**. Demais atividades: **1 a cada 4 semanas**. Mulheres: escala de revezamento **quinzenal** (art. 386 da CLT). | Desenhe o rodízio de domingo por setor. |
+| Regime mensal por CCT/ACT | Repousos no mês ≥ **2 × dias do mês ÷ 7, arredondado para cima** (31 dias exigem 9), com pelo menos 1 repouso depois de no máximo 6 dias seguidos. Limite médio semanal aferido no mês-calendário, inclusive nas escalas especiais. | Recoloca travas que a liminar afastou: insegurança; siga a fórmula por cautela. |
+| Férias | Não podem começar nos 2 dias antes de feriado ou repouso. | Com sábado e domingo de folga, férias começam de segunda a quarta. |
+| Hipersuficiente (art. 9º) | Com controle de ponto, aplicam-se todas as regras de jornada. Variável pela média de 12 meses. | Mapeie e tire o grupo do ponto, se for o caso. |
+| Banco de horas | Saldo formado até 15/12/2026 segue as regras antigas. | Zere ou documente o saldo antes de 16/12. |
+| Fiscalização | **Dupla visita** (orientadora) nos 90 dias após 16/12/2026 e após 16/12/2027. | A 1ª visita orienta; a 2ª multa. |
+| eSocial (art. 18) | Na transição, informam-se só horas semanais, escala e tempo parcial. | Peça ao contador. |
 
 ---
 
-## 2. CLT: os artigos que o dono vai usar na prática
+## 5. CLT e leis que o dono vai usar
 
-| Tema | Artigo | Regra [CONFIRMADO] | O que muda com a EC 141 |
+| Tema | Base | Regra | Com a EC 141 |
 | --- | --- | --- | --- |
-| Jornada | CLT art. 58 | 8h/dia, 44h/semana. | Teto semanal vira 42h (dez/26) e 40h (dez/27). O PL 1838 vai atualizar o texto. |
-| Compensação no mês | CLT art. 59, § 6º | Compensação dentro do **mesmo mês** pode ser por acordo individual, até tácito. | Continua. Mas a hora a mais de um dia só compensa com hora a menos em **outro dia trabalhado** — nunca com a 2ª folga. |
-| Banco de horas 6 meses | CLT art. 59, § 5º | Por **acordo individual escrito**, compensação em até 6 meses. | Continua, com a mesma regra: compensa em dias trabalhados, dentro de 5 dias por semana. |
-| Banco de horas 1 ano | CLT art. 59, § 2º | Por **convenção ou acordo coletivo**, compensação em até 1 ano. Teto de 10h/dia em qualquer regime. | Continua. |
-| Hora extra | CLT art. 59 | Máximo 2h extras/dia, adicional mínimo de **50%**. | Da 43ª/44ª hora (fase 42h) e da 41ª em diante (fase 40h) vira extra. Divisor menor → hora mais cara. |
-| 12x36 | CLT art. 59-A | 12h de trabalho por 36h de descanso, por **acordo individual escrito ou norma coletiva**. | Média ≈ 42h/semana. **[INTERPRETAÇÃO]** Depois de dez/2026 só se sustenta por CCT/ACT (precisa do regime compensatório mensal de folgas do § 2º). Para fechar em 40h em dez/2027 pode exigir ajuste. |
-| Tempo parcial | CLT art. 58-A | Até **30h/semana sem extras**, ou até **26h + até 6 extras**. Salário proporcional. | Ferramenta para cobrir fim de semana e picos. **[PENDENTE]** Os limites podem ser recalibrados pelo PL 1838. |
-| Intermitente | CLT arts. 443 § 3º e 452-A | Contrato escrito; convocação com **3 dias de antecedência**; paga só as horas trabalhadas (+ férias, 13º e DSR proporcionais). | Serve para demanda **descontínua** (eventos, picos). Usar para cobrir rotina fixa é risco de reconhecimento de contrato comum. |
-| Fora do controle de jornada | CLT art. 62 | I — atividade externa sem controle possível; II — gerente com poder de mando e gratificação ≥ 40%; III — teletrabalho por produção/tarefa. | Continuam fora de hora extra. **Mas têm direito às 2 folgas** (repouso vem da Constituição e da Lei 605/49, não do art. 62). |
-| Descanso semanal | CLT art. 67 + Lei 605/1949 | 24h consecutivas, preferencialmente domingo. | Passa a ser 2 dias. |
-| Intervalo | CLT art. 71 | Jornada > 6h: intervalo mínimo de 1h (pode reduzir a 30min por CCT); 4h a 6h: 15 min. | Quem alongar dias de 6h para 7h30 passa a dever 1h de intervalo. |
-| Mulheres e domingo | CLT art. 386 | Escala de revezamento quinzenal que favoreça o repouso **dominical** para mulheres. | Continua: 2 folgas não substituem o domingo a cada 15 dias para mulheres. |
-| Comércio e domingo | Lei 10.101/2000, art. 6º | Trabalho aos domingos no comércio varejista autorizado; repouso deve cair no domingo **pelo menos 1 vez a cada 3 semanas**; feriados dependem de convenção coletiva. | Continua. Confirmar na CCT da categoria e na lei municipal. |
-| Hipersuficiente na CLT | CLT art. 444, parágrafo único | Diploma + salário ≥ 2× teto INSS pode negociar individualmente. | A EC 141 criou patamar próprio (2,5×) para **jornada**: fora do controle de ponto. |
-| Prêmios | CLT art. 457, § 4º | Prêmios por desempenho extraordinário **não têm natureza salarial** (sem reflexo em DSR, férias, 13º, FGTS). | Alternativa para comissionistas, respeitada a média já praticada (não pode reduzir ganho). |
-| Negociado sobre legislado | CLT art. 611-A; STF Tema 1046 | Convenção/acordo coletivo prevalece sobre a lei em jornada, banco de horas, intervalo etc. | A negociação coletiva é a principal ferramenta para escalas especiais. |
+| Compensação na semana | CLT art. 59; Súmula 85 TST | Hora a mais num dia compensada por hora a menos em outro dia da mesma semana, por **acordo individual escrito**. Teto de 10h por dia. | Continua. O sábado e a 2ª folga **não** servem mais para compensar: a compensação fecha dentro dos 5 dias trabalhados. |
+| Compensação no mês | CLT art. 59, § 6º | Acordo individual, até tácito, dentro do mesmo mês. | Continua, só em dias trabalhados. |
+| Banco de 6 meses | CLT art. 59, § 5º | Acordo individual escrito. | Continua, só em dias trabalhados, respeitadas as 2 folgas. Extrato mensal ao empregado. |
+| Banco de 1 ano | CLT art. 59, § 2º | Só CCT ou ACT. | Continua. |
+| Folga compensatória de dia inteiro | CLT art. 59 | Possível, sobre um dia útil. | Naquela semana o empregado fica com 3 dias sem trabalho. |
+| Hora extra | CLT art. 59 | Até 2h extras por dia, adicional mínimo de 50%. | Valor-hora maior (divisor 210 e 200). Domingo e feriado trabalhados sem folga: dobro. |
+| 12x36 | CLT art. 59-A; Decreto 13.173 | Hoje por acordo individual escrito ou norma coletiva. | Depois de 16/12/2026, **só por CCT ou ACT**, com média mensal dentro do limite. Feriado no plantão segue compensado pela escala (art. 59-A, § único), salvo CCT. Em dez/2027, ajuste para 40h na média (ex.: 14 plantões no mês). |
+| Tempo parcial | CLT art. 58-A | Até 30h sem extras ou 26h + até 6 extras; salário proporcional. | Ferramenta para fim de semana e picos. Também tem 2 folgas. |
+| Intermitente | CLT arts. 443, § 3º, e 452-A | Contrato escrito; convocação com 3 dias de antecedência; paga as horas + proporcionais. | Só para demanda descontínua; rotina fixa vira contrato comum. |
+| Aprendiz | CLT art. 428 e seg. | Até 6h (8h se concluiu o fundamental, com teoria). | Também tem 2 folgas. |
+| Fora do controle de jornada | CLT art. 62 | I: externo sem controle possível; II: gestor com poder real de mando e gratificação ≥ 40%; III: teletrabalho por produção. | Sem ponto e sem extra, **mas com 2 folgas**. Gerente que ganha menos de R$ 21 mil continua no art. 62, II se tiver mando real [INTERPRETAÇÃO]. Externo com rastreamento perde a exceção. |
+| Controle de ponto | CLT art. 74, § 2º | Obrigatório acima de 20 empregados **por estabelecimento** (loja ou filial, não o CNPJ). | Sem ponto, na ação a empresa precisa provar que não houve extra. Acima de 20, controle sempre. |
+| Intervalo | CLT art. 71 | Acima de 6h: 1h (CCT pode reduzir a 30 min); de 4h a 6h: 15 min. | Dias de durações diferentes mudam o intervalo de um dia para outro. |
+| Interjornada | CLT art. 66 | 11h entre uma jornada e outra. | Não é absorvida pelos repousos (Portaria). |
+| Mulheres e domingo | CLT art. 386 | Revezamento quinzenal com folga no domingo. | Continua; nem a norma coletiva tira (STF). |
+| Comércio e domingo | Lei 10.101/2000, art. 6º | Domingo autorizado; repouso no domingo pelo menos 1 a cada 3 semanas; feriado depende de CCT. | Confirmado pela Portaria. Ver também lei municipal. |
+| Prêmios | CLT art. 457, § 4º | Prêmio por desempenho extraordinário não tem natureza salarial (sem reflexos). | Alternativa para comissionistas, respeitada a média; mais útil se a Portaria cair. |
+| Terceirização | Lei 6.019/74 | Lícita em qualquer atividade, sem subordinação direta. | A terceirizada segue a nova jornada; se ela não pagar, a responsabilidade subsidiária sobra para o tomador. |
+| Negociado sobre legislado | CLT art. 611-A; STF Tema 1046 | CCT/ACT prevalece em jornada, banco, intervalo. | Principal ferramenta para escalas especiais. Contribuição assistencial e direito de oposição (STF Tema 935) se negociam junto. |
+| Salário no 5º dia útil | CLT art. 459 | Prazo em dias úteis. | **[INTERPRETAÇÃO]** O sábado deixa de contar como dia útil para quem folga no sábado; confirme com o contador. |
 
 ---
 
-## 3. O que ainda está em aberto [PENDENTE]
+## 6. O que ainda está em aberto [PENDENTE]
 
 | Tema | Situação | Por que importa |
 | --- | --- | --- |
-| **PL 1838/2026** (regulamentação na CLT) | Projeto do Executivo, relator Leo Prates (Republicanos-BA), parecer de plenário apresentado em jun/2026; urgência retirada; tramita na Câmara. | Vai reescrever arts. 58/59 da CLT e a Lei 605/49: cálculo do DSR, "habitualidade" das horas extras (há proposta de retirar o termo, o que reduziria o reflexo das extras no DSR), regras de domingo, prioridade de folga para mães de PcD. |
-| **Lei complementar para MEI/ME/EPP** (art. 5º da EC) | Autorizada, mas **não existe projeto**. | Enquanto não vier, pequenos seguem o mesmo calendário. Não planeje contando com prazo maior. |
-| **Lei do MEI** (PLP 186/2026, sancionada 21/10/2026, vigência 01/01/2027) | Teto sobe para R$ 110 mil (2027) e R$ 140 mil (2028); MEI pode ter **até 2 empregados**; perdão de dívidas federais até 13/10/2026 (precisa pagar o DAS em dia por 6 meses). | **Não é regra de jornada.** O empregado do MEI segue a EC 141 como qualquer outro. Mas o 2º empregado ajuda a cobrir folgas. |
-| **STF: ADIs 8.041 e 8.042** (liminar de 12/11/2026) | Plenário presencial, sem data. A liminar vale até lá. | Se cair, a regra das 8h24 sem convenção some: dia acima de 8h volta a exigir compensação ou norma coletiva. Tenha a escala de 40h pronta. |
-| **Portaria MTE 2.041/2026** | Em vigor desde 23/11/2026, contestada por juristas e sindicatos. | Se cair, a folga paga de comissionistas e o reflexo das extras podem dobrar. |
-| **Regimes especiais** (12x36, turnos, saúde, segurança) | PEC paralela sobre regimes diferenciados anunciada; sem texto. | Quem opera 12x36 deve negociar via sindicato, não esperar lei. |
-| **STF Tema 1389** (pejotização) | Repercussão geral reconhecida em abr/2025; suspensão nacional dos processos retirada em 18/06/2026 (só ficam suspensos no TST); mérito sem data. | Ações de vínculo contra PJ voltaram a ser julgadas. Usar PJ como "saída" da jornada é risco real. |
-| **Teto do INSS 2027** | Reajuste em janeiro. | O corte de R$ 21.188,87 do hipersuficiente muda todo ano. |
+| **Plenário do STF** (ADIs 8.041 e 8.042) | Sem data. | Se a liminar cair: as 8h24 sem convenção somem e as travas de compensação de folgas voltam. Tenha a escala de compensação semanal ou de 40h pronta. |
+| **Portaria 2.041** (valor dos repousos) | Em vigor, contestada (tese de que cada repouso vale 1 dia). | Se cair, a folga paga de comissionistas e gorjetas e o reflexo das extras podem dobrar. O sistema mostra esse risco. |
+| **Portaria conjunta** | Pode regular a compensação de folgas nos 90 dias a partir de 16/12, onde a negociação falhar. | Ainda não saiu. |
+| **Lei para ME e EPP e regimes diferenciados** | STF apelou ao Congresso por lei em 180 dias. | Não planeje contando com prazo maior: não pode reduzir 42h nem folgas. |
+| **PL 1838/2026** (CLT) | Na Câmara, sem urgência; relator Leo Prates. | Pode mudar a "habitualidade" das extras no DSR e outras regras. |
+| **Lei do MEI** (LC 238/2026, ex-PLP 186/2026; vigência 01/01/2027) | Teto R$ 110 mil (2027) e R$ 140 mil (2028); MEI pode ter até 2 empregados. | Não é regra de jornada: o empregado do MEI segue a EC 141. |
+| **STF Tema 1389** (pejotização) | Processos de vínculo voltaram a correr nas Varas e TRTs desde 18/06/2026; mérito sem data. | PJ como saída da jornada é risco real. |
+| **Teto do INSS 2027** | Reajuste em janeiro. | Muda o corte do hipersuficiente. |
 
 ---
 
-## 4. Erros que geram passivo (a lista que a consultora sempre checa)
+## 7. Erros que geram passivo (a consultora sempre checa)
 
-1. **Passar de 8h24 por dia sem norma coletiva** na fase de 42h, ou de 8h na fase de 40h sem compensação: o excesso vira hora extra. 5 × 8h24 vale sem sindicato até 15/12/2027 (liminar do STF).
-2. **Compensar com o sábado / 2ª folga**: a 2ª folga virou descanso constitucional. Não serve mais como "moeda" de compensação. Vale para compensação no mês, banco de 6 meses e banco de 1 ano.
-3. **Reduzir salário ou piso** "proporcional às horas": vedação expressa (art. 2º).
-4. **Compensação mensal de folgas ou 12x36 por acordo individual** depois de 16/12/2026: só por CCT/ACT.
-5. **Feriado como folga**: feriado é repouso próprio; na semana com feriado as 2 folgas continuam devidas.
-6. **Esquecer o art. 386**: mulheres precisam de domingo de folga a cada 15 dias, mesmo com 2 folgas.
-7. **PJ de fachada**: pessoalidade + subordinação + habitualidade = vínculo (e o Tema 1389 liberou os processos).
-8. **Intermitente para rotina fixa**: contrato intermitente exige demanda descontínua de verdade.
-9. **Gerente "no crachá"**: art. 62, II exige poder real de mando e gratificação ≥ 40%; sem isso, hora extra.
-10. **Não revisar a CCT**: cláusulas de jornada caem em 16/12/2026 — o que estiver negociando o sindicato patronal da categoria define o jogo.
-11. **Não reparametrizar folha e ponto**: divisor 220 → 210 → 200; as 2 folgas valendo 1 dia (Portaria 2.041); modelo de folgas.
-12. **Não documentar**: aditivo contratual, comunicado escrito à equipe, escala publicada, registro de ponto atualizado (e acordo de compensação quando houver dia maior que o permitido).
+1. **Passar de 8h24 sem compensar** na fase de 42h (ou de 8h na fase de 40h): o excesso é hora extra. Até 8h24 em 5 dias vale sem sindicato até 15/12/2027 [LIMINAR]; dia maior só compensado por dia menor na mesma semana, com acordo escrito, ou com CCT/ACT.
+2. **Compensar com o sábado ou a 2ª folga:** proibido em qualquer regime (semana, mês, banco de 6 meses ou 1 ano).
+3. **Reduzir salário, piso ou a média do comissionista/horista** (Portaria, art. 10).
+4. **12x36 ou compensação de folgas por acordo individual** depois de 16/12/2026: só CCT/ACT.
+5. **Feriado como folga:** na semana com feriado, as 2 folgas continuam devidas.
+6. **Esquecer o domingo:** mulheres a cada 15 dias; comércio 1 a cada 3 semanas; demais atividades 1 a cada 4.
+7. **PJ de fachada:** habitualidade, onerosidade, subordinação e pessoalidade (art. 3º da CLT) = vínculo.
+8. **Intermitente para rotina fixa.**
+9. **Gerente "no crachá":** sem mando real e gratificação de 40%, é hora extra.
+10. **Não revisar a CCT** e não renegociar as contrapartidas nos 90 dias.
+11. **Não reparametrizar folha e ponto:** divisor 210 e 200, as 2 folgas valendo 1 dia, desconto de 1 repouso por falta, unidade de horista e comissionista ajustada, eSocial.
+12. **Não documentar:** aditivo assinado antes de 16/12 (2 vias, 2 testemunhas; assinatura eletrônica vale), acordo de compensação, escala publicada, comunicado escrito, extrato do banco de horas.
+13. **Ignorar a interjornada de 11h** ao desenhar folga depois de fechamento tarde.
+14. **Contrato com o poder público** sem aditivo até 14/04/2027.
 
 ---
 
-## 5. Fontes para confirmar
+## 8. Fontes para confirmar
 
-- Texto da EC 141/2026: planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm
-- Agência Senado, 16/10/2026: "Congresso promulga o fim da escala 6x1"
-- Câmara: ficha do PL 1838/2026 (idProposicao=2616127)
-- MTE/eSocial (mar/2026): 14,8 milhões de vínculos na 6x1 (33,2%); 37,1 milhões acima de 40h (73,7%)
-- DIEESE (mai/2026): 6x1 por setor — alojamento 52%, bares/restaurantes 47%, comércio 42%, média 33%
-- Sebrae: página "jornada-trabalho" com orientações e simulador para pequenos negócios
-- Decreto 13.173/2026 (DOU extra de 19/11/2026) e Portaria MTE 2.041/2026 (DOU extra de 23/11/2026): resumos de Mattos Filho, Demarest, Machado Meyer e Felsberg
-- Liminar do STF de 12/11/2026 nas ADIs 8.041 e 8.042: análises do Conjur (25/11/2026) e de escritórios trabalhistas
+- EC 141/2026: planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm
+- STF, ADI 8.041 MC/DF e ADI 8.042 MC/DF, rel. min. Flávio Dino, decisão de 12/11/2026
+- Decreto 13.173/2026 (DOU extra de 19/11/2026) e Portaria MTE 2.041/2026 (DOU extra de 23/11/2026, retificada em 25/11/2026); resumos de SINAIT, BMA, Mattos Filho, Demarest, Machado Meyer, Felsberg; Conjur (25/11 e 27/11/2026)
+- Câmara: ficha do PL 1838/2026
+- MTE/eSocial (mar/2026): 14,8 milhões na 6x1 (33,2%); MTE/RAIS (fev/2026): 37,1 milhões acima de 40h (73,7%)
+- DIEESE (mai/2026): 6x1 por setor: alojamento 52,0%, bares e restaurantes 47,1%, comércio 42,2%, eletricidade e gás 11,8%, média 33,2%
+- Sebrae: página "jornada-trabalho"

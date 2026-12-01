@@ -159,6 +159,20 @@ def _min(t):
     return int(m.group(1)) * 60 + int(m.group(2) or 0) if m else None
 
 
+DIAS_SEMANA = ('seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom')
+
+
+def _extremos(txt):
+    """(início, fim) em minutos de um turno, ou None se for folga ou estiver fora do formato."""
+    s = str(txt or '').strip().lower()
+    if not s or 'folga' in s or s in ('-', 'off'):
+        return None
+    p = [x for x in re.split(r'\s*(?:-|–|às|as|a)\s*', s) if x]
+    if len(p) < 2 or _min(p[0]) is None or _min(p[1]) is None:
+        return None
+    return (_min(p[0]), _min(p[1]))
+
+
 def turno(txt, intervalo=None):
     s = str(txt or '').strip().lower()
     if not s or 'folga' in s or s in ('-', 'off'):
@@ -277,6 +291,17 @@ def validar(d):
                 erros.append(f'{c}: só {folgas} folga. A regra pede 2 por semana.')
             if any(x and x > 10.01 for x in hs):
                 erros.append(f'{c}: dia acima de 10h.')
+            lim = 8.41 if teto == 42 else 8.01
+            if any(x and x > lim for x in hs) and not any(x and x < 7.99 for x in hs):
+                avisos.append(f'{c}: dia acima de {"8h24" if teto == 42 else "8h"} sem um dia menor na mesma semana para compensar: o excesso vira hora extra.')
+            ext = [_extremos(x) for x in dias]
+            for i in range(7):
+                a1, b1 = ext[i], ext[(i + 1) % 7]
+                if a1 and b1:
+                    fim = a1[1] if a1[1] > a1[0] else a1[1] + 1440
+                    descanso = 1440 + b1[0] - fim
+                    if descanso < 660:
+                        avisos.append(f'{c}: só {descanso // 60}h{descanso % 60:02d} entre {DIAS_SEMANA[i]} e {DIAS_SEMANA[(i + 1) % 7]}. A interjornada mínima é de 11h.')
     t = d.get('textos') or {}
     for k in ('diagnostico', 'o_que_nao_pode', 'riscos', 'pontos_a_confirmar'):
         if not t.get(k):
