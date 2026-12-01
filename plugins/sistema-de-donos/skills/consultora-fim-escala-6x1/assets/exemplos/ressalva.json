@@ -72,8 +72,8 @@
   "fator_encargos": null
  },
  "estrategia": {
-  "resumo_em_uma_frase": "Abrir com 1 vendedor nas manhãs fracas, girar a escala em 5 turnos por loja e chamar intermitente só nos sábados de pico. Sem contratar, a folha sobe R$ 8,6 mil por mês e a margem cai de 10% para 9%: quase tudo é a folga paga da comissão.",
-  "escala_recomendada": "Dez/26: 5 turnos de rodízio por loja (abertura, fechamento, meio e 2 que fazem domingo), 4 dias de 8h30 e 1 de 8h, com o domingo girando entre os vendedores. Intermitente nos sábados de pico. Dez/27: turnos de 8h e 1 vendedor em tempo parcial por loja para sexta à noite, sábado e domingo.",
+  "resumo_em_uma_frase": "Abrir com 1 vendedor nas manhãs fracas, girar a escala em 5 turnos por loja e chamar intermitente só nos sábados de pico. Em dez/26 a folha sobe só R$ 1,9 mil por mês; o golpe vem em dez/27, quando somem 84 horas e o fim de semana precisa de 1 parcial por loja: +R$ 6,9 mil por mês e margem de 10% para 9,2%.",
+  "escala_recomendada": "Dez/26: 5 turnos de rodízio por loja (abertura, fechamento, meio e 2 que fazem domingo), em dias de até 8h24, com o domingo girando entre os vendedores. Intermitente nos sábados de pico. Dez/27: turnos de 8h e 1 vendedor em tempo parcial por loja para sexta à noite, sábado e domingo.",
   "escada": {
    "42": {
     "hora_morta": {
@@ -82,7 +82,7 @@
     },
     "escala": {
      "pct": 29,
-     "como": "5 turnos de rodízio por loja e escritório em 4 dias de 8h30 e 1 de 8h."
+     "como": "5 turnos de rodízio por loja e escritório em dias de até 8h24 (vale sem convenção até dez/27)."
     },
     "ferramenta": {
      "pct": 14,
@@ -129,17 +129,17 @@
      5,
      2
     ],
-    "observacoes": "O domingo gira: troque a cada semana quem faz os turnos 3 e 4, para cada vendedor ter pelo menos 1 domingo de folga a cada 3 semanas (mulheres: a cada 2). Caixa e escritório não entram na contagem de vendedores. Dias acima de 8h só valem com acordo individual escrito de compensação semanal.",
+    "observacoes": "O domingo gira: troque a cada semana quem faz os turnos 3 e 4, para cada vendedor ter pelo menos 1 domingo de folga a cada 3 semanas (mulheres: a cada 2). Caixa e escritório não entram na contagem de vendedores. Dias de até 8h24 valem sem convenção até 15/12/2027 (liminar do STF de 12/11/2026). Acima disso, só com acordo ou convenção coletiva.",
     "linhas": [
      {
       "grupo": "Vendedor 1 · abre",
       "pessoas": 1,
       "dias": [
-       "10:00-19:30",
-       "10:00-19:30",
+       "10:00-19:24",
+       "10:00-19:24",
        "folga",
-       "10:00-19:30",
-       "10:00-19:30",
+       "10:00-19:24",
+       "10:00-19:24",
        "10:00-19:00",
        "folga"
       ]
@@ -149,10 +149,10 @@
       "pessoas": 1,
       "dias": [
        "folga",
-       "12:30-22:00",
-       "12:30-22:00",
-       "12:30-22:00",
-       "12:30-22:00",
+       "12:36-22:00",
+       "12:36-22:00",
+       "12:36-22:00",
+       "12:36-22:00",
        "13:00-22:00",
        "folga"
       ]
@@ -161,12 +161,12 @@
       "grupo": "Vendedor 3 · fecha e domingo",
       "pessoas": 1,
       "dias": [
-       "12:30-22:00",
-       "12:30-22:00",
+       "12:36-22:00",
+       "12:36-22:00",
        "folga",
        "folga",
-       "12:30-22:00",
-       "12:30-22:00",
+       "12:36-22:00",
+       "12:36-22:00",
        "14:00-20:00"
       ]
      },
@@ -174,12 +174,12 @@
       "grupo": "Vendedor 4 · abre e domingo",
       "pessoas": 1,
       "dias": [
-       "10:00-19:30",
+       "10:00-19:24",
        "folga",
-       "10:00-19:30",
-       "10:00-19:30",
+       "10:00-19:24",
+       "10:00-19:24",
        "folga",
-       "10:00-19:30",
+       "10:00-19:24",
        "14:00-20:00"
       ]
      },
@@ -188,10 +188,10 @@
       "pessoas": 1,
       "dias": [
        "folga",
-       "11:00-20:30",
-       "11:00-20:30",
-       "11:00-20:30",
-       "11:00-20:30",
+       "11:00-20:24",
+       "11:00-20:24",
+       "11:00-20:24",
+       "11:00-20:24",
        "11:00-20:00",
        "folga"
       ]
@@ -215,10 +215,10 @@
       "pessoas": 1,
       "dias": [
        "folga",
-       "10:00-19:30",
-       "10:00-19:30",
-       "10:00-19:30",
-       "10:00-19:30",
+       "10:00-19:24",
+       "10:00-19:24",
+       "10:00-19:24",
+       "10:00-19:24",
        "10:00-19:00",
        "folga"
       ],
@@ -228,10 +228,10 @@
       "grupo": "Escritório",
       "pessoas": 3,
       "dias": [
-       "09:00-18:30",
-       "09:00-18:30",
-       "09:00-18:30",
-       "09:00-18:30",
+       "09:00-18:24",
+       "09:00-18:24",
+       "09:00-18:24",
+       "09:00-18:24",
        "09:00-18:00",
        "folga",
        "folga"
@@ -368,7 +368,7 @@
  "textos": {
   "diagnostico": [
    "A Ressalva tem <b>21 pessoas com jornada controlada</b>: 15 vendedores e 3 de caixa e estoque em 6x1, e 3 no escritório em 5x2 com 44h. Somem 42 horas por semana em dezembro de 2026 e 84 em dezembro de 2027.",
-   "Aqui a 6x1 é <b>problema de margem</b>. O maior custo não é a hora que some: é a folga paga da comissão dos 15 vendedores, que passa de 4 para 8 dias no mês. Só isso custa cerca de R$ 7,2 mil por mês com encargos, mesmo sem repor hora nenhuma.",
+   "Aqui a 6x1 é <b>problema de fim de semana</b>. Em dez/26 quase nada muda no bolso: a regra de até 8h24 e a Portaria que faz as 2 folgas valerem 1 dia seguram a conta. O aperto vem em dez/27, quando somem 84 horas e cada vendedor precisa de 2 folgas numa loja que vende 27% no sábado.",
    "A loja tem hora morta clara: de segunda a quinta, das 10h às 12h, entram 5% a 6% das vendas do dia. Abrir com 1 vendedor nessas horas cobre mais da metade do buraco de 2026 sem custo.",
    "O shopping define o horário, então fechar mais cedo não é opção. O fim de semana é onde a escala aperta: sábado concentra 27% das vendas e o domingo exige rodízio pela regra do comércio."
   ],
@@ -381,8 +381,8 @@
   "riscos": [
    {
     "nivel": "critico",
-    "titulo": "Folga paga da comissão",
-    "texto": "Cerca de R$ 7,2 mil por mês a mais, quase 9% do lucro, sem nenhuma hora a mais de loja aberta."
+    "titulo": "Fim de semana em dez/27",
+    "texto": "Com 40h e 2 folgas, faltam cerca de 17 horas por loja no fim de semana. Sem o parcial, vira hora extra: R$ 16,4 mil por mês nas 3 lojas."
    },
    {
     "nivel": "alto",
@@ -395,9 +395,9 @@
     "texto": "A primeira semana da regra nova é a de 16/12, no pico do Natal e com o shopping em horário estendido."
    },
    {
-    "nivel": "oportunidade",
-    "titulo": "Comissão por meta",
-    "texto": "Parte da comissão pode virar prêmio por meta, sem reflexo na folga paga. Só com o contador validando e sem ninguém perder renda."
+    "nivel": "alto",
+    "titulo": "Regra da folga paga em disputa",
+    "texto": "A Portaria 2.041 fez as 2 folgas valerem 1 dia de salário e está sendo contestada. Se cair, a folga paga dos 15 comissionistas dobra: cerca de R$ 6,8 mil por mês a mais, 8% do lucro."
    },
    {
     "nivel": "oportunidade",
@@ -416,7 +416,7 @@
      "quem": "Gerentes de loja"
     },
     {
-     "acao": "Levar ao contador a conta da folga paga da comissão",
+     "acao": "Pedir ao contador a folga paga da comissão já pela Portaria 2.041",
      "quem": "Financeiro"
     }
    ],
@@ -426,7 +426,7 @@
      "quando": "até 12/12"
     },
     {
-     "acao": "Assinar o acordo individual de compensação semanal com cada pessoa",
+     "acao": "Publicar a nova jornada de até 8h24 e pegar o ciente de cada pessoa",
      "quando": "até 12/12"
     },
     {
@@ -434,7 +434,7 @@
      "quando": "até 12/12"
     },
     {
-     "acao": "Ajustar ponto e folha: divisor 210 e folga paga da comissão por 8 dias",
+     "acao": "Ajustar ponto e folha: divisor 210 e as 2 folgas valendo 1 dia (Portaria 2.041)",
      "quem": "Contador"
     }
    ],
@@ -446,23 +446,24 @@
      "acao": "Passar os turnos para 8h"
     },
     {
-     "acao": "Decidir a política de comissão para 2027 com o contador"
+     "acao": "Acompanhar o julgamento da liminar no STF e da Portaria 2.041"
     }
    ],
    "monitorar": [
-    "PL 1838 (regras de DSR e hora extra)",
+    "Julgamento no STF (ADIs 8.041 e 8.042)",
+    "Portarias do Ministério do Trabalho e PL 1838",
     "Convenção dos comerciários de São Paulo",
     "Venda por hora em cada loja"
    ]
   },
   "pontos_a_confirmar": [
    "O que a convenção dos comerciários de São Paulo diz sobre domingo e compensação depois de 16/12/2026.",
-   "Se parte da comissão pode virar prêmio por meta sem reduzir o ganho de ninguém.",
+   "Como o contador vai calcular a folga paga da comissão com a Portaria 2.041.",
    "O fator de encargos real com o contador (usamos 1,75).",
    "Se o horário estendido de Natal dos shoppings exige compensação mensal (só por convenção)."
   ],
   "premissas": [
-   "Hora extra a 50%, com reflexo na folga paga.",
+   "Hora extra a 50%, com reflexo na folga paga. As 2 folgas valem juntas 1 dia (Portaria MTE 2.041/2026).",
    "Comissão média de R$ 1.300 por vendedor (3% das vendas da loja).",
    "Movimento por faixa de horário das 3 lojas, da planilha de teste."
   ]

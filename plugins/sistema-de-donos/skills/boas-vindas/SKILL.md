@@ -5,7 +5,7 @@ description: Confirma que o Sistema de Donos está instalado e mostra as skills 
 
 Responda em português, em tom direto e acolhedor:
 
-1. Confirme: "O Sistema de Donos está instalado e funcionando (versão 2.4.0), com 33 skills do Manual de Donos."
+1. Confirme: "O Sistema de Donos está instalado e funcionando (versão 2.4.1), com 33 skills do Manual de Donos."
 2. Liste as skills por área, uma linha cada:
    **Estratégia**
    - **Modelo de Negócios**: Diagnóstico completo do modelo de negócios, com plano de melhoria.

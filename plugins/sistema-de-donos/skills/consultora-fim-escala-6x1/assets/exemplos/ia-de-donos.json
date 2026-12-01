@@ -90,8 +90,8 @@
   "fator_encargos": null
  },
  "estrategia": {
-  "resumo_em_uma_frase": "Tirar o suporte da 6x1 com rodízio no sábado e um agente de IA no WhatsApp, cortar 16 horas de reunião por semana e passar todo mundo para 4 dias de 8h30 e 1 de 8h. Sem contratar ninguém, a folha sobe cerca de R$ 10 mil por mês e a margem fica em 39%.",
-  "escala_recomendada": "Dez/26: consultores, comercial e backoffice de segunda a quinta das 9h às 18h30 e sexta das 9h às 18h (42h). Suporte em 2 duplas que revezam o sábado das 9h às 13h, com folga na sexta da semana do sábado. Dez/27: todos de segunda a sexta, das 9h às 18h.",
+  "resumo_em_uma_frase": "Tirar o suporte da 6x1 com rodízio no sábado e um agente de IA no WhatsApp, cortar 16 horas de reunião por semana e passar todo mundo para 5 dias de 8h24. Sem contratar ninguém, a folha sobe cerca de R$ 4,2 mil por mês e a margem vai de 40% para 39,6%.",
+  "escala_recomendada": "Dez/26: consultores, comercial e backoffice de segunda a quinta das 9h às 18h24 e sexta das 9h às 18h. Suporte em 2 duplas que revezam o sábado das 9h às 13h, com folga na sexta da semana do sábado. Dez/27: todos de segunda a sexta, das 9h às 18h.",
   "escada": {
    "42": {
     "hora_morta": {
@@ -100,7 +100,7 @@
     },
     "escala": {
      "pct": 30,
-     "como": "Todos em 4 dias de 8h30 e 1 de 8h. Suporte sai da 6x1: 2 duplas revezam o sábado e folgam na sexta."
+     "como": "Todos em dias de até 8h24 (vale sem convenção até dez/27). Suporte sai da 6x1: 2 duplas revezam o sábado e folgam na sexta."
     },
     "ferramenta": {
      "pct": 30,
@@ -140,16 +140,16 @@
    {
     "fase": 42,
     "titulo": "Semana-modelo a partir de 16/12/2026.",
-    "observacoes": "As 2 duplas do suporte trocam a cada semana: cada pessoa faz o sábado a cada 2 semanas. Dias acima de 8h só valem com acordo individual escrito de compensação semanal.",
+    "observacoes": "As 2 duplas do suporte trocam a cada semana: cada pessoa faz o sábado a cada 2 semanas. Dias de até 8h24 valem sem convenção até 15/12/2027 (liminar do STF de 12/11/2026). Acima disso, só com acordo ou convenção coletiva.",
     "linhas": [
      {
       "grupo": "Consultores de implementação",
       "pessoas": 9,
       "dias": [
-       "09:00-18:30",
-       "09:00-18:30",
-       "09:00-18:30",
-       "09:00-18:30",
+       "09:00-18:24",
+       "09:00-18:24",
+       "09:00-18:24",
+       "09:00-18:24",
        "09:00-18:00",
        "folga",
        "folga"
@@ -159,10 +159,10 @@
       "grupo": "Comercial",
       "pessoas": 5,
       "dias": [
-       "09:00-18:30",
-       "09:00-18:30",
-       "09:00-18:30",
-       "09:00-18:30",
+       "09:00-18:24",
+       "09:00-18:24",
+       "09:00-18:24",
+       "09:00-18:24",
        "09:00-18:00",
        "folga",
        "folga"
@@ -172,10 +172,10 @@
       "grupo": "Suporte · dupla do sábado",
       "pessoas": 2,
       "dias": [
-       "09:00-18:30",
-       "09:00-18:30",
-       "09:00-18:30",
-       "09:00-18:30",
+       "09:00-18:24",
+       "09:00-18:24",
+       "09:00-18:24",
+       "09:00-18:24",
        "folga",
        "09:00-13:00",
        "folga"
@@ -186,10 +186,10 @@
       "grupo": "Suporte · dupla da semana",
       "pessoas": 2,
       "dias": [
-       "09:00-18:30",
-       "09:00-18:30",
-       "09:00-18:30",
-       "09:00-18:30",
+       "09:00-18:24",
+       "09:00-18:24",
+       "09:00-18:24",
+       "09:00-18:24",
        "09:00-18:00",
        "folga",
        "folga"
@@ -199,10 +199,10 @@
       "grupo": "Administrativo, financeiro e RH",
       "pessoas": 2,
       "dias": [
-       "09:00-18:30",
-       "09:00-18:30",
-       "09:00-18:30",
-       "09:00-18:30",
+       "09:00-18:24",
+       "09:00-18:24",
+       "09:00-18:24",
+       "09:00-18:24",
        "09:00-18:00",
        "folga",
        "folga"
@@ -289,11 +289,11 @@
   "diagnostico": [
    "A IA de Donos tem <b>20 pessoas com jornada controlada</b>. 16 já trabalham em 5x2, mas com 44h, porque o sábado é compensado durante a semana. Para elas o problema não é folga, é hora: 2 horas a menos por semana em dezembro de 2026 e 4 em dezembro de 2027. São 40h por semana agora e 80h depois, o equivalente a 1 e depois 2 pessoas.",
    "O ponto crítico é o <b>suporte</b>: 4 pessoas em 6x1 por causa do plantão de sábado. A partir de 16/12/2026 elas têm 2 folgas. Como 70% do que chega no sábado é dúvida de 1º nível, um agente de IA no WhatsApp resolve a maior parte e o plantão humano vira um rodízio de 2 pessoas.",
-   "O que mais pesa no bolso não são as horas, é a <b>comissão</b>. A folga paga (DSR) dos 5 do comercial passa de 4 para 8 dias no mês: quase R$ 6 mil por mês a mais com encargos, sem ninguém trabalhar 1 minuto a mais.",
+   "A comissão quase não pesa: pela Portaria do Ministério do Trabalho de 23/11/2026, as 2 folgas juntas valem 1 dia, então a folga paga (DSR) dos 5 do comercial sobe pouco, uns R$ 800 por mês com encargos. Se essa regra cair na Justiça, a conta sobe cerca de R$ 6 mil por mês.",
    "Com 40% de margem, a 6x1 não ameaça o resultado. Ameaça a entrega: o risco é perder 80 horas de trabalho por semana sem perceber. Por isso a escada começa cortando reunião e colocando IA, não contratando."
   ],
   "o_que_nao_pode": [
-   "Dividir 42h por 5 dias (8h24 todo dia): os 24 minutos viram hora extra. Use 4 dias de 8h30 e 1 de 8h, com acordo escrito.",
+   "Passar de 8h24 por dia em dez/26 sem acordo ou convenção coletiva: o que passar disso vira hora extra.",
    "Usar a 2ª folga do suporte para compensar o sábado ou qualquer hora a mais.",
    "Reduzir salário ou comissão por causa das horas a menos.",
    "Cobrir a falta de gente com mais PJ. Os 2 desenvolvedores PJ já têm indício de vínculo."
@@ -306,8 +306,8 @@
    },
    {
     "nivel": "alto",
-    "titulo": "Folga paga da comissão",
-    "texto": "Quase R$ 6 mil por mês a mais com encargos. Vale avaliar com o contador transformar parte da comissão em prêmio por meta, sem ninguém perder renda."
+    "titulo": "Regra da folga paga em disputa",
+    "texto": "A Portaria 2.041 fez as 2 folgas valerem 1 dia de salário e está sendo contestada. Se cair, a folga paga da comissão dobra: cerca de R$ 6 mil por mês a mais."
    },
    {
     "nivel": "moderado",
@@ -342,7 +342,7 @@
    ],
    "ate_dez_2026": [
     {
-     "acao": "Assinar acordo individual de compensação semanal (4 × 8h30 + 1 × 8h) com cada pessoa",
+     "acao": "Publicar a nova jornada de 5 dias de até 8h24 e pegar o ciente de cada pessoa",
      "quando": "até 10/12"
     },
     {
@@ -350,7 +350,7 @@
      "quando": "até 10/12"
     },
     {
-     "acao": "Ajustar ponto e folha: divisor 210 e folga paga da comissão por 8 dias",
+     "acao": "Ajustar ponto e folha: divisor 210 e as 2 folgas valendo 1 dia (Portaria 2.041)",
      "quem": "Contador"
     },
     {
@@ -366,11 +366,12 @@
      "acao": "Automatizar o relatório semanal ao cliente"
     },
     {
-     "acao": "Revisar a política de comissão com o contador"
+     "acao": "Acompanhar o julgamento da liminar no STF e da Portaria 2.041"
     }
    ],
    "monitorar": [
-    "PL 1838 (regras de DSR e hora extra)",
+    "Julgamento no STF (ADIs 8.041 e 8.042)",
+    "Portarias do Ministério do Trabalho e PL 1838",
     "Convenção do Sindpd SP",
     "Horas entregues por consultor por semana"
    ]
@@ -378,11 +379,11 @@
   "pontos_a_confirmar": [
    "Se a convenção do Sindpd SP tem cláusula de jornada que cai em 16/12/2026.",
    "O fator de encargos real com o contador (usamos 1,75).",
-   "Se parte da comissão pode virar prêmio por meta sem reduzir o ganho de ninguém.",
+   "Como o contador vai calcular a folga paga da comissão com a Portaria 2.041.",
    "A situação dos 2 desenvolvedores PJ, com o advogado."
   ],
   "premissas": [
-   "Hora extra a 50%, com reflexo na folga paga.",
+   "Hora extra a 50%, com reflexo na folga paga. As 2 folgas valem juntas 1 dia (Portaria MTE 2.041/2026).",
    "Salários, comissões e horas extras da planilha de teste.",
    "Custo do agente de IA e do relatório automático: R$ 3.000 por mês em dez/26 e R$ 4.500 em dez/27."
   ]

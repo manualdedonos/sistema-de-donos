@@ -7,7 +7,7 @@ papel que precisa assinar e o risco. Combine opções — a resposta certa quase
 
 | Escala | Como funciona | Serve para | Papel necessário | Atenção |
 | --- | --- | --- | --- | --- |
-| **42h em 5 dias (transição dez/26 → dez/27)** | 4 dias de 8h30 + 1 de 8h; ou 4 × 9h + 1 × 6h. Nunca 8h24 fixo. | Todo mundo que hoje faz 44h. | Acordo individual **escrito** de compensação semanal. | O dia maior só é lícito compensado por dia menor na mesma semana. Teto 10h/dia. |
+| **42h em 5 dias (transição dez/26 → dez/27)** | 5 dias de até 8h24 (ex.: 9h às 18h24, 1h de almoço). | Todo mundo que hoje faz 44h. | Sem convenção: vale pela liminar do STF de 12/11/2026, até 15/12/2027. Aditivo e escala publicada. | Dia acima de 8h24 (8h30, 9h) só com convenção ou acordo coletivo. Se a liminar cair, volta o limite de 8h com compensação. |
 | **5x2 · 8h/dia (padrão das 40h)** | 5 dias de 8h, 2 folgas (fixas ou em rodízio). | Modelo-base de dez/2027. Escritórios, clínicas, serviços. | Aditivo contratual + ajuste de ponto e folha. | Folgas não precisam ser seguidas nem fixas. |
 | **5x2 em rodízio** | Equipe dividida em grupos; cada grupo folga 2 dias diferentes; o negócio abre 6 ou 7 dias. | Varejo, food, farmácia, academia, pet, beleza. | Escala publicada com antecedência + acordo escrito. | Mulheres: domingo a cada 15 dias (art. 386). Comércio: domingo a cada 3 semanas (Lei 10.101). |
 | **4x3 · 10h/dia** | 4 dias de 10h = 40h, 3 folgas. | Operações com pico concentrado (eventos, obras, clínicas com dias cheios). | Acordo individual escrito de compensação (dentro da semana). | 10h é o teto diário absoluto. Intervalo de 1h. |
@@ -26,7 +26,7 @@ dia por acordo individual pode não caber: negociar coletivamente ou ir para 30h
 ### Quem já faz 5x2 com 44h (sábado compensado)
 
 Folgas já estão resolvidas; o problema é de horas. Hoje: 8h48/dia compensando o sábado. Em dez/2026
-o sábado deixa de compensar. Não dividir 42/5: use 4 × 8h30 + 1 × 8h. Em dez/2027: 5 × 8h.
+o sábado deixa de compensar. Use 5 × 8h24 (liminar do STF, sem convenção, até 15/12/2027). Em dez/2027: 5 × 8h.
 
 ## 2. Ferramentas para cobrir a operação
 
@@ -48,16 +48,17 @@ o sábado deixa de compensar. Não dividir 42/5: use 4 × 8h30 + 1 × 8h. Em dez
 ## 3. Comissionistas e remuneração variável
 
 O DSR (folga paga) do comissionista é calculado dividindo a comissão pelos dias trabalhados e
-multiplicando pelos dias de descanso. Com 2 folgas, os dias de descanso dobram:
+multiplicando pelos dias pagos de descanso. Pela Portaria MTE 2.041/2026, as 2 folgas juntas valem 1 dia:
 
-- 6x1: R$ 3.000 ÷ 26 × 4 = **R$ 461,54**
-- 5x2: R$ 3.000 ÷ 22 × 8 = **R$ 1.090,91** (+136%)
+- Hoje, 6x1: R$ 3.000 ÷ 26 × 4 = **R$ 461,54**
+- Com a EC 141 e a portaria: R$ 3.000 ÷ 22 × 4 = **R$ 545,45** (+18%)
+- Risco, se a portaria cair: R$ 3.000 ÷ 22 × 8 = **R$ 1.090,91** (+136%)
 
 Mensalista com salário fixo **não** tem aumento automático (o DSR já está no salário). A conta muda
 para quem ganha por produção ou comissão. Alternativa a avaliar com o contador: converter parte da
 comissão em fixo (respeitando a média apurada — não pode reduzir ganho) e pagar **prêmio por meta**
-(CLT art. 457, § 4º: sem natureza salarial, sem reflexos). O PL 1838 pode mudar a regra do DSR — marcar
-como pendente.
+(CLT art. 457, § 4º: sem natureza salarial, sem reflexos). Com a portaria em vigor, essa conversa deixou
+de ser urgente: só vale a pena se a portaria cair.
 
 ## 4. Como escolher — a ordem que a consultora segue
 

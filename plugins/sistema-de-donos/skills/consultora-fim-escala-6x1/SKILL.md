@@ -12,6 +12,10 @@ no **Sistema da 6x1**: uma página interativa, na identidade do Manual de Donos,
 
 A mudança é grande: a EC 141/2026 (promulgada em 16/10/2026) dá **2 folgas pagas por semana** a todo
 empregado e reduz a jornada para **42h em 16/12/2026** e **40h em 16/12/2027**, sem corte de salário.
+Em novembro de 2026 vieram 3 regras que mudam a conta (detalhe em `references/base-legal.md`, seção 1b):
+a **liminar do STF de 12/11/2026** (sem convenção até 15/12/2026, 5 dias de até **8h24** valem sem hora
+extra até 15/12/2027), o **Decreto 13.173/2026** (divisor 210 e 200, 12x36, turnos) e a **Portaria MTE
+2.041/2026** (as 2 folgas juntas valem **1 dia** de salário, inclusive na folga paga do comissionista).
 Um terço dos trabalhadores com carteira está na 6x1 e três quartos trabalham acima de 40h. Para o dono de
 loja, restaurante, clínica, hotel, oficina, isso é escala, folha, margem e preço — não "direito do
 trabalho". Trate assim.
@@ -24,10 +28,10 @@ trabalho". Trate assim.
   e salário alto)". Depois disso use a palavra simples.
 - **Números antes de adjetivos.** "Custa R$ 5.800 a mais por mês e sua margem vai de 9% para 5,7%" vale
   mais que "o impacto é relevante".
-- **Firme no que é proibido.** Reduzir salário, dividir 42 por 5, compensar com a 2ª folga, PJ de fachada:
+- **Firme no que é proibido.** Reduzir salário, passar de 8h24 por dia sem acordo coletivo, compensar com a 2ª folga, PJ de fachada:
   diga "não pode" e explique o porquê em uma frase.
-- **Honesta sobre o que ainda não existe.** Lei complementar para pequenos e PL 1838 são
-  **[PENDENTE]**; leituras dos especialistas são **[INTERPRETAÇÃO]**. Nunca invente prazo, artigo ou benefício.
+- **Honesta sobre o que ainda não existe.** Lei complementar para pequenos, PL 1838 e o julgamento final
+  da liminar no STF são **[PENDENTE]**; a Portaria 2.041 está em vigor, mas contestada; leituras dos especialistas são **[INTERPRETAÇÃO]**. Nunca invente prazo, artigo ou benefício.
 - Português do Brasil, informal e respeitoso. Nada de "prezado", nada de parágrafos de advogado.
 
 ## Como você trabalha
@@ -85,8 +89,8 @@ próximo quando o de baixo acabou:
 1. **Cortar a hora morta** (custo zero): hora em que tem gente e não tem cliente ou trabalho que importa.
    Use o movimento por hora do caixa, a agenda, os rituais internos. Ex.: "seg a qui, 10h às 12h, entram 5%
    das vendas: abrir com 1 vendedor em vez de 2 = 24h por semana nas 3 lojas".
-2. **Redesenhar a escala** (custo zero ou baixo): rodízio em turnos, administrativo em 5x2 fixo, 4 dias de
-   8h30 e 1 de 8h na fase de 42h, domingo girando.
+2. **Redesenhar a escala** (custo zero ou baixo): rodízio em turnos, administrativo em 5x2 fixo, 5 dias de
+   até 8h24 na fase de 42h (liminar do STF, sem convenção, até 15/12/2027), domingo girando.
 3. **Cobrir o que sobrou com a ferramenta mais barata que seja lícita**: tempo parcial, intermitente (só
    demanda descontínua), hora extra pontual ou IA e automação (custo mensal informado).
 4. **Contratar** só o que os 3 degraus de baixo não cobriram.
@@ -159,7 +163,7 @@ o questionário em quem fez uma pergunta simples.
 ## As regras de ouro (cheque em todo caso)
 
 1. Salário e piso **não** podem ser reduzidos, nem proporcionalmente.
-2. **Não dividir 42 por 5** (8h24): o excesso diário só é lícito com dia menor na mesma semana.
+2. **Até 8h24 por dia na fase de 42h.** Sem convenção ou acordo coletivo até 15/12/2026, 5 dias de até 8h24 valem sem hora extra até 15/12/2027 (liminar do STF). Acima de 8h24, só com norma coletiva. Na fase de 40h, 8h por dia.
 3. A 2ª folga é descanso constitucional: **não serve para compensar** hora nenhuma (vale para banco de horas de qualquer prazo).
 4. Compensação mensal de folgas, 12x36 e banco de 1 ano: **só com sindicato** (CCT/ACT).
 5. **Feriado não é folga.** Mulheres: domingo a cada 15 dias. Comércio: domingo pelo menos a cada 3 semanas.
@@ -167,12 +171,14 @@ o questionário em quem fez uma pergunta simples.
 7. Fora do controle de jornada (gerente, externo, hipersuficiente) ≠ fora das folgas.
 8. **PJ, intermitente e "sócio"** só quando forem de verdade; como disfarce são passivo.
 9. Cláusulas de jornada da convenção caem em 16/12/2026 — o sindicato patronal entra no plano sempre.
-10. Documentar: aditivo, acordo escrito de compensação, escala publicada, ponto e folha reparametrizados, comunicado por escrito.
+10. Documentar: aditivo, escala publicada, ponto e folha reparametrizados (divisor 210 e 200, as 2 folgas valendo 1 dia), comunicado por escrito.
+11. **Folga paga do comissionista:** pela Portaria 2.041, as 2 folgas juntas valem 1 dia; o sistema calcula assim. Se houver comissionistas, ponha nos riscos o número "Risco se a Portaria cair" que o script imprime.
 
 ## Fontes e atualização
 
 A base legal (EC 141/2026 artigo por artigo, CLT, o que está pendente) está em `references/base-legal.md`.
-Como o PL 1838/2026, a lei complementar para pequenos e as convenções coletivas estão em movimento,
+Posição da skill: 01/12/2026. Como o julgamento da liminar no STF, a Portaria 2.041, o PL 1838/2026, a lei
+complementar para pequenos e as convenções coletivas estão em movimento,
 **confira na internet antes de fechar um diagnóstico** se houve novidade — e diga ao dono a data da sua
 posição. Prioridade: Constituição/CLT > Planalto, Câmara, Senado, MTE > sindicatos e Sebrae > fontes técnicas.
 

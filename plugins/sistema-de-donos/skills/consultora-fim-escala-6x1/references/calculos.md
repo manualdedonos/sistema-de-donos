@@ -74,8 +74,9 @@ Regra para escrever a escada: horas do degrau 1 e 2 só com ação concreta e me
 10h às 12h a loja vende 5%: abrir com 1 vendedor em vez de 2 = 24h/semana"). O degrau 3 tem que bater com a
 escala desenhada (o turno do intermitente ou do parcial aparece na grade). Degrau 4 só com o que sobrou.
 
-Reflexo do DSR sobre horas extras: `dias_de_descanso ÷ dias_trabalhados` no mês padrão de 30 dias —
-6x1: 4/26 = 15,4%; 5x2: 8/22 = 36,4%. (O PL 1838 pode mudar isso — marcar como pendente.)
+Reflexo do DSR sobre horas extras: `dias_pagos_de_descanso ÷ dias_trabalhados` no mês padrão de 30 dias.
+Hoje (6x1): 4/26 = 15,4%. Com a EC 141 e a Portaria MTE 2.041/2026 (as 2 folgas juntas valem 1 dia):
+4/22 = 18,2%. Cenário de risco, se a portaria cair: 8/22 = 36,4% (`financeiro.regra_dsr: "dobrado"`).
 
 ## 5. Comissionistas (DSR)
 
@@ -84,12 +85,14 @@ Reflexo do DSR sobre horas extras: `dias_de_descanso ÷ dias_trabalhados` no mê
 | Situação | Dias trabalhados | Dias de descanso | DSR sobre R$ 3.000 |
 | --- | --- | --- | --- |
 | Hoje (só o domingo é repouso remunerado por lei) | 26 | 4 | R$ 461,54 |
-| Com a EC 141 (2 dias de repouso remunerado) | 22 | 8 | R$ 1.090,91 (+136%) |
+| Com a EC 141 e a Portaria 2.041 (as 2 folgas valem juntas 1 dia) | 22 | 4 pagos | R$ 545,45 (+18%) |
+| Risco, se a portaria cair (cada folga valendo 1 dia) | 22 | 8 | R$ 1.090,91 (+136%) |
 
 Hoje isso vale até para quem faz 5x2 com sábado compensado: o sábado não é repouso remunerado, é dia
 compensado — por isso o script usa 26/4 como ponto de partida para todo mundo. Se a empresa já paga DSR
 por 8 dias (raro), informe `escala_atual: "5x2-dsr8"`. Com feriados o número muda mês a mês; para planejar,
-26/4 e 22/8 bastam. **[INTERPRETAÇÃO]** A regra exata do DSR pode ser detalhada pelo PL 1838.
+26/4 e 22/4 bastam. **[INTERPRETAÇÃO]** A Portaria 2.041 é contestada: o script imprime sempre quanto
+o caminho recomendado sobe se a folga paga dobrar (22/8), e esse número vai nos riscos.
 
 Comissão é salário: o script aplica o fator de encargos sobre comissão e DSR (FGTS, INSS patronal quando
 houver, provisões).
@@ -114,8 +117,8 @@ picos; intermitente custa só as horas chamadas (+ ~30% de proporcionais de fér
 
 | Distribuição | Soma | Válida? |
 | --- | --- | --- |
-| 5 × 8h24 | 42h | **Não** sem dia menor na semana — 24 min extra/dia |
-| 4 × 8h30 + 1 × 8h | 42h | Sim, por acordo individual escrito |
-| 4 × 9h + 1 × 6h | 42h | Sim, por acordo individual escrito |
-| 3 × 10h + 2 × 6h | 42h | Sim (10h é o teto diário) |
+| 5 × 8h24 | 42h | **Sim**, sem convenção, até 15/12/2027 (liminar do STF de 12/11/2026). É a escala padrão da fase de 42h |
+| 4 × 8h24 + 1 × 8h | 41h36 | Sim, mesma regra |
+| 4 × 8h30 + 1 × 8h | 42h | Só com convenção ou acordo coletivo **[INTERPRETAÇÃO]**: sem isso, os 6 min acima de 8h24 viram extra |
+| 4 × 9h + 1 × 6h ou 3 × 10h + 2 × 6h | 42h | Só com convenção ou acordo coletivo (EC 141, art. 7º). 10h é o teto diário |
 | 6 dias × 7h | 42h | **Não** — só 1 folga |

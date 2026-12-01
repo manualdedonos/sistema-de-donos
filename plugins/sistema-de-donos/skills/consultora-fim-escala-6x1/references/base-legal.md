@@ -1,7 +1,7 @@
 # Base legal — o que a lei diz, sem juridiquês
 
-Posição em 22/10/2026. Antes de concluir qualquer diagnóstico, confirme na internet se houve novidade
-(PL 1838/2026, lei complementar para pequenos, portarias do MTE, novas convenções coletivas).
+Posição em 01/12/2026. Antes de concluir qualquer diagnóstico, confirme na internet se houve novidade
+(julgamento da liminar no STF, novas portarias do MTE, PL 1838/2026, lei complementar para pequenos, novas convenções coletivas).
 
 Legenda usada em toda a skill:
 - **[CONFIRMADO]** está na Constituição ou na CLT hoje.
@@ -51,6 +51,16 @@ tudo pronto antes disso.
 
 ---
 
+## 1b. O que veio em novembro de 2026 (muda a conta)
+
+| Norma | O que diz | Tradução para o dono |
+| --- | --- | --- |
+| **Liminar do STF, 12/11/2026** (min. Flávio Dino, ADIs 8.041 da CNC e 8.042 da CNI) | Sem convenção ou acordo coletivo celebrado até 15/12/2026, as 42h podem ser distribuídas em **5 dias de até 8h24**, sem adicional de hora extra sobre os 24 minutos, até 15/12/2027. Afastou limites semanais e mensais para a distribuição das folgas, que pode ser definida em norma coletiva, garantidos os 2 repousos. Caso levado ao plenário presencial, sem data; a liminar vale até o julgamento. | Em dez/26, a escala mais simples (5 × 8h24, ex.: 9h às 18h24 com 1h de almoço) é lícita sem sindicato. **[INTERPRETAÇÃO]** A liminar cobre só dias de até 8h24: dia maior (8h30, 9h) ou o que passar de 42h na semana continua hora extra, salvo norma coletiva. |
+| **Decreto 13.173/2026** (DOU extra de 19/11/2026) | Salário-hora com divisor **210** (42h) e **200** (40h); vale o divisor menor se lei ou norma coletiva fixar. 12x36: se a média semanal do mês passar do limite, compensa ou paga extra, nas condições da norma coletiva. Turno ininterrupto: 6h/dia, salvo norma coletiva. MTE edita os atos complementares. | Confirma a conta do sistema (divisor 220 → 210 → 200). |
+| **Portaria MTE 2.041/2026** (DOU extra de 23/11/2026) | As 2 folgas, **em conjunto, valem 1 dia de trabalho** (mensalista: continuam dentro do salário). Reflexo de horas extras habituais e de parcelas variáveis (**comissões incluídas**) limitado a 1/6 do total semanal. Falta injustificada tira 1 DSR. Regime compensatório por norma coletiva com pelo menos 1 folga a cada 6 dias seguidos. Trabalho em dia de repouso: em dobro, salvo folga na mesma semana. | A folga paga do comissionista **não dobra**: o sistema calcula com 22 dias trabalhados e 4 dias pagos de repouso no mês (antes, 26 e 4). **[INTERPRETAÇÃO]** A portaria é contestada (há quem defenda que cada folga vale 1 dia): mostre sempre o risco de a folga paga dobrar (22 e 8), que o script calcula. |
+
+---
+
 ## 2. CLT: os artigos que o dono vai usar na prática
 
 | Tema | Artigo | Regra [CONFIRMADO] | O que muda com a EC 141 |
@@ -81,6 +91,8 @@ tudo pronto antes disso.
 | **PL 1838/2026** (regulamentação na CLT) | Projeto do Executivo, relator Leo Prates (Republicanos-BA), parecer de plenário apresentado em jun/2026; urgência retirada; tramita na Câmara. | Vai reescrever arts. 58/59 da CLT e a Lei 605/49: cálculo do DSR, "habitualidade" das horas extras (há proposta de retirar o termo, o que reduziria o reflexo das extras no DSR), regras de domingo, prioridade de folga para mães de PcD. |
 | **Lei complementar para MEI/ME/EPP** (art. 5º da EC) | Autorizada, mas **não existe projeto**. | Enquanto não vier, pequenos seguem o mesmo calendário. Não planeje contando com prazo maior. |
 | **Lei do MEI** (PLP 186/2026, sancionada 21/10/2026, vigência 01/01/2027) | Teto sobe para R$ 110 mil (2027) e R$ 140 mil (2028); MEI pode ter **até 2 empregados**; perdão de dívidas federais até 13/10/2026 (precisa pagar o DAS em dia por 6 meses). | **Não é regra de jornada.** O empregado do MEI segue a EC 141 como qualquer outro. Mas o 2º empregado ajuda a cobrir folgas. |
+| **STF: ADIs 8.041 e 8.042** (liminar de 12/11/2026) | Plenário presencial, sem data. A liminar vale até lá. | Se cair, a regra das 8h24 sem convenção some: dia acima de 8h volta a exigir compensação ou norma coletiva. Tenha a escala de 40h pronta. |
+| **Portaria MTE 2.041/2026** | Em vigor desde 23/11/2026, contestada por juristas e sindicatos. | Se cair, a folga paga de comissionistas e o reflexo das extras podem dobrar. |
 | **Regimes especiais** (12x36, turnos, saúde, segurança) | PEC paralela sobre regimes diferenciados anunciada; sem texto. | Quem opera 12x36 deve negociar via sindicato, não esperar lei. |
 | **STF Tema 1389** (pejotização) | Repercussão geral reconhecida em abr/2025; suspensão nacional dos processos retirada em 18/06/2026 (só ficam suspensos no TST); mérito sem data. | Ações de vínculo contra PJ voltaram a ser julgadas. Usar PJ como "saída" da jornada é risco real. |
 | **Teto do INSS 2027** | Reajuste em janeiro. | O corte de R$ 21.188,87 do hipersuficiente muda todo ano. |
@@ -89,7 +101,7 @@ tudo pronto antes disso.
 
 ## 4. Erros que geram passivo (a lista que a consultora sempre checa)
 
-1. **Dividir 42 por 5** (8h24/dia): o excesso diário só é lícito se compensado por dia menor na mesma semana. Sem isso, 24 min de extra por dia, todo dia.
+1. **Passar de 8h24 por dia sem norma coletiva** na fase de 42h, ou de 8h na fase de 40h sem compensação: o excesso vira hora extra. 5 × 8h24 vale sem sindicato até 15/12/2027 (liminar do STF).
 2. **Compensar com o sábado / 2ª folga**: a 2ª folga virou descanso constitucional. Não serve mais como "moeda" de compensação. Vale para compensação no mês, banco de 6 meses e banco de 1 ano.
 3. **Reduzir salário ou piso** "proporcional às horas": vedação expressa (art. 2º).
 4. **Compensação mensal de folgas ou 12x36 por acordo individual** depois de 16/12/2026: só por CCT/ACT.
@@ -99,8 +111,8 @@ tudo pronto antes disso.
 8. **Intermitente para rotina fixa**: contrato intermitente exige demanda descontínua de verdade.
 9. **Gerente "no crachá"**: art. 62, II exige poder real de mando e gratificação ≥ 40%; sem isso, hora extra.
 10. **Não revisar a CCT**: cláusulas de jornada caem em 16/12/2026 — o que estiver negociando o sindicato patronal da categoria define o jogo.
-11. **Não reparametrizar folha e ponto**: divisor 220 → 210 → 200; DSR com mais dias de descanso; modelo de folgas.
-12. **Não documentar**: aditivo contratual, acordo individual de compensação assinado, comunicado escrito à equipe, registro de ponto atualizado.
+11. **Não reparametrizar folha e ponto**: divisor 220 → 210 → 200; as 2 folgas valendo 1 dia (Portaria 2.041); modelo de folgas.
+12. **Não documentar**: aditivo contratual, comunicado escrito à equipe, escala publicada, registro de ponto atualizado (e acordo de compensação quando houver dia maior que o permitido).
 
 ---
 
@@ -112,3 +124,5 @@ tudo pronto antes disso.
 - MTE/eSocial (mar/2026): 14,8 milhões de vínculos na 6x1 (33,2%); 37,1 milhões acima de 40h (73,7%)
 - DIEESE (mai/2026): 6x1 por setor — alojamento 52%, bares/restaurantes 47%, comércio 42%, média 33%
 - Sebrae: página "jornada-trabalho" com orientações e simulador para pequenos negócios
+- Decreto 13.173/2026 (DOU extra de 19/11/2026) e Portaria MTE 2.041/2026 (DOU extra de 23/11/2026): resumos de Mattos Filho, Demarest, Machado Meyer e Felsberg
+- Liminar do STF de 12/11/2026 nas ADIs 8.041 e 8.042: análises do Conjur (25/11/2026) e de escritórios trabalhistas

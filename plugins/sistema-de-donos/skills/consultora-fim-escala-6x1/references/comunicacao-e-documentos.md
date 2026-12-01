@@ -14,7 +14,7 @@ revisar o texto final.
 | **Contrato intermitente** | Reforços para demanda descontínua. | Valor-hora (≥ mínimo-hora e ≥ do colega na mesma função), forma de convocação (3 dias), local e prazo. Guardar cada convocação e aceite. |
 | **Escala publicada** | Sempre. | Quadro mensal com dias e horários por pessoa, com antecedência (ideal 30 dias; mínimo o que a CCT exigir). |
 | **Registro de ponto reparametrizado** | Sempre. | Novo divisor (210 / 200), 2 folgas, compensação configurada. |
-| **Folha reparametrizada** | Sempre. | Divisor, DSR com 8 dias (5x2), reflexos de extras, comissionistas. |
+| **Folha reparametrizada** | Sempre. | Divisor 210 e 200, as 2 folgas valendo juntas 1 dia (Portaria 2.041), reflexos de extras, comissionistas. |
 | **Comunicado escrito à equipe** | Sempre. | Modelo abaixo. |
 | **Consulta ao sindicato patronal** | Se usa 12x36, compensação mensal de folgas, banco anual, domingo/feriado no comércio. | Pedir minuta ou posição da nova CCT; registrar a resposta. |
 
@@ -28,7 +28,7 @@ revisar o texto final.
 >
 > Como vai funcionar aqui na [empresa]:
 > - Escala: [ex.: rodízio em grupos; cada um folga 2 dias por semana conforme o quadro mensal, publicado até o dia 20 do mês anterior].
-> - Horário: [ex.: segunda a quinta 8h30 às 18h (1h de almoço), sexta 8h às 17h].
+> - Horário: [ex.: segunda a sexta, das 9h às 18h24, com 1h de almoço].
 > - Domingo: [ex.: folga em rodízio, garantindo domingo pelo menos a cada 3 semanas; para as mulheres, a cada 15 dias].
 > - Banco de horas / hora extra: [regra].
 >
@@ -39,7 +39,7 @@ revisar o texto final.
 
 1. "Nossa folha está no regime [Simples/Presumido/Real]. Qual o fator real de encargos por pessoa?"
 2. "Preciso que a folha e o ponto estejam com divisor 210 a partir de 16/12/2026 e 200 em 16/12/2027."
-3. "Temos [N] comissionistas: recalcule o DSR com 8 dias de descanso e me diga o impacto."
+3. "Temos [N] comissionistas: recalcule o DSR pela Portaria 2.041 e me diga quanto seria se ela cair (DSR dobrado)."
 4. "Quem faz hora extra habitual hoje? Quanto custa por mês?"
 5. "Vamos assinar aditivos + acordo de compensação para [grupo]. Você prepara os modelos?"
 6. "Qual é a nossa convenção coletiva? Já saiu posição do sindicato sobre a nova escala?"

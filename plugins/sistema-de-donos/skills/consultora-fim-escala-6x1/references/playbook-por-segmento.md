@@ -14,7 +14,7 @@ de 6x1 por setor são do DIEESE (mai/2026); média nacional 33,2% (MTE/eSocial, 
 
 ## Varejo (loja de rua, shopping, franquia) — 42% em 6x1
 
-- **Dor:** abre 6–7 dias, sábado é o dia forte, shopping exige horário; vendedores comissionados (DSR dobra).
+- **Dor:** abre 6–7 dias, sábado é o dia forte, shopping exige horário; vendedores comissionados (folga paga sobe pouco pela Portaria 2.041, mas dobra se ela cair).
 - **Mapear:** horas de porta aberta × postos simultâneos; dias e horários de venda fraca (dados do PDV).
 - **Costuma resolver:** rodízio 5x2 com folgas no início da semana (seg/ter/qua); parcial de 20–30h para sábado e picos; abrir mais tarde na 1ª hora fraca; administrativo e estoque em 5x2 fixo.
 - **Cuidados:** domingo a cada 3 semanas (Lei 10.101) e a cada 15 dias para mulheres (art. 386); feriado no comércio depende de CCT; comissão → avaliar fixo + prêmio por meta.
@@ -51,7 +51,7 @@ de 6x1 por setor são do DIEESE (mai/2026); média nacional 33,2% (MTE/eSocial, 
 
 - **Dor:** sábado é o maior dia; profissionais comissionados ou parceiros (Lei 13.352/2016 para salão-parceiro).
 - **Costuma resolver:** rodízio com folga seg/ter; agenda online concentrando atendimentos; contrato de parceria **bem feito** para profissionais autônomos; comissionista → fixo + prêmio.
-- **Cuidados:** salão-parceiro exige contrato homologado no sindicato; DSR do comissionista dobra.
+- **Cuidados:** salão-parceiro exige contrato homologado no sindicato; folga paga do comissionista sobe pouco pela Portaria 2.041 (dobra se ela cair).
 
 ## Clínicas, consultórios, laboratórios, odontologia
 
@@ -80,7 +80,7 @@ de 6x1 por setor são do DIEESE (mai/2026); média nacional 33,2% (MTE/eSocial, 
 
 - **Dor:** quase nenhuma de folga (já 5x2); o problema é 44h → 40h sem perder entrega.
 - **Costuma resolver:** 5 × 8h; cortar reunião e retrabalho; automação/IA; home office por produção (art. 62, III) para quem cabe; hipersuficientes mapeados.
-- **Cuidados:** 44h em 5 dias (8h48) deixa de valer em dez/2026 — não dividir 42/5.
+- **Cuidados:** 44h em 5 dias (8h48) deixa de valer em dez/2026: use 5 × 8h24 até dez/2027 (liminar do STF).
 
 ## MEI com empregado
 

@@ -388,9 +388,10 @@ function grupos(eq){
     com: Number(g.comissao_media_mensal) || 0, he: Number(g.horas_extras_mes) || 0
   }));
 }
-function dsrDias(escala, hoje){
+function dsrDias(escala, hoje, regra){
+  // Portaria MTE 2.041/2026: as 2 folgas juntas valem 1 dia de trabalho (22/4). 'dobrado' é o cenário de risco (22/8).
   if (hoje) return /dsr8$/.test(escala) ? [22, 8] : [26, 4];
-  return [22, 8];
+  return regra === 'dobrado' ? [22, 8] : [22, 4];
 }
 function escadaDaFase(est, fase){
   let e = est.escada || {};
@@ -407,6 +408,7 @@ function calc(D){
   const regime = String(neg.regime_tributario || 'simples').toLowerCase();
   const fator = num(fin.fator_encargos) || FATOR[regime] || 1.5;
   const fat = Number(fin.faturamento_mensal) || 0, margem = (Number(fin.margem_liquida_pct) || 0) / 100, lucroHoje = fat * margem;
+  const regraDsr = String(fin.regra_dsr || '').toLowerCase() === 'dobrado' ? 'dobrado' : 'portaria';
   const G = grupos(D.equipe || {}), nTot = G.reduce((a, g) => a + g.n, 0) || 0;
   const salMed = nTot ? G.reduce((a, g) => a + g.n * g.sal, 0) / nTot : 0;
   const fases = {};
@@ -415,7 +417,7 @@ function calc(D){
     const T = {gap: 0, folha: 0, com: 0, dsr: 0, heHoje: 0, heGap: 0, parcial: 0, pessoas: 0, vh: 0, salGap: 0};
     const porGrupo = G.map(g => {
       const hN = hoje ? g.h : Math.min(g.h, alvo), div = DIVISOR[hN] || Math.round(hN * 5), vh = div ? g.sal / div : 0;
-      const [trab, desc] = dsrDias(g.escala, hoje), reflexo = desc / trab;
+      const [trab, desc] = dsrDias(g.escala, hoje, regraDsr), reflexo = desc / trab;
       const gap = g.n * (g.h - hN), gapMes = gap * SEMANAS_MES;
       const dsr = g.ncom * g.com / trab * desc;
       const com = (g.ncom * g.com + dsr) * fator;
@@ -587,7 +589,7 @@ function renderImpacto(){
     ajuda: 'O salário não muda e as horas diminuem, então cada hora fica mais cara. É a base de toda hora extra e adicional.'});
   K.push({nome: 'Folga paga dos comissionistas', big: C.nComissionistas ? maisReais(comExtra).replace('R$ ', 'R$ ') : 'Sem comissão',
     sec: C.nComissionistas ? nf0.format(C.nComissionistas) + ' comissionistas · por mês, com encargos' : 'Ninguém da equipe recebe comissão.',
-    ajuda: 'O DSR (a folga paga) de quem ganha comissão é calculado pelos dias de descanso. Com 2 folgas, os dias de descanso no mês passam de 4 para 8 e o DSR mais que dobra. Quem tem só salário fixo não muda.'});
+    ajuda: 'O DSR (a folga paga) de quem ganha comissão. Pela Portaria MTE 2.041/2026, as 2 folgas juntas valem 1 dia de trabalho, então ele sobe pouco: a comissão passa a ser dividida por 22 dias trabalhados, não 26. Se a portaria cair, o DSR pode dobrar; o risco está no plano. Quem tem só salário fixo não muda.'});
   K.push({nome: 'Custo a mais por mês', destaque: true, big: bigReais(r.delta), sec: 'No caminho recomendado, fase de ' + S.fase + 'h. São ' + curtoTxt(r.delta * 12) + ' por ano.',
     pe: '<span class="chip ' + (r.repasse > 3 ? 'bad' : r.repasse > 1 ? 'warn' : 'ok') + '">' + (r.repasse > 3 ? 'impacto alto' : r.repasse > 1 ? 'atenção' : 'impacto baixo') + '</span><span>' + pct(r.deltaPct) + ' sobre a folha de hoje</span>',
     ajuda: 'Diferença entre a folha com encargos hoje e a folha no caminho da escada, já com o novo DSR dos comissionistas e as horas extras que você já paga recalculadas.'});
@@ -654,7 +656,9 @@ function renderGrade(){
     ch.push('<span class="chip ' + (total <= teto + 0.01 ? 'ok' : 'bad') + '">' + fmtH(total) + ' de ' + teto + 'h</span>');
     ch.push('<span class="chip ' + (folgas >= 2 ? 'ok' : 'bad') + '">' + folgas + (folgas === 1 ? ' folga' : ' folgas') + '</span>');
     if (maior > 10.01) ch.push('<span class="chip bad">dia acima de 10h</span>');
-    else if (maior > 8.01) ch.push('<span class="chip neutro" title="Dia acima de 8h só vale compensado na mesma semana, com acordo individual escrito">acordo escrito</span>');
+    else if (teto === 42 && maior > 8.41) ch.push('<span class="chip neutro" title="Dia acima de 8h24 na fase de 42h só com convenção ou acordo coletivo; sem isso, o que passa de 8h24 é hora extra">acordo coletivo</span>');
+    else if (teto === 42 && maior > 8.01) ch.push('<span class="chip ok" title="Liminar do STF de 12/11/2026: sem convenção até 15/12/2026, 5 dias de até 8h24 valem sem hora extra até 15/12/2027">até 8h24 (STF)</span>');
+    else if (maior > 8.01) ch.push('<span class="chip neutro" title="Dia acima de 8h só vale compensado na mesma semana, com acordo escrito">acordo escrito</span>');
     return '<tr><th scope="row"><b>' + esc(l.grupo) + '</b><small>' + nf0.format(p) + (p > 1 ? ' pessoas' : ' pessoa') + (l.nota ? ' · ' + esc(l.nota) : '') + '</small></th>' +
       ts.map(x => '<td>' + (x.folga ? '<span class="turno folga">folga</span>' : '<span class="turno' + (x.horas > 8.01 ? ' longo' : '') + '">' + esc(x.ini) + ' às ' + esc(x.fim) + '<small>' + fmtH(x.horas) + '</small></span>') + '</td>').join('') +
       '<td class="total"><div class="checks">' + ch.join('') + '</div></td></tr>';
@@ -737,7 +741,7 @@ function renderDados(){
     [['faturamento_mensal', 'Faturamento por mês (R$)', 'Média dos últimos meses.'], ['margem_liquida_pct', 'Margem líquida (%)', 'Lucro líquido sobre o faturamento.'], ['fator_encargos', 'Fator de encargos', 'Vazio = padrão do regime (' + nf2.format(FATOR[C.regime] || 1.5) + '). Use o do seu contador se tiver.']]
       .map(([k, n, d]) => '<label><span>' + n + '</span><input class="vin" data-f="' + k + '" inputmode="decimal" autocomplete="off" value="' + (fin[k] == null ? '' : (k === 'fator_encargos' || k === 'margem_liquida_pct' ? nf2.format(fin[k]) : nf0.format(fin[k]))) + '" placeholder="padrão"><small>' + d + '</small></label>').join('') + '</div></section>';
   if (t.premissas.length) h += '<section class="sec"><h2>Premissas</h2><p class="sec-sub">O que entrou no cálculo sem ser um número exato seu.</p><div class="card"><ul class="lista">' + t.premissas.map(x => '<li>' + rich(x) + '</li>').join('') + '</ul></div></section>';
-  h += '<section class="sec"><p class="sec-sub" style="max-width:none">Base legal: Emenda Constitucional 141/2026 (promulgada em 16/10/2026) e CLT. A simulação usa médias e as premissas acima: hora extra com adicional de 50% e reflexo no DSR, 4,345 semanas por mês, divisor 220 → 210 → 200, folga paga dos comissionistas de 4 para 8 dias no mês. Não substitui contador, advogado nem a convenção coletiva da sua categoria.</p></section>';
+  h += '<section class="sec"><p class="sec-sub" style="max-width:none">Base legal: Emenda Constitucional 141/2026 (promulgada em 16/10/2026), Decreto 13.173/2026, Portaria MTE 2.041/2026 e CLT. A simulação usa médias e as premissas acima: hora extra com adicional de 50% e reflexo no DSR, 4,345 semanas por mês, divisor 220 → 210 → 200, as 2 folgas valendo juntas 1 dia de salário (Portaria MTE 2.041/2026), dias de até 8h24 sem convenção na fase de 42h (liminar do STF de 12/11/2026, até 15/12/2027). Não substitui contador, advogado nem a convenção coletiva da sua categoria.</p></section>';
   $('#pg-dados').innerHTML = h;
 }
 

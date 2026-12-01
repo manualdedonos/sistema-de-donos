@@ -13,7 +13,8 @@ equipe
   grupos[]*  id, nome*, funcao, n*, salario_medio*, horas_semanais_atuais* (até 44), escala_atual* (6x1 | 5x2 | 5x2-dsr8 | 12x36 | parcial),
              comissionistas, comissao_media_mensal, horas_extras_mes (do grupo inteiro)
   fora_da_regra[]  quem, n, motivo, tem_2_folgas (true para cargo de confiança e hipersuficiente CLT)
-financeiro   faturamento_mensal*, margem_liquida_pct*, fator_encargos (vazio = 1,35 Simples / 1,75 Presumido e Real)
+financeiro   faturamento_mensal*, margem_liquida_pct*, fator_encargos (vazio = 1,35 Simples / 1,75 Presumido e Real),
+             regra_dsr ("portaria", padrão: as 2 folgas valem juntas 1 dia; "dobrado": cenário de risco, cada folga 1 dia)
 estrategia
   resumo_em_uma_frase*   a recomendação inteira, com o número que importa
   escala_recomendada     texto executável (quem folga quando, horário por dia) para dez/26 e dez/27

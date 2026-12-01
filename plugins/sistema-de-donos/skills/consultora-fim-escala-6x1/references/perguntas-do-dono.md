@@ -22,7 +22,7 @@ Não. Ninguém recebe aumento nominal. Mas cada hora passa a valer ~10% mais (di
 Não. Proibição expressa, inclusive para pisos e para contratos já em vigor.
 
 **Já trabalhamos de segunda a sexta com 44h (sábado compensado). O que muda?**
-O sábado deixa de valer como compensação em 16/12/2026. Não divida 42 por 5 (8h24 → 24 min de extra por dia). Faça 4 dias de 8h30 + 1 de 8h por acordo escrito; em dez/2027, 5 × 8h.
+O sábado deixa de valer como compensação em 16/12/2026. Faça 5 dias de até 8h24: pela liminar do STF de 12/11/2026, sem convenção, os 24 minutos não são hora extra até 15/12/2027. Dia maior que 8h24 só com convenção ou acordo coletivo. Em dez/2027, 5 × 8h.
 
 **Meus funcionários já fazem 40h ou menos. Muda algo?**
 As horas não caem mais. Mas as 2 folgas valem para todos, inclusive jornadas de 36h ou 30h.
@@ -55,10 +55,10 @@ Sim. Estar fora do controle de jornada (CLT art. 62) tira a hora extra, não a f
 Empregado com diploma de nível superior e remuneração ≥ 2,5× o teto do INSS (R$ 21.188,87 em 2026). Fica fora do controle de jornada e de hora extra, mantidas as 2 folgas. O valor muda todo ano.
 
 **Meus vendedores ganham comissão. Muda algo?**
-Sim: o DSR (folga paga) do comissionista é calculado pelos dias de descanso, que dobram (4 → 8 no mês). Sobre R$ 3.000 de comissão: R$ 461 → R$ 1.091. Avalie com o contador fixo + prêmio por meta (sem reflexos), respeitando a média atual. [PENDENTE] O PL 1838 discute mudar regras do DSR sobre extras.
+Pouco. Pela Portaria MTE 2.041/2026, as 2 folgas juntas valem 1 dia de salário, então a folga paga (DSR) do comissionista não dobra: sobre R$ 3.000 de comissão, sai de R$ 461 para cerca de R$ 545 por mês, porque a comissão passa a ser dividida por menos dias trabalhados. [INTERPRETAÇÃO] A portaria é contestada: se cair, pode ir a R$ 1.091. Peça ao contador as 2 contas.
 
 **Preciso mudar contrato, eSocial, ponto?**
-Recomenda-se aditivo contratual, acordo escrito de compensação quando houver dia maior que 8h, ponto e folha com novo divisor, comunicado escrito à equipe. O contador faz o eSocial.
+Recomenda-se aditivo contratual, acordo coletivo quando houver dia maior que 8h24 (fase de 42h) ou compensação na fase de 40h, ponto e folha com novo divisor, comunicado escrito à equipe. O contador faz o eSocial.
 
 **Posso fechar um dia na semana para resolver?**
 Pode, e muitas vezes é a solução mais barata (restaurantes já fecham segunda). Compare a venda do dia fraco com o custo de cobrir a folga.
@@ -68,3 +68,7 @@ Pode, respeitando 2h extras/dia. Mas é o caminho mais caro: valor-hora maior ×
 
 **E se eu não fizer nada?**
 A partir de 16/12/2026, cada hora além de 42h (ou 40h a partir de dez/2027) e cada folga não dada vira passivo: hora extra com reflexos, multa em fiscalização, ação trabalhista com prescrição de 5 anos. É dinheiro saindo todo mês sem você ver.
+
+
+**O que mudou em novembro de 2026?**
+3 coisas: a liminar do STF (12/11) liberou 5 dias de até 8h24 sem hora extra até dez/2027, se não houver convenção até 15/12/2026; o Decreto 13.173 (19/11) confirmou o divisor 210 e depois 200; e a Portaria MTE 2.041 (23/11) fez as 2 folgas juntas valerem 1 dia de salário. A liminar ainda vai ao plenário do STF e a portaria é contestada: planeje com elas, mas tenha o plano B.

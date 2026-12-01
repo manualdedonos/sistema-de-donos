@@ -52,10 +52,17 @@ def grupos(eq):
     return out
 
 
-def dsr_dias(escala, hoje):
+REGRAS_DSR = ('portaria', 'dobrado')
+
+
+def dsr_dias(escala, hoje, regra='portaria'):
+    # Hoje: so o domingo e repouso remunerado (26 dias trabalhados, 4 de repouso), salvo quem ja paga 8 dias.
+    # Com a EC 141: Portaria MTE 2.041/2026 (23/11/2026) manda pagar as 2 folgas da semana, juntas, pelo valor
+    # de 1 dia de trabalho -> 22 dias trabalhados e 4 "dias pagos" de repouso. 'dobrado' e o cenario de risco
+    # (cada folga valendo 1 dia, 22/8), caso a portaria caia.
     if hoje:
         return (22, 8) if escala.endswith('dsr8') else (26, 4)
-    return (22, 8)
+    return (22, 8) if regra == 'dobrado' else (22, 4)
 
 
 def escada_da_fase(est, fase):
@@ -87,6 +94,7 @@ def calcular(d):
     fat = f(fin.get('faturamento_mensal'))
     margem = f(fin.get('margem_liquida_pct')) / 100
     lucro_hoje = fat * margem
+    regra_dsr = 'dobrado' if str(fin.get('regra_dsr') or '').lower() == 'dobrado' else 'portaria'
     G = grupos(d.get('equipe') or {})
     n_tot = sum(g['n'] for g in G)
     sal_med = sum(g['n'] * g['sal'] for g in G) / n_tot if n_tot else 0
@@ -99,7 +107,7 @@ def calcular(d):
             hN = g['h'] if hoje else min(g['h'], alvo)
             div = DIVISOR.get(int(hN), round(hN * 5)) if hN == int(hN) else round(hN * 5)
             vh = g['sal'] / div if div else 0
-            trab, desc = dsr_dias(g['escala'], hoje)
+            trab, desc = dsr_dias(g['escala'], hoje, regra_dsr)
             reflexo = desc / trab
             gap = g['n'] * (g['h'] - hN)
             gap_mes = gap * SEMANAS_MES
@@ -310,6 +318,14 @@ def conferencia(d, c):
             extra = f" ({e['E']['ferramenta']['tipo']}, {brl(e['custo']['ferramenta'])})" if k == 'ferramenta' and e['horas'][k] else f" ({e['pessoas_contratar']} pessoa(s), {brl(e['custo']['contratar'])})" if k == 'contratar' and e['pessoas_contratar'] else ''
             partes.append(f"{rot}: {e['horas'][k]:.0f}h{extra}")
         L.append(f"Escada {nome}: " + ' · '.join(partes))
+    if c['comissionistas'] and str((d.get('financeiro') or {}).get('regra_dsr') or '').lower() != 'dobrado':
+        import copy
+        d2 = copy.deepcopy(d)
+        d2.setdefault('financeiro', {})['regra_dsr'] = 'dobrado'
+        c2 = calcular(d2)
+        r42 = c2['fases']['42']['res']['escada']['delta'] - f42['res']['escada']['delta']
+        r40 = c2['fases']['40']['res']['escada']['delta'] - f40['res']['escada']['delta']
+        L.append(f"Risco se a Portaria MTE 2.041/2026 cair e a folga paga da comissão dobrar (22/8): +{brl(r42)}/mês na fase 42h e +{brl(r40)}/mês na fase 40h, além do caminho recomendado. Ponha isso nos riscos.")
     return '\n'.join(L)
 
 
