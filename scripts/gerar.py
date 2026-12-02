@@ -10,6 +10,11 @@ no_plugin = {d for d in os.listdir(pasta_skills) if os.path.isfile(os.path.join(
 no_catalogo = {s["id"] for s in cat["skills"]}
 if no_plugin != no_catalogo:
     sys.exit(f"Catálogo e plugin divergem. Só no plugin: {sorted(no_plugin - no_catalogo)}. Só no catálogo: {sorted(no_catalogo - no_plugin)}")
+# "partes": skills que formam um plugin com a porta de entrada; na vitrine da Waid viram um card só.
+ids = {s["id"] for s in cat["skills"]}
+partes_ruins = [(s["id"], x) for s in cat["skills"] for x in s.get("partes", []) if x not in ids or x == s["id"]]
+if partes_ruins:
+    sys.exit(f"Parte inexistente ou apontando para si mesma: {partes_ruins}")
 areas_invalidas = [s["id"] for s in cat["skills"] if s["area"] not in cat["areas"]]
 if areas_invalidas:
     sys.exit(f"Área fora da lista em: {areas_invalidas}")
