@@ -1,5 +1,5 @@
 {
-  "_leia": "Fonte única das skills do Sistema de Donos. Depois de editar, rode: python3 scripts/gerar.py (gera a skill boas-vindas e o site/catalogo.js).",
+  "_leia": "Fonte única das skills do Sistema de Donos. Depois de editar, rode: python3 scripts/gerar.py (gera a skill boas-vindas e o site/catalogo.js). Plugin com várias skills: a porta de entrada lista as outras em \"partes\"; na página da Waid vira um card só e o .zip leva todas.",
   "areas": [
     "Estratégia",
     "Vendas e marketing",
@@ -234,7 +234,8 @@
       "nome": "Máquina de Carrosséis",
       "area": "Vendas e marketing",
       "paraQue": "Do pedido ao post pronto: tema, gancho, carrossel de 10 a 14 slides no formato tweet e legenda, numa página sua para revisar, pôr imagem e baixar em ZIP.",
-      "exemplo": "Quero fazer um carrossel sobre o erro de preço que mais vejo no meu setor."
+      "exemplo": "Quero fazer um carrossel sobre o erro de preço que mais vejo no meu setor.",
+      "partes": ["configurar-maquina", "buscar-temas", "criar-hooks", "storyteller-carrossel"]
     },
     {
       "id": "configurar-maquina",
