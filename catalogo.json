@@ -239,6 +239,7 @@
     },
     {
       "id": "configurar-maquina",
+      "vitrine": false,
       "nome": "Máquina de Carrosséis: configurar",
       "area": "Vendas e marketing",
       "paraQue": "Setup de uma vez: seu nome, @, foto e público, e publica a sua página da Máquina.",
@@ -246,6 +247,7 @@
     },
     {
       "id": "buscar-temas",
+      "vitrine": false,
       "nome": "Máquina de Carrosséis: temas",
       "area": "Vendas e marketing",
       "paraQue": "Três temas de carrossel para o seu público, com ângulo e gancho provisório.",
@@ -253,6 +255,7 @@
     },
     {
       "id": "criar-hooks",
+      "vitrine": false,
       "nome": "Máquina de Carrosséis: ganchos",
       "area": "Vendas e marketing",
       "paraQue": "Cinco ganchos para o primeiro slide, cada um num método diferente, com nota e recomendação.",
@@ -260,6 +263,7 @@
     },
     {
       "id": "storyteller-carrossel",
+      "vitrine": false,
       "nome": "Máquina de Carrosséis: escrever",
       "area": "Vendas e marketing",
       "paraQue": "Escreve o carrossel completo e a legenda e grava na sua Máquina.",
