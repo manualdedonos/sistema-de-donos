@@ -11,24 +11,13 @@
   @font-face{font-family:"Magno Sans";src:url("fonts/MagnoSans.otf") format("opentype");font-weight:100 900;font-display:swap}
   @font-face{font-family:"Serrif";src:url("fonts/Serrif.ttf") format("truetype");font-weight:400;font-display:swap}
   @font-face{font-family:"Greed";src:url("fonts/Greed.ttf") format("truetype");font-weight:400;font-display:swap}
-  /* Layout: app shell — barra superior, menu lateral fixo no desktop, conteúdo em cards num grid de 12 colunas. Marca só no acento salmão, nos números (Magno) e nos títulos (Serrif). */
+  /* Look único claro (fundo branco), igual aos outros artefatos do time. Layout: app shell — barra superior, menu lateral fixo no desktop, conteúdo em cards num grid de 12 colunas. Marca só no acento salmão, nos números (Magno) e nos títulos (Serrif). */
   :root{
-    --bg:#EFE7DB; --card:#FFFCF7; --fg:#1A1A1A; --suave:#4F4842; --linha:rgba(33,33,33,.14); --linha2:rgba(33,33,33,.3); --zebra:rgba(33,33,33,.035); --acento-txt:#C2281A; --bordo-txt:#FF7A6C;
+    --bg:#FFFFFF; --card:#FFFFFF; --fg:#1A1A1A; --suave:#4F4842; --linha:rgba(33,33,33,.14); --linha2:rgba(33,33,33,.3); --zebra:rgba(33,33,33,.035); --acento-txt:#C2281A; --bordo-txt:#FF7A6C;
     --acento:#FD4434; --acento-suave:rgba(253,68,52,.15); --bordo:#3A080C; --ok:#2F7D4F; --ok-suave:rgba(47,125,79,.12); --alerta:#B26B00; --alerta-suave:rgba(178,107,0,.12);
-    --sombra:0 1px 2px rgba(33,33,33,.06),0 8px 24px -12px rgba(33,33,33,.12);
+    --sombra:0 1px 2px rgba(33,33,33,.06),0 10px 28px -14px rgba(33,33,33,.18); color-scheme:light;
     --magno:"Magno Sans","Oswald","Arial Narrow",sans-serif; --serrif:"Serrif","Instrument Serif",Georgia,serif; --greed:"Greed","Inter","Helvetica Neue",Arial,sans-serif;
   }
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-    --bg:#141312; --card:#22201E; --fg:#F7F1E8; --suave:#C4BAAE; --linha:rgba(255,241,223,.12); --linha2:rgba(255,241,223,.26); --zebra:rgba(255,241,223,.03); --acento-txt:#FF8072; --bordo-txt:#FF8072;
-    --acento:#FF5A4A; --acento-suave:rgba(255,90,74,.16); --bordo:#5A1218; --ok:#5DBB83; --ok-suave:rgba(93,187,131,.14); --alerta:#E2A445; --alerta-suave:rgba(226,164,69,.14);
-    --sombra:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}}
-  :root[data-theme="dark"]{
-    --bg:#141312; --card:#22201E; --fg:#F7F1E8; --suave:#C4BAAE; --linha:rgba(255,241,223,.12); --linha2:rgba(255,241,223,.26); --zebra:rgba(255,241,223,.03); --acento-txt:#FF8072; --bordo-txt:#FF8072;
-    --acento:#FF5A4A; --acento-suave:rgba(255,90,74,.16); --bordo:#5A1218; --ok:#5DBB83; --ok-suave:rgba(93,187,131,.14); --alerta:#E2A445; --alerta-suave:rgba(226,164,69,.14);
-    --sombra:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}
-  .logo-escuro{display:none}
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo-claro{display:none}:root:not([data-theme="light"]) .logo-escuro{display:block}}
-  :root[data-theme="dark"] .logo-claro{display:none} :root[data-theme="dark"] .logo-escuro{display:block}
 
   *{box-sizing:border-box}
   body{background:var(--bg);color:var(--fg);font-family:var(--greed);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -212,7 +201,7 @@
 </style>
 
 <header class="topbar"><div class="in">
-  <img class="logo-claro" src="img/logotipo-chumbo.svg" alt="Manual de Donos"><img class="logo-escuro" src="img/logotipo-bege.svg" alt="Manual de Donos">
+  <img class="logo-claro" src="img/logotipo-chumbo.svg" alt="Manual de Donos">
   <div class="crumb">/ Head de IA / <b id="t-dono"></b></div>
   <div class="espaco"></div>
   <span class="pill ativo" id="t-status">Em execução</span>
