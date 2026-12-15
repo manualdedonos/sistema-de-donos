@@ -10,7 +10,7 @@ Ao mapear a situação atual: tributos incidentes, alíquotas, benefícios fisca
 
 Ao identificar mudanças: tributos substituídos, incidência de IBS/CBS, eventual IS, direito a créditos, regimes diferenciados/específicos, alterações de base e local de tributação.
 
-Ao avaliar a transição: monte visão **ano a ano** quando pertinente — a Reforma não é uma mudança em data única. Base em `cronograma-transicao.md`, confirmada na internet.
+Ao avaliar a transição: monte visão **ano a ano** quando pertinente: a Reforma não é uma mudança em data única. Base em `legislacao-e-cronograma.md` e, pro segmento, `segmentos.md`, confirmada na internet.
 
 ## Quantificação e cenários
 

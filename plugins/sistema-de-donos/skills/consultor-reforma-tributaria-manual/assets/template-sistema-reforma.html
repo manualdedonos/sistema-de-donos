@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema da Reforma</title>
+<meta name="claude:search" content="Painel interativo do Sistema da Reforma do Manual de Donos: mostra o impacto da CBS de 2027 no preço, na margem, nos contratos e no caixa de um negócio, pelos 4 Cs (Carga, Crédito, Contrato, Caixa), com 3 cenários, simulador de reajuste, plano de ação e perguntas pro contador. Fundo bege, bordô e salmão, abas no topo.">
+<meta name="sistema-reforma-layout" content="__LAYOUT__">
+<!--
+  SISTEMA DA REFORMA · Manual de Donos · template (ID V2)
+  COMO USAR: só troque o bloco de dados (a tag script com id "dados", no fim do arquivo).
+  Use scripts/montar_sistema.py para validar o JSON e gerar o arquivo final. Não altere HTML, CSS ou JS.
+  A página recalcula tudo sozinha: imposto de hoje e de 2027, os 4 Cs, cenários, preço de 2027 e plano.
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=Big+Shoulders+Display:wght@700;800&display=swap">
+<style>
+:root{
+  --ast:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 892 911'%3E%3Cpath fill-rule='evenodd' d='M344 0 344 10 358 83 366 141 370 154 380 223 384 236 392 293 402 342 402 357 397 365 388 369 376 365 104 140 97 148 0 316 1 318 33 328 326 437 338 443 344 453 340 466 310 480 294 484 33 582 1 592 0 596 33 649 99 767 104 771 368 551 385 541 394 543 402 553 402 568 343 909 547 910 537 840 533 827 521 746 517 732 517 721 513 708 511 687 503 650 503 639 489 568 489 553 494 545 506 541 523 551 787 771 794 763 814 725 891 596 890 592 820 568 575 476 565 474 553 468 547 458 551 445 582 430 890 318 891 314 794 148 787 140 515 365 506 369 497 367 489 357 489 342 501 281 509 224 513 211 523 142 527 129 527 119 539 58 547 1Z'/%3E%3C/svg%3E");
+  --salmao:#FE4435; --chumbo:#212121; --print:#3F3F3F; --bordo:#350D0E; --bege:#FDF1E1;
+  --salmao-texto:#B8281C; --bege-fundo:#F5E8D8; --bege-escuro:#E9D7C1; --papel:#FFFFFF; --bordo-claro:#4A1517;
+  --bordo-medio:#7A3A3B;
+  --linha:color-mix(in srgb,#3F3F3F 20%,transparent); --linha-forte:color-mix(in srgb,#3F3F3F 40%,transparent);
+  --mudo:#6B625B;
+  --positivo:#1E7A4A; --atencao:#96690A; --negativo:var(--salmao-texto);
+  --positivo-escuro:#6FD6A0; --atencao-escuro:#F2A93B;
+  --font-serif:"Instrument Serif","Times New Roman",serif;
+  --font-sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --font-display:"Big Shoulders Display","Arial Narrow",sans-serif;
+  --r-s:6px; --r-m:12px; --r-l:20px; --pill:999px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bege);color:var(--chumbo);font-family:var(--font-sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;caret-color:var(--salmao);accent-color:var(--salmao)}
+
+::selection{background:var(--salmao);color:var(--bege)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--chumbo);outline-offset:2px;border-radius:4px}
+[hidden]{display:none!important}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px;flex-wrap:wrap}
+.logo{height:15px;width:auto;color:var(--bordo);display:block;flex:none}
+.top-acoes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.salvo{font-size:12px;color:var(--mudo);display:inline-flex;align-items:center;gap:6px;margin-right:4px}
+.salvo i{width:7px;height:7px;border-radius:50%;background:var(--mudo);display:inline-block}
+.salvo.ok i{background:var(--positivo)} .salvo.warn i{background:var(--atencao)}
+.head{display:flex;align-items:stretch;margin:10px 0 14px}
+.fresta{width:6px;background:var(--salmao);margin-right:14px;flex:none}
+.eyebrow,.label{font-stretch:118%;font-weight:800;font-size:11px;line-height:1.3;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow{color:var(--salmao-texto)}
+h1{font-family:var(--font-serif);font-weight:400;font-size:clamp(30px,4.6vw,44px);letter-spacing:-.025em;line-height:1.02;margin:6px 0 4px;text-wrap:balance}
+h2{font-family:var(--font-serif);font-weight:400;font-size:26px;letter-spacing:-.02em;line-height:1.12;margin:0 0 4px;text-wrap:balance}
+h3{font-size:14px;font-weight:700;margin:0 0 4px}
+.sub{color:var(--print);font-size:14px}
+.sec-sub{color:var(--mudo);font-size:13.5px;margin:0 0 14px;max-width:72ch}
+.ast{display:inline-block;width:.7em;aspect-ratio:892/911;vertical-align:.05em;background:currentColor;-webkit-mask:var(--ast) center/contain no-repeat;mask:var(--ast) center/contain no-repeat}
+.aviso-ia{border-left:6px solid var(--salmao);background:color-mix(in srgb,var(--salmao) 9%,var(--papel));border-radius:0 var(--r-m) var(--r-m) 0;padding:11px 16px;font-size:13px;color:var(--print);margin:0 0 18px;max-width:none}
+.aviso-ia b{color:var(--chumbo)}
+
+/* navegação */
+.nav{position:sticky;top:0;z-index:20;background:var(--bege);display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--linha);margin-bottom:22px}
+.tabs{display:inline-flex;background:var(--bege-fundo);border-radius:var(--pill);padding:3px;gap:2px;flex-wrap:wrap}
+.tab{border:0;background:transparent;border-radius:var(--pill);min-height:38px;padding:0 16px;font-stretch:118%;font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--print);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--bordo);color:var(--bege)}
+.tab .n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;margin-right:6px;font-size:10px;letter-spacing:0;background:color-mix(in srgb,var(--print) 14%,transparent)}
+.tab[aria-selected="true"] .n{background:var(--salmao);color:var(--bordo)}
+.fases{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mudo)}
+.fase-bt{border:1px solid var(--linha-forte);background:transparent;border-radius:var(--pill);min-height:34px;padding:0 13px;font-size:13px;font-weight:600;color:var(--print);white-space:nowrap}
+.fase-bt[aria-pressed="true"]{background:var(--salmao);border-color:var(--salmao);color:var(--bordo)}
+
+/* botões e chips */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 16px;border:1.5px solid transparent;border-radius:var(--pill);background:var(--salmao);color:var(--bordo);font-stretch:118%;font-weight:800;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background-color .12s}
+.btn:hover{background:var(--bordo);color:var(--bege)}
+.btn.contorno{background:transparent;color:var(--chumbo);border-color:var(--linha-forte)}
+.btn.contorno:hover{background:var(--bege-fundo);color:var(--chumbo)}
+.btn.sm{min-height:32px;padding:0 13px;font-size:10px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:var(--r-s);font-stretch:118%;font-weight:800;font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;border:1px solid currentColor;white-space:nowrap;line-height:1.5}
+.chip.ok{color:var(--positivo)} .chip.warn{color:var(--atencao)} .chip.bad{color:var(--negativo)} .chip.neutro{color:var(--mudo)}
+.pos{color:var(--positivo)} .neg{color:var(--negativo)} .mudo{color:var(--mudo)}
+
+/* blocos */
+.sec{margin:0 0 36px}
+.card{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);padding:16px 18px}
+.frase{background:var(--bordo);color:var(--bege);padding:20px 24px 22px;border-left:6px solid var(--salmao);border-radius:0 var(--r-m) var(--r-m) 0;margin:0 0 18px}
+.frase .label{color:var(--salmao);display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.frase p{font-family:var(--font-serif);font-size:clamp(21px,2.6vw,28px);line-height:1.2;margin:0;letter-spacing:-.01em;max-width:62ch;text-wrap:pretty}
+.frase .escala-rec{margin-top:14px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--bege) 22%,transparent);font-size:14px;color:color-mix(in srgb,var(--bege) 88%,transparent);max-width:90ch}
+.frase .escala-rec b{color:var(--salmao);font-stretch:118%;font-weight:800;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;display:block;margin-bottom:3px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+
+/* contagem e linha do tempo */
+.tempo{display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:16px;margin:0 0 30px}
+.contagem{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);padding:16px 18px;display:flex;flex-direction:column;justify-content:center}
+.contagem .big{font-family:var(--font-display);font-weight:800;font-size:64px;line-height:.9;color:var(--salmao-texto);font-variant-numeric:tabular-nums}
+.contagem .big small{font-size:.4em;margin-left:4px;color:var(--chumbo)}
+.contagem p{margin:6px 0 0;font-size:13.5px;color:var(--print)}
+.linha-tempo{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);padding:18px 22px 16px}
+.lt-track{position:relative;height:8px;background:var(--bege-fundo);border-radius:4px;margin:46px 8px 64px}
+.lt-fill{position:absolute;left:0;top:0;bottom:0;background:var(--bordo);border-radius:4px}
+.lt-marco{position:absolute;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:var(--papel);border:3px solid var(--bordo)}
+.lt-marco.chave{border-color:var(--salmao);background:var(--salmao)}
+.lt-marco .lt-data{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);font-family:var(--font-display);font-weight:800;font-size:18px;white-space:nowrap;color:var(--chumbo)}
+.lt-marco .lt-txt{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);font-size:12px;line-height:1.3;color:var(--print);width:170px;text-align:center}
+.lt-marco.ini .lt-data,.lt-marco.ini .lt-txt{left:0;transform:none;text-align:left}
+.lt-marco.fim .lt-data,.lt-marco.fim .lt-txt{left:auto;right:0;transform:none;text-align:right}
+.lt-hoje{position:absolute;top:-14px;bottom:-14px;width:2px;background:var(--salmao-texto)}
+.lt-hoje span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-stretch:118%;font-weight:800;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--salmao-texto);white-space:nowrap}
+
+/* indicadores */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);padding:14px 16px 13px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.kpi.destaque{background:var(--bordo);color:var(--bege);border-color:var(--bordo)}
+.kpi-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.kpi .label{color:var(--print)} .kpi.destaque .label{color:var(--salmao)}
+.kpi-num{font-family:var(--font-display);font-weight:800;font-size:38px;line-height:.95;font-variant-numeric:tabular-nums;letter-spacing:.005em;white-space:nowrap}
+.kpi-num small{font-size:.5em;font-weight:700;margin-left:3px}
+.kpi-num .seta{font-size:.6em;color:var(--mudo);margin:0 4px}
+.kpi.destaque .kpi-num .seta{color:color-mix(in srgb,var(--bege) 60%,transparent)}
+.kpi-sec{font-size:13px;color:var(--print);font-variant-numeric:tabular-nums} .kpi.destaque .kpi-sec{color:color-mix(in srgb,var(--bege) 82%,transparent)}
+.kpi-pe{font-size:12px;color:var(--mudo);margin-top:auto;padding-top:4px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-variant-numeric:tabular-nums}
+.kpi.destaque .kpi-pe{color:color-mix(in srgb,var(--bege) 70%,transparent)}
+.kpi.destaque .chip.ok{color:var(--positivo-escuro)} .kpi.destaque .chip.warn{color:var(--atencao-escuro)} .kpi.destaque .chip.bad{color:var(--salmao)}
+.ajuda{font-size:13px;line-height:1.45;color:var(--print);background:var(--bege-fundo);border-radius:var(--r-s);padding:9px 11px;margin-top:6px;font-weight:400;text-transform:none;letter-spacing:0;max-width:64ch;white-space:normal}
+.kpi.destaque .ajuda{background:var(--bordo-claro);color:var(--bege)}
+
+/* tabelas */
+.tabela{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);overflow:auto}
+.tabela-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--linha);font-size:13px;color:var(--mudo)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+thead th{font-size:10.5px;font-weight:800;font-stretch:118%;letter-spacing:.1em;text-transform:uppercase;color:var(--print);background:var(--bege-fundo);text-align:right;padding:9px 12px;white-space:nowrap}
+thead th:first-child{text-align:left;padding-left:16px}
+tbody th{text-align:left;font-weight:400;padding:9px 12px 9px 16px;vertical-align:top}
+tbody td{text-align:right;padding:9px 12px;vertical-align:top;white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--linha)}
+tbody tr:last-child{border-bottom:0}
+tbody td small,tbody th small{display:block;color:var(--mudo);font-size:12px}
+tr.rec th,tr.rec td{background:var(--bordo);color:var(--bege)}
+tr.rec td small,tr.rec th small{color:color-mix(in srgb,var(--bege) 70%,transparent)}
+tr.rec .chip{color:var(--salmao)}
+
+/* listas, avisos */
+.lista{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:14px;color:var(--print)}
+.lista li{padding-left:16px;position:relative} .lista li::before{content:"·";position:absolute;left:3px;font-weight:900;color:var(--salmao-texto)}
+.lista li b{color:var(--chumbo)}
+.nao-pode{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.nao-pode li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;font-size:14px;color:var(--print);background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-s);padding:9px 12px}
+.nao-pode li span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--salmao-texto);color:var(--papel);font-weight:800;font-size:12px}
+.diag p{margin:0 0 10px;font-size:15px;max-width:76ch} .diag p:last-child{margin-bottom:0}
+
+/* escada */
+.escada{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;margin:8px 0 6px}
+.degrau{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m) var(--r-m) 0 0;padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px;position:relative;border-bottom:0}
+.degrau::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-6px;height:6px;background:var(--bordo)}
+.degrau.d1{min-height:210px}.degrau.d2{min-height:260px}.degrau.d3{min-height:310px}.degrau.d4{min-height:360px}
+.degrau.vazio{opacity:.62}
+.degrau .dn{font-family:var(--font-display);font-weight:800;font-size:40px;line-height:.85;color:var(--salmao)}
+.degrau h3{font-family:var(--font-serif);font-weight:400;font-size:20px;line-height:1.1;margin:2px 0 0}
+.degrau .horas{font-family:var(--font-display);font-weight:800;font-size:30px;line-height:1;font-variant-numeric:tabular-nums;margin-top:auto}
+.degrau .horas small{font-size:.45em;font-weight:700;margin-left:3px;color:var(--mudo)}
+.degrau .custo{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.degrau .como{font-size:13px;color:var(--print);line-height:1.4}
+.degrau .barra{height:6px;border-radius:3px;background:var(--bege-fundo);overflow:hidden}
+.degrau .barra i{display:block;height:100%;background:var(--bordo)}
+.degrau.d3 .barra i,.degrau.d4 .barra i{background:var(--salmao)}
+.escada-pe{display:flex;justify-content:space-between;font-size:12px;color:var(--mudo);margin-top:14px;gap:10px;flex-wrap:wrap}
+.escada-pe b{color:var(--chumbo)}
+.buraco{display:flex;height:34px;border-radius:var(--r-s);overflow:hidden;background:var(--bege-fundo);margin:10px 0 8px}
+.buraco span{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--bege);white-space:nowrap;overflow:hidden;min-width:0}
+.buraco .s1{background:var(--bordo)} .buraco .s2{background:var(--bordo-medio)} .buraco .s3{background:var(--salmao);color:var(--bordo)} .buraco .s4{background:var(--salmao-texto)}
+.legenda{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--print);margin-top:8px}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.legenda i{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+/* escala */
+.grade{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);overflow:auto}
+.grade table{min-width:860px}
+.grade thead th{text-align:center}
+.grade thead th:first-child{text-align:left}
+.grade tbody td{text-align:center;padding:8px 6px;white-space:normal}
+.turno{display:inline-block;background:var(--bege-fundo);border-radius:var(--r-s);padding:5px 6px;font-size:12px;font-weight:600;line-height:1.25;min-width:72px}
+.turno small{display:block;font-weight:400;color:var(--mudo);font-size:11px}
+.turno.folga{background:transparent;border:1.5px dashed var(--salmao-texto);color:var(--salmao-texto);font-stretch:118%;font-weight:800;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:7px 6px}
+.turno.longo{background:color-mix(in srgb,var(--atencao) 14%,var(--papel))}
+td.txt{text-align:left;white-space:normal}
+.grade td.total{text-align:right;white-space:nowrap;font-weight:700}
+.grade td.total .chip{margin-top:4px}
+.grade tr.cobertura th,.grade tr.cobertura td{background:var(--bege-fundo);font-size:12.5px;font-weight:700}
+.grade tr.cobertura td.falta{color:var(--negativo)}
+.checks{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+
+/* simulação */
+.barras{display:grid;gap:10px}
+.barra-row{display:grid;grid-template-columns:minmax(130px,240px) minmax(0,1fr) minmax(96px,auto);gap:12px;align-items:center;font-size:13.5px}
+.barra-row.rec{font-weight:700}
+.barra-track{position:relative;height:20px}
+.barra-track b{position:absolute;left:0;top:0;bottom:0;background:var(--bordo);border-radius:0 4px 4px 0;min-width:2px}
+.barra-row.rec .barra-track b{background:var(--salmao)}
+.barra-row.hoje .barra-track b{background:var(--positivo)}
+.barra-val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.barra-val small{color:var(--mudo);font-weight:400;margin-left:6px;font-size:12px}
+.ajuste{display:grid;gap:12px}
+.aj-row{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:13.5px}
+.aj-row output{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:28px;margin:0}
+.aj-tot{font-size:12.5px;color:var(--mudo);border-top:1px solid var(--linha);padding-top:10px}
+select.sel{border:1px solid var(--linha-forte);border-radius:var(--r-s);background:var(--papel);min-height:34px;padding:0 10px;font-size:13.5px}
+
+/* plano */
+.plano{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.col{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);padding:14px 14px 10px}
+.col.agora{border-top:5px solid var(--salmao)} .col.d26{border-top:5px solid var(--bordo)} .col.d27{border-top:5px solid var(--bordo-medio)} .col.mon{border-top:5px solid var(--mudo)}
+.col-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.col-top .label{color:var(--print)}
+.col-top small{font-size:12px;color:var(--mudo);font-variant-numeric:tabular-nums}
+.prog{height:4px;background:var(--bege-fundo);border-radius:2px;margin:-4px 0 10px;overflow:hidden} .prog i{display:block;height:100%;background:var(--positivo)}
+.item{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--linha);font-size:13.5px;line-height:1.4;cursor:pointer}
+.item input{width:18px;height:18px;margin:1px 0 0}
+.item.feito span{color:var(--mudo);text-decoration:line-through}
+.item small{display:block;color:var(--mudo);font-size:12px;text-decoration:none}
+.risco{border-top:5px solid var(--mudo)} .risco.critico{border-top-color:var(--salmao)} .risco.alto{border-top-color:var(--atencao)} .risco.moderado{border-top-color:var(--bege-escuro)} .risco.oportunidade{border-top-color:var(--positivo)}
+.risco h3{font-family:var(--font-serif);font-weight:400;font-size:19px;line-height:1.2;margin:8px 0 6px}
+.risco p{margin:0;font-size:14px;color:var(--print)}
+
+/* dados */
+.vin{width:100%;max-width:130px;text-align:right;font-variant-numeric:tabular-nums;border:1px solid transparent;border-bottom-color:var(--linha-forte);background:transparent;border-radius:var(--r-s) var(--r-s) 0 0;padding:4px 8px;min-height:32px;font-size:14px}
+.vin:hover{border-color:var(--linha-forte);border-radius:var(--r-s);background:var(--bege)}
+.vin:focus{outline:0;border-color:var(--salmao);border-radius:var(--r-s);background:var(--bege);box-shadow:inset 0 0 0 1px var(--salmao)}
+.apoio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.apoio label{display:flex;flex-direction:column;gap:6px;background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);padding:12px 14px;font-size:13px;color:var(--print)}
+.apoio .vin{max-width:none;text-align:left;font-size:16px;font-weight:600;color:var(--chumbo);padding-left:0}
+.apoio small{font-size:12px;color:var(--mudo)}
+
+.rodape{margin-top:40px;padding-top:16px;border-top:1px solid var(--linha);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mudo)}
+.modal{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--bordo) 55%,transparent);display:grid;place-items:center;padding:16px}
+.modal-box{background:var(--papel);border-radius:var(--r-l);padding:22px;max-width:620px;width:100%}
+.modal-box textarea{width:100%;height:220px;border:1px solid var(--linha-forte);border-radius:var(--r-s);padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;margin:12px 0;background:var(--bege)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--bordo);color:var(--bege);padding:10px 18px;border-radius:var(--pill);font-size:13.5px;z-index:60;max-width:calc(100vw - 32px)}
+.proximo{display:flex;justify-content:flex-end;margin-top:8px}
+
+@media (max-width:960px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.plano{grid-template-columns:repeat(2,minmax(0,1fr))}.apoio{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .grid2,.grid3,.grid4,.plano,.tempo{grid-template-columns:1fr}
+  .escada{grid-template-columns:1fr;gap:8px}
+  .degrau{min-height:0!important;border-radius:var(--r-m);border-bottom:1px solid var(--linha)}
+  .degrau::after{display:none}
+  .escada-pe span:first-child,.escada-pe span:last-child{display:none}
+  .degrau.d2{margin-left:14px}.degrau.d3{margin-left:28px}.degrau.d4{margin-left:42px}
+  .nav{gap:8px} .tabs{width:100%} .tab{flex:1;padding:0 6px;font-size:10px;letter-spacing:.08em} .tab .n{display:none}
+  .kpi-num{font-size:32px} .contagem .big{font-size:52px}
+  .barra-row{grid-template-columns:minmax(96px,130px) minmax(0,1fr) auto;gap:8px;font-size:12.5px}
+  .barra-val small{display:none}
+  .aj-row{grid-template-columns:1fr 52px}.aj-row label{grid-column:1/-1}
+  .lt-marco .lt-txt{width:110px;font-size:11px}
+  .top-acoes .btn{min-height:32px;padding:0 11px;font-size:9.5px}
+}
+@media (max-width:420px){.kpis{gap:8px}.kpi{padding:12px}.kpi-num{font-size:28px}.apoio{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  body{background:#fff;font-size:12px} body::after{display:none}
+  .wrap{max-width:none;padding:0} .no-print,.nav,.q{display:none!important}
+  .pagina{display:block!important;break-before:page} .pagina:first-of-type{break-before:auto}
+  .card,.kpi,.col,.degrau,.grade{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ===== Sistema da Reforma: complementos ao CSS da 6x1 ===== */
+.tabs{max-width:100%}
+.tab .curto{display:none}
+.cen-bt{border:1px solid var(--linha-forte);background:transparent;border-radius:var(--pill);min-height:34px;padding:0 13px;font-size:13px;font-weight:600;color:var(--print);white-space:nowrap}
+.cen-bt[aria-pressed="true"]{background:var(--salmao);border-color:var(--salmao);color:var(--bordo)}
+.contagens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 30px}
+.contagem.alerta{border-left:6px solid var(--salmao)}
+.contagem .big.menor{font-size:46px}
+.regra{display:flex;gap:12px;align-items:flex-start;background:var(--bege-fundo);border-radius:var(--r-m);padding:14px 16px;margin:0 0 16px;font-size:14px;color:var(--print)}
+.regra b{color:var(--chumbo)}
+.regra .ast{color:var(--salmao-texto);width:16px;flex:none;margin-top:3px}
+.seg-box{margin:0 0 18px;overflow-wrap:anywhere}
+.cs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.c-card{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;position:relative;min-width:0}
+.c-card.foco{border:2px solid var(--salmao)}
+.chip.comece{background:var(--salmao);color:#350D0E;font-weight:700}
+.c-card.leve{opacity:.72}
+.c-card .c-letra{font-family:var(--font-display);font-weight:800;font-size:44px;line-height:.85;color:var(--salmao)}
+.c-card h3{font-family:var(--font-serif);font-weight:400;font-size:22px;line-height:1.1;margin:0}
+.c-card .c-pergunta{font-size:13px;color:var(--mudo);margin:0}
+.c-card .c-num{font-family:var(--font-display);font-weight:800;font-size:30px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-card .c-num small{font-size:.48em;font-weight:700;margin-left:3px;color:var(--mudo)}
+.c-card .c-txt{font-size:13.5px;color:var(--print);line-height:1.45}
+.c-card .c-acao{font-size:13.5px;border-top:1px solid var(--linha);padding-top:8px;margin-top:auto}
+.c-card .c-acao b{display:block;font-stretch:118%;font-weight:800;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--salmao-texto);margin-bottom:2px}
+.c-ordem{position:absolute;top:12px;right:14px}
+.cs-det{display:grid;gap:16px}
+.cs-det .c-card{flex-direction:row;flex-wrap:wrap;gap:12px 22px;padding:18px 20px}
+.cs-det .c-col{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.cs-det .c-col.lado{flex:0 1 340px}
+.mini{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.mini td,.mini th{padding:6px 0 6px 10px;border-bottom:1px solid var(--linha);text-align:right;font-weight:400}
+.mini th{text-align:left;color:var(--print);padding-left:0}
+.mini tr:last-child td,.mini tr:last-child th{border-bottom:0}
+.mini td.pos,.mini td.neg{font-weight:700}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:105px;top:8px;bottom:8px;width:2px;background:var(--bege-escuro)}
+.tl li{display:grid;grid-template-columns:86px 20px minmax(0,1fr);gap:0 10px;align-items:start;padding:0 0 18px;position:relative}
+.tl .ano{font-family:var(--font-display);font-weight:800;font-size:19px;line-height:1.1;text-align:right;color:var(--chumbo);font-variant-numeric:tabular-nums}
+.tl .pt{width:14px;height:14px;border-radius:50%;background:var(--papel);border:3px solid var(--bordo);margin:4px 0 0 2px;position:relative;z-index:1}
+.tl li.chave .pt{background:var(--salmao);border-color:var(--salmao)}
+.tl li.passou .pt{background:var(--bordo)}
+.tl li.passou .tl-box{opacity:.7}
+.tl .tl-box{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);padding:10px 14px}
+.tl li.chave .tl-box{border-left:5px solid var(--salmao)}
+.tl .tl-box h3{font-size:14.5px;margin:0 0 3px}
+.tl .tl-box p{margin:0;font-size:13.5px;color:var(--print)}
+.tl .tl-box .chip{margin-left:6px;vertical-align:1px}
+.plano.p3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.col.c90{border-top:5px solid var(--bordo)} .col.fase{border-top:5px solid var(--bordo-medio)}
+.clausula{background:var(--papel);border:1px solid var(--linha);border-left:6px solid var(--bordo);border-radius:0 var(--r-m) var(--r-m) 0;padding:16px 20px;font-family:var(--font-serif);font-size:18px;line-height:1.4;color:var(--chumbo)}
+.clausula p{margin:0 0 10px}.clausula p:last-child{margin:0}
+.perguntas{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.perguntas li{counter-increment:p;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:start;background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-s);padding:10px 12px;font-size:14px;color:var(--print)}
+.perguntas li::before{content:counter(p);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--bordo);color:var(--bege);font-weight:800;font-size:12px}
+.copiar-linha{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.copiar-linha h2{margin:0}
+.est{font-stretch:118%;font-weight:800;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--atencao);border:1px solid currentColor;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.campos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.campos > label{display:flex;flex-direction:column;gap:6px;background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);padding:12px 14px;font-size:13px;color:var(--print)}
+.campos .vin,.campos select{max-width:none;text-align:left;font-size:16px;font-weight:600;color:var(--chumbo);padding-left:0}
+.campos select{border:0;border-bottom:1px solid var(--linha-forte);background:transparent;min-height:32px;width:100%;min-width:0;text-overflow:ellipsis}
+.campos > label{min-width:0}
+.campos small{font-size:12px;color:var(--mudo)}
+.sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.sim-row{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.sim-row output{text-align:right;font-family:var(--font-display);font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}
+.marcas{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fontes{font-size:12.5px;color:var(--mudo);margin:0;padding-left:18px;display:grid;gap:4px}
+.fontes a{color:var(--print)}
+.aviso-ia .data{white-space:nowrap}
+@media (max-width:960px){.cs{grid-template-columns:repeat(2,minmax(0,1fr))}.campos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;width:100%}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;padding:0 12px}
+  .tab .longo{display:none}.tab .curto{display:inline}
+  .contagens,.sim,.plano.p3{grid-template-columns:1fr}
+  .cs{grid-template-columns:1fr}
+  .contagem .big.menor{font-size:40px}
+  .clausula{font-size:16.5px;padding:14px 16px}
+  .fases{width:100%;justify-content:space-between}
+  .cen-bt{padding:0 10px;font-size:12.5px}
+}
+@media (max-width:420px){.campos{grid-template-columns:1fr}.tl::before{left:87px}.tl li{grid-template-columns:70px 20px minmax(0,1fr);gap:0 8px}.tl .ano{font-size:15px}}
+.btn.pedido{white-space:normal;text-align:left;justify-content:flex-start;min-height:40px;padding:8px 16px;line-height:1.35}
+.cen-cards{display:none;gap:10px}
+.cen-card{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);padding:14px 16px}
+.cen-card.rec{background:var(--bordo);color:var(--bege);border-color:var(--bordo)}
+.cen-card h3{display:flex;gap:8px;align-items:center;margin:0 0 2px;font-size:15px}
+.cen-card .nota{font-size:12.5px;color:var(--mudo);margin:0 0 8px}
+.cen-card.rec .nota{color:color-mix(in srgb,var(--bege) 75%,transparent)}
+.cen-card.rec .mini th,.cen-card.rec .mini td{color:var(--bege);border-color:color-mix(in srgb,var(--bege) 20%,transparent)}
+.cen-card.rec .chip{color:var(--salmao)}
+@media (max-width:760px){
+  .cen-tabela{display:none}.cen-cards{display:grid}
+  .cs-det .c-col.lado{flex-basis:100%}
+  .tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+}
+
+/* ===== 2.5.1 · revisão de UX pra aula ao vivo (dono leigo) ===== */
+.q{position:relative;flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;background:var(--papel);color:var(--salmao-texto);font:800 13px/1 var(--font-sans);font-stretch:100%;letter-spacing:0;text-transform:none;padding:0;margin:0 0 0 6px;vertical-align:.1em;transition:background-color .12s,color .12s}
+.q::after{content:"";position:absolute;inset:-10px;border-radius:50%}
+.q:hover,.q[aria-expanded="true"]{background:var(--bordo);border-color:var(--bordo);color:var(--bege)}
+.q:focus-visible{outline:2px solid var(--salmao);outline-offset:2px}
+.hero .q,.kpi.destaque .q,tr.rec .q{background:transparent;color:var(--bege);border-color:color-mix(in srgb,var(--bege) 60%,transparent)}
+.hero .q:hover,.hero .q[aria-expanded="true"],tr.rec .q[aria-expanded="true"]{background:var(--salmao);border-color:var(--salmao);color:var(--bordo)}
+.termo{white-space:nowrap}
+.termo .q,p .q,li .q,small .q,th .q{width:20px;height:20px;font-size:11.5px;margin:0 0 0 4px;vertical-align:.08em}
+h2 .q,h3 .q{vertical-align:.18em}
+.kpi-top .q{margin-left:0}
+/* balão dos "?" */
+.pop{position:absolute;z-index:45;width:min(380px,calc(100vw - 24px));background:var(--papel);color:var(--chumbo);border:1px solid var(--linha-forte);border-top:5px solid var(--salmao);border-radius:var(--r-m);box-shadow:0 22px 48px -14px rgba(53,13,14,.42);padding:14px 18px 16px;text-align:left;font-size:15px;line-height:1.45}
+.pop:focus{outline:0}
+.pop-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pop-titulo{font-family:var(--font-serif);font-weight:400;font-size:26px;line-height:1.08;letter-spacing:-.015em;margin:6px 0 0}
+.pop-x{flex:none;width:44px;height:44px;margin:-6px -12px 0 0;border:0;background:transparent;border-radius:50%;font-size:26px;line-height:1;color:var(--print)}
+.pop-x:hover{background:var(--bege-fundo)}
+.pop dl{margin:10px 0 0;display:grid;gap:12px}
+.pop dt{font-stretch:118%;font-weight:800;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--salmao-texto)}
+.pop dd{margin:3px 0 0;font-size:15px;color:var(--chumbo)}
+.pop .pop-conta{margin:10px 0 0;font-size:14.5px;color:var(--chumbo)}
+.pop .pop-conta .label{display:block;color:var(--salmao-texto);margin-bottom:4px}
+.pop-pe{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--linha);font-size:12.5px;color:var(--mudo)}
+/* topo enxuto */
+.aviso-ia.curto{display:flex;gap:10px;align-items:flex-start;border-left-width:4px;padding:9px 14px;font-size:13px;margin:0 0 14px}
+.aviso-ia.curto .ast{color:var(--salmao-texto);width:13px;flex:none;margin-top:3px}
+/* resultado principal */
+.hero{background:var(--bordo);color:var(--bege);border-radius:var(--r-l);padding:20px 22px 22px;margin:0 0 14px}
+.hero-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap;margin:0 0 14px}
+.hero-top .label{color:var(--salmao);display:inline-flex;align-items:center;gap:7px;font-size:12px}
+.hero-top .hero-cen{font-size:13px;color:color-mix(in srgb,var(--bege) 78%,transparent)}
+.hero-top .hero-cen b{color:var(--bege)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px}
+.hero-bloco{background:#2B0A0B;border-radius:var(--r-m);padding:18px 20px 18px;min-width:0;display:flex;flex-direction:column}
+.hero-perg{font-family:var(--font-serif);font-weight:400;font-size:clamp(21px,2.3vw,26px);line-height:1.12;letter-spacing:-.01em;margin:0 0 12px;color:var(--bege);text-wrap:balance}
+.hero-num{font-family:var(--font-display);font-weight:800;font-size:clamp(50px,6.6vw,80px);line-height:.92;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--bege);letter-spacing:.005em}
+.hero-num small{font-size:.46em;margin-left:3px}
+.hero-num .seta{font-size:.55em;color:color-mix(in srgb,var(--bege) 55%,transparent);margin:0 .12em;vertical-align:.12em}
+.hero-num .ate{color:var(--salmao)}
+.hero-rot{font-size:15px;color:color-mix(in srgb,var(--bege) 88%,transparent);margin:6px 0 0}
+.hero-rot b{color:var(--bege)}
+.hero-linhas{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid color-mix(in srgb,var(--bege) 18%,transparent);display:grid;gap:7px;font-size:14.5px;color:color-mix(in srgb,var(--bege) 86%,transparent);font-variant-numeric:tabular-nums}
+.hero-linhas b{color:var(--bege)}
+.hero-linhas .chip{margin-left:4px;color:var(--salmao)}
+.hero-precos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hero-preco{border:1px solid color-mix(in srgb,var(--bege) 22%,transparent);border-radius:var(--r-m);padding:14px 16px 14px;min-width:0}
+.hero-preco .label{color:color-mix(in srgb,var(--bege) 86%,transparent);display:block;min-height:2.6em}
+.hero-preco .hero-num{color:var(--salmao);font-size:clamp(46px,5.4vw,68px);margin-top:6px}
+.hero-preco .hero-rot{font-size:13.5px}
+.hero-nota{font-size:13px;color:color-mix(in srgb,var(--bege) 74%,transparent);margin:12px 0 0;line-height:1.45}
+.hero-nota b{color:var(--bege)}
+/* recomendação base */
+.rec-base{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:start;background:var(--papel);border:1px solid var(--linha);border-left:6px solid var(--salmao);border-radius:0 var(--r-m) var(--r-m) 0;padding:16px 20px 12px;margin:0 0 24px}
+.rec-base > .ast{width:22px;color:var(--salmao-texto);margin-top:5px}
+.rb-tit{font-family:var(--font-serif);font-weight:400;font-size:clamp(21px,2.2vw,25px);line-height:1.12;letter-spacing:-.01em;color:var(--chumbo);margin:0}
+.rb-txt{font-size:16px;line-height:1.45;margin:4px 0 0;color:var(--chumbo);max-width:70ch}
+.rec-base details{grid-column:2;font-size:14px;color:var(--print);margin-top:2px}
+.rec-base summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;font-weight:700;color:var(--salmao-texto);list-style:none}
+.rec-base summary::-webkit-details-marker{display:none}
+.rec-base summary::after{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;font-size:14px;line-height:1}
+.rec-base details[open] summary::after{content:"−"}
+.rec-base details p{margin:0 0 8px;max-width:76ch}
+.rec-curta{display:flex;gap:10px;align-items:flex-start;background:var(--papel);border:1px solid var(--linha);border-left:4px solid var(--salmao);border-radius:0 var(--r-s) var(--r-s) 0;padding:12px 16px;margin:4px 0 18px;font-size:14.5px;color:var(--print)}
+.rec-curta b{color:var(--chumbo)}
+.rec-curta .ast{color:var(--salmao-texto);width:14px;flex:none;margin-top:4px}
+/* frase da recomendação (agora clara, pra não competir com o resultado) */
+.frase{background:var(--papel);color:var(--chumbo);border:1px solid var(--linha);border-left:6px solid var(--bordo)}
+.frase .label{color:var(--salmao-texto)}
+.frase p{font-size:clamp(19px,2.1vw,24px);line-height:1.25}
+.frase .escala-rec{border-top:1px solid var(--linha);color:var(--print);font-size:14.5px}
+.frase .escala-rec b{color:var(--salmao-texto)}
+/* seu segmento */
+.seg-box{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);padding:14px 18px;margin:0 0 30px}
+.seg-top{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap}
+.seg-top .label{color:var(--print)}
+.seg-nome{margin:8px 0 0;font-size:16px;color:var(--chumbo)}
+.seg-nome span{color:var(--mudo);font-size:14px}
+.seg-txt{margin:6px 0 0;font-size:14.5px;color:var(--print)}
+.seg-aviso{margin:8px 0 0;font-size:13.5px;color:var(--mudo);padding-left:12px;border-left:2px solid var(--bege-escuro)}
+/* regime específico: o sistema não calcula */
+.bloqueio{background:var(--papel);border:1px solid var(--linha);border-top:6px solid var(--salmao);border-radius:var(--r-m);padding:18px 22px 20px}
+.bloqueio h2{margin:8px 0 8px}
+.bloqueio p{margin:0 0 8px;font-size:15px;color:var(--print);max-width:72ch}
+.bloqueio .bloq-lei{font-weight:700;color:var(--chumbo)}
+.bloqueio .btn{margin-top:6px}
+/* em disputa (fora da conta) */
+.disputa{border:1.5px dashed var(--linha-forte);border-radius:var(--r-m);padding:12px 14px;display:grid;gap:4px;background:var(--bege)}
+.disputa .label{color:var(--print);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.disputa .d-num{font-family:var(--font-display);font-weight:800;font-size:26px;line-height:1;color:var(--positivo);font-variant-numeric:tabular-nums}
+.disputa .d-num small{display:block;font-family:var(--font-sans);font-size:12.5px;font-weight:600;color:var(--print);margin:4px 0 0}
+.disputa p{margin:0;font-size:13px;color:var(--mudo)}
+/* seus dados */
+.campo{display:flex;flex-direction:column;gap:8px;background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-m);padding:12px 14px 13px;min-width:0}
+.campo-top{display:flex;align-items:flex-start;flex-wrap:wrap;gap:4px 2px;font-size:13.5px;line-height:1.35;color:var(--chumbo);font-weight:600}
+.campo-top label{cursor:pointer}
+.campo-top .est{margin-left:6px}
+.campo .vin,.campo select{width:100%;max-width:none;min-width:0;text-align:left;font-size:17px;font-weight:600;color:var(--chumbo);border:1.5px solid var(--linha-forte);border-radius:var(--r-s);background:var(--bege);min-height:46px;padding:8px 12px;font-variant-numeric:tabular-nums}
+.campo .vin:hover,.campo select:hover{border-color:var(--print);background:var(--bege)}
+.campo .vin:focus,.campo select:focus{outline:0;border-color:var(--salmao);background:var(--papel);box-shadow:0 0 0 3px color-mix(in srgb,var(--salmao) 25%,transparent);border-radius:var(--r-s)}
+.campo select{text-overflow:ellipsis}
+.campo small{font-size:12.5px;line-height:1.4;color:var(--mudo)}
+.dados-dica{display:flex;gap:10px;align-items:flex-start;background:var(--bege-fundo);border-radius:var(--r-m);padding:12px 16px;font-size:14px;color:var(--print);margin:0 0 14px}
+.dados-dica .ast{color:var(--salmao-texto);width:14px;flex:none;margin-top:4px}
+/* simulador */
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:44px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--bege-escuro)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--salmao);border:4px solid var(--bordo);margin-top:-11px}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--bege-escuro)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--salmao);border:4px solid var(--bordo)}
+input[type=range]:focus-visible{outline:2px solid var(--salmao);outline-offset:2px}
+.sim-row{grid-template-columns:minmax(0,1fr) auto}
+.sim-row label{font-weight:600;color:var(--chumbo)}
+.sim-row output{font-size:34px;color:var(--salmao-texto)}
+.sim-dica{font-size:13px;color:var(--mudo);margin:4px 0 0}
+/* abas, cenário e alvos de toque */
+.tab{min-height:44px}
+.cen-bt{min-height:44px;padding:0 16px}
+.fases{gap:8px}
+.fases > span{display:inline-flex;align-items:center;font-weight:700;color:var(--print)}
+.btn{min-height:44px}
+.btn.sm{min-height:40px}
+.item{min-height:44px;align-items:start}
+.item input{width:20px;height:20px}
+tr.rec .chip{color:var(--salmao)}
+.secao-titulo{display:flex;align-items:center;gap:6px}
+@media (max-width:760px){
+  .top{display:flex;flex-wrap:wrap;row-gap:8px}
+  .top-acoes{display:contents}
+  .logo{height:13px}
+  #bt-copiar{order:2;margin-left:auto;min-height:44px;padding:0 12px;font-size:9.5px;letter-spacing:.1em}
+  #bt-print{display:none}
+  .salvo{order:3;width:100%;margin:0}
+  .tab{min-height:44px;padding:0 14px;font-size:10.5px}
+  .cen-bt{min-height:44px;padding:0 12px;font-size:13px}
+  .fases > span{font-size:12px}
+  .btn,.btn.sm{min-height:44px}
+  .hero{padding:16px 14px 16px;border-radius:var(--r-m)}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-bloco{padding:16px 16px}
+  .hero-precos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .hero-preco{padding:12px 12px}
+  .hero-preco .label{font-size:10px;letter-spacing:.1em}
+  .hero-preco .hero-num{font-size:clamp(34px,10.4vw,44px)}
+  .rec-base{padding:14px 14px 8px 14px;gap:2px 10px}
+  .rec-base > .ast{width:18px}
+  .rb-txt{font-size:15px}
+  .seg-box{margin-bottom:24px}
+  .kpis.k3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:400px){.fases{flex-wrap:wrap;row-gap:6px}.fases > span{width:100%}.cen-bt{flex:1 1 0;padding:0 6px}}
+@media (max-width:360px){.hero-precos{grid-template-columns:1fr}.hero-preco .label{min-height:0}.kpis.k3{grid-template-columns:1fr}}
+@media (max-width:600px){.pop{position:fixed;left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto;max-height:74vh;overflow:auto;border-radius:var(--r-l);padding:12px 18px 18px}}
+@media (min-width:761px){.kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{.pop,.q{display:none!important}.hero{-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="top">
+    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2277 198" role="img" aria-label="Manual de Donos"><title>Manual de Donos</title><path fill="currentColor" fill-rule="evenodd" d="M519 63 520 77 537 77 541 80 544 85 543 92 545 99 545 144 543 158 545 161 545 168 547 174 557 189 568 195 573 195 576 197 591 197 594 195 599 195 605 193 613 187 620 178 622 173 626 170 628 193 680 192 679 178 662 178 655 174 652 170 651 62 643 60 606 60 597 63 598 77 617 77 625 83 627 89 627 96 625 99 625 128 627 131 627 142 625 145 625 152 619 165 610 174 601 178 586 178 582 176 574 169 570 160 570 62 566 62 563 60 532 60ZM1965 58 1953 62 1944 68 1932 85 1932 92 1930 95 1930 106 1932 109 1932 114 1941 127 1955 135 1961 137 1972 137 1975 139 1992 139 1995 141 2002 141 2006 143 2014 151 2016 157 2016 166 2010 177 2002 184 1996 186 1977 186 1967 182 1958 176 1949 164 1941 148 1941 145 1933 144 1930 147 1930 154 1936 196 1944 197 1949 189 1967 195 1972 195 1975 197 1996 197 1999 195 2004 195 2014 191 2022 185 2033 170 2033 165 2035 162 2035 141 2029 129 2022 122 2008 116 1999 116 1996 114 1983 114 1980 112 1969 112 1966 110 1961 110 1951 100 1951 95 1949 91 1951 88 1951 83 1956 75 1967 69 1974 69 1978 67 1981 69 1992 71 1999 75 2008 84 2014 93 2018 104 2020 105 2023 103 2028 103 2029 99 2027 96 2027 81 2025 78 2023 59 2017 58 2012 66 2007 66 1996 60 1991 60 1988 58ZM1854 58 1846 60 1835 60 1829 62 1808 74 1798 84 1786 105 1783 125 1784 142 1788 154 1798 171 1808 181 1817 187 1837 195 1847 196 1868 195 1890 185 1900 177 1903 172 1907 169 1915 156 1919 144 1919 135 1921 132 1921 119 1919 116 1919 111 1915 99 1901 78 1880 64 1868 60 1857 60ZM1843 69 1860 69 1874 78 1882 91 1886 103 1886 114 1888 117 1888 140 1886 143 1886 152 1880 165 1880 168 1873 178 1864 184 1858 186 1845 186 1836 182 1825 170 1821 162 1819 151 1817 148 1817 133 1815 130 1815 125 1817 122 1817 105 1821 93 1829 79ZM1743 66 1726 58 1707 58 1690 66 1682 74 1678 82 1674 84 1672 78 1673 63 1671 61 1636 60 1633 62 1628 61 1622 63 1622 75 1624 77 1639 77 1643 79 1647 85 1647 170 1639 178 1622 178 1622 193 1693 192 1693 179 1683 178 1674 172 1674 139 1672 136 1672 117 1674 114 1674 105 1677 102 1681 90 1690 81 1699 77 1714 77 1726 85 1730 93 1730 170 1726 176 1722 178 1712 179 1712 192 1781 192 1780 178 1765 178 1757 172 1757 135 1755 132 1755 85 1749 73ZM1557 58 1553 60 1534 60 1521 66 1518 66 1509 72 1493 89 1483 111 1483 120 1481 123 1483 127 1483 144 1491 162 1497 171 1512 185 1528 193 1533 193 1536 195 1565 195 1568 193 1573 193 1585 187 1594 181 1606 169 1616 150 1616 145 1618 142 1618 111 1612 98 1612 95 1606 86 1592 72 1579 64 1567 60 1560 60ZM1542 69 1559 69 1570 75 1575 81 1583 97 1583 102 1585 105 1587 134 1583 158 1575 173 1568 180 1557 186 1544 186 1538 184 1526 173 1518 158 1516 143 1514 140 1514 119 1516 116 1516 105 1518 102 1518 97 1530 76ZM1170 58 1167 60 1162 60 1146 68 1129 85 1121 101 1117 113 1117 148 1119 151 1121 162 1131 179 1141 187 1152 193 1163 195 1166 197 1187 197 1190 195 1195 195 1207 189 1220 177 1226 168 1232 154 1232 149 1234 146 1233 144 1222 142 1219 152 1213 161 1208 166 1197 172 1192 172 1189 174 1170 172 1157 164 1148 150 1144 138 1144 119 1147 117 1153 117 1156 119 1217 119 1220 117 1229 118 1232 116 1233 110 1232 95 1226 81 1220 72 1209 64 1193 58ZM1146 101 1152 87 1158 78 1172 69 1189 69 1199 77 1205 93 1205 106 1203 108 1148 108 1146 106ZM699 68 693 74 689 81 688 94 692 103 698 107 713 107 720 100 721 94 720 87 717 82 718 75 726 69 731 69 735 67 747 71 757 81 761 91 761 116 759 118 748 118 745 120 736 120 733 122 728 122 710 128 697 136 691 142 683 157 683 172 689 185 693 189 704 195 709 195 712 197 729 197 732 195 737 195 749 189 763 176 775 191 784 195 803 195 812 191 822 179 822 163 824 160 823 143 809 143 809 170 807 174 799 180 791 176 787 168 788 95 786 92 786 87 776 70 763 62 752 60 749 58 722 58 719 60 714 60ZM759 129 761 131 761 164 749 176 737 180 726 180 719 176 712 168 711 162 712 153 716 146 730 135 742 131ZM488 66 471 58 452 58 435 66 421 81 420 63 417 60 369 61 369 76 387 77 391 80 395 89 393 93 395 99 394 168 393 172 385 178 369 179 370 193 438 192 438 179 428 178 424 176 420 170 420 107 422 104 422 99 428 88 433 83 444 77 459 77 467 81 473 87 477 99 477 166 475 172 471 176 467 178 457 179 457 192 526 192 525 178 510 178 502 170 502 91 496 75ZM245 66 235 77 231 89 231 94 238 105 242 107 255 107 262 103 264 100 265 93 260 77 263 73 270 69 281 68 291 71 301 81 305 93 305 116 303 118 280 120 277 122 264 124 257 128 254 128 241 136 233 144 227 157 227 174 233 185 242 193 253 195 256 197 271 197 274 195 281 195 298 185 306 177 309 178 309 180 316 189 328 195 347 195 358 189 366 179 366 151 368 147 365 142 352 142 351 144 353 147 353 164 351 167 351 174 343 180 336 178 332 174 330 170 330 89 324 76 313 66 301 60 294 60 291 58 266 58 263 60 252 62ZM303 128 305 130 305 164 293 176 290 176 283 180 270 180 262 176 256 168 255 160 256 153 260 146 265 141 278 133 289 131 292 129ZM2167 8 2166 18 2168 21 2168 30 2170 33 2172 52 2174 55 2174 62 2176 65 2176 76 2172 80 2169 80 2158 72 2153 66 2146 62 2141 56 2134 52 2129 46 2117 37 2114 39 2096 71 2097 73 2111 79 2126 83 2133 87 2158 95 2162 102 2154 108 2145 110 2138 114 2129 116 2122 120 2097 128 2096 130 2110 156 2117 164 2125 159 2132 151 2149 139 2164 125 2172 121 2176 125 2176 136 2174 139 2174 148 2172 151 2172 158 2170 161 2170 170 2168 173 2166 192 2206 193 2207 189 2205 186 2205 179 2203 176 2203 167 2201 164 2199 145 2197 142 2197 131 2195 128 2197 123 2199 121 2202 121 2211 127 2216 133 2223 137 2228 143 2235 147 2255 165 2257 164 2276 130 2270 126 2261 124 2238 114 2223 110 2215 106 2211 102 2211 99 2219 93 2234 89 2241 85 2250 83 2276 72 2259 41 2255 38 2248 42 2231 58 2214 70 2209 76 2202 80 2199 80 2195 76 2195 73 2197 70 2197 61 2199 58 2199 49 2201 46 2201 39 2203 36 2203 25 2205 22 2205 13 2207 10 2206 8ZM1292 8 1292 23 1303 23 1306 25 1313 25 1319 33 1319 168 1317 172 1309 178 1292 178 1291 192 1395 193 1398 191 1411 189 1427 181 1444 169 1464 142 1464 139 1472 120 1473 108 1472 83 1470 80 1470 75 1460 53 1454 44 1438 28 1419 16 1401 10 1392 10 1389 8ZM1352 19 1356 21 1362 19 1377 19 1380 21 1391 21 1405 27 1414 33 1425 47 1433 63 1433 68 1437 79 1437 92 1439 99 1437 122 1435 125 1433 138 1427 152 1421 161 1412 170 1399 178 1388 180 1385 182 1348 182 1346 180 1346 23ZM0 9 1 23 18 23 22 25 28 33 28 168 26 172 18 178 1 178 1 193 68 192 68 179 50 178 46 176 40 164 40 63 43 48 47 49 57 69 61 82 71 101 77 118 85 133 91 150 95 158 99 160 113 153 116 150 126 128 126 125 134 110 138 97 158 54 158 51 163 46 167 49 167 168 165 172 157 178 140 178 139 192 222 192 221 178 204 178 200 176 194 168 194 33 200 25 221 25 221 8 166 8 163 11 153 33 153 36 147 47 147 50 139 65 135 78 121 107 121 110 113 124 110 124 106 118 106 115 100 104 100 101 94 90 94 87 88 76 88 73 82 62 78 49 60 9ZM1036 0 1035 14 1040 17 1055 17 1061 25 1061 77 1058 78 1043 64 1027 58 1008 58 996 62 983 70 971 82 959 105 959 110 957 113 957 142 959 145 959 150 967 166 973 175 981 183 990 189 1008 197 1025 197 1028 195 1033 195 1048 187 1059 176 1061 177 1062 193 1113 193 1113 178 1096 178 1092 176 1086 168 1086 1ZM1020 69 1027 69 1040 75 1047 82 1055 95 1057 106 1059 109 1059 116 1061 119 1059 148 1049 170 1042 178 1027 185 1014 184 1002 175 994 162 990 150 990 141 988 138 988 117 990 114 990 105 992 102 992 97 1002 80 1010 73ZM826 0 825 14 832 17 845 17 850 23 849 28 851 32 849 35 849 172 841 178 826 178 825 192 901 193 901 178 884 178 876 170 876 1Z"/></svg>
+    <div class="top-acoes no-print">
+      <span class="salvo" id="salvo" role="status"><i></i><span>Carregando</span></span>
+      <button class="btn contorno sm" id="bt-copiar" type="button" title="Copia os números do sistema para você colar no Claude e pedir um ajuste ou um documento">Copiar para o Claude</button>
+      <button class="btn contorno sm" id="bt-print" type="button">Imprimir</button>
+    </div>
+  </div>
+  <header class="head"><span class="fresta"></span>
+    <div>
+      <div class="eyebrow" id="h-eyebrow">Sistema da Reforma</div>
+      <h1 id="h-negocio">Seu negócio</h1>
+      <div class="sub" id="h-sub"></div>
+    </div>
+  </header>
+  <p class="aviso-ia curto" id="aviso"><span class="ast" aria-hidden="true"></span><span><b>Recomendação base feita por IA.</b> A decisão final é sempre com o seu contador.</span></p>
+  <nav class="nav no-print" aria-label="Navegação do sistema">
+    <div class="tabs" role="tablist" aria-label="Abas do sistema">
+      <button class="tab" role="tab" id="tab-impacto" aria-controls="pg-impacto" data-aba="impacto" aria-selected="true" tabindex="0" type="button"><span class="n">1</span><span class="longo">Seu impacto</span><span class="curto">Impacto</span></button>
+      <button class="tab" role="tab" id="tab-cs" aria-controls="pg-cs" data-aba="cs" aria-selected="false" tabindex="-1" type="button"><span class="n">2</span><span class="longo">Os 4 Cs</span><span class="curto">4 Cs</span></button>
+      <button class="tab" role="tab" id="tab-preco" aria-controls="pg-preco" data-aba="preco" aria-selected="false" tabindex="-1" type="button"><span class="n">3</span><span class="longo">Preço e cenários</span><span class="curto">Preço</span></button>
+      <button class="tab" role="tab" id="tab-plano" aria-controls="pg-plano" data-aba="plano" aria-selected="false" tabindex="-1" type="button"><span class="n">4</span><span class="longo">Prazos e plano</span><span class="curto">Plano</span></button>
+      <button class="tab" role="tab" id="tab-contador" aria-controls="pg-contador" data-aba="contador" aria-selected="false" tabindex="-1" type="button"><span class="n">5</span><span class="longo">Contador e contrato</span><span class="curto">Contador</span></button>
+      <button class="tab" role="tab" id="tab-dados" aria-controls="pg-dados" data-aba="dados" aria-selected="false" tabindex="-1" type="button"><span class="n">6</span><span class="longo">Seus dados</span><span class="curto">Dados</span></button>
+    </div>
+    <div class="fases" role="group" aria-label="Cenário">
+      <span>Cenário<button class="q" type="button" data-termo="cenario" aria-expanded="false" aria-controls="pop" aria-label="O que são os cenários?">?</button></span>
+      <button class="cen-bt" type="button" data-cen="conservador" aria-pressed="false">Conservador</button>
+      <button class="cen-bt" type="button" data-cen="base" aria-pressed="true">Base</button>
+      <button class="cen-bt" type="button" data-cen="favoravel" aria-pressed="false">Favorável</button>
+    </div>
+  </nav>
+  <main>
+    <section class="pagina" role="tabpanel" aria-labelledby="tab-impacto" id="pg-impacto"></section>
+    <section class="pagina" role="tabpanel" aria-labelledby="tab-cs" id="pg-cs" hidden></section>
+    <section class="pagina" role="tabpanel" aria-labelledby="tab-preco" id="pg-preco" hidden></section>
+    <section class="pagina" role="tabpanel" aria-labelledby="tab-plano" id="pg-plano" hidden></section>
+    <section class="pagina" role="tabpanel" aria-labelledby="tab-contador" id="pg-contador" hidden></section>
+    <section class="pagina" role="tabpanel" aria-labelledby="tab-dados" id="pg-dados" hidden></section>
+  </main>
+  <footer class="rodape">
+    <span>Manual de Donos · De quem fez, pra quem faz.</span>
+    <span id="rodape-info"></span>
+  </footer>
+</div>
+<div id="pop" class="pop no-print" role="dialog" aria-labelledby="pop-titulo" tabindex="-1" hidden></div>
+<div id="modal" class="modal no-print" hidden></div>
+<div id="toast" class="toast no-print" role="status" hidden></div>
+<script type="application/json" id="dados">{}</script>
+<script>
+(function(){
+'use strict';
+/* ============================================================
+   Sistema da Reforma · Manual de Donos
+   1. utilidades  2. regras e cálculo  3. dados e salvamento
+   4. abas  5. ações e partida
+   As fórmulas são as mesmas de scripts/montar_sistema.py e references/estrutura-dados.md.
+   ============================================================ */
+
+/* ---------- 1. utilidades ---------- */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich = s => esc(s).replace(/&lt;(\/?)(b|i|br)&gt;/g, '<$1$2>');
+const clone = o => JSON.parse(JSON.stringify(o));
+const num = v => (v == null || v === '' || typeof v === 'boolean' || isNaN(Number(v))) ? null : Number(v);
+const nz = (v, d) => { const n = num(v); return n == null ? d : n; };
+const c01 = v => Math.min(1, Math.max(0, v));
+const nf0 = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 0});
+const nf1 = new Intl.NumberFormat('pt-BR', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const nf2 = new Intl.NumberFormat('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const MENOS = '−';
+const sinal = v => v < -0.0005 ? MENOS : '';
+const reais = v => v == null ? 'sem dado' : sinal(v) + 'R$ ' + nf0.format(Math.abs(Math.round(v)));
+const maisReais = v => (v > 0.5 ? '+' : '') + reais(v);
+const pct = (v, d) => v == null || !isFinite(v) ? 'sem dado' : sinal(v) + (d === 0 ? nf0 : d === 2 ? nf2 : nf1).format(Math.abs(v)) + '%';
+const maisPct = (v, d) => v == null || !isFinite(v) ? 'sem dado' : (v > 0.05 ? '+' : '') + pct(v, d);
+function curto(v){
+  if (v == null || !isFinite(v)) return {n: 'sem dado', u: ''};
+  const a = Math.abs(v), s = sinal(v);
+  if (a >= 1e6) return {n: s + 'R$ ' + nf2.format(a / 1e6), u: 'mi'};
+  if (a >= 1e4) return {n: s + 'R$ ' + (a >= 1e5 ? nf0 : nf1).format(a / 1e3), u: 'mil'};
+  return {n: s + 'R$ ' + nf0.format(Math.round(a)), u: ''};
+}
+const curtoTxt = v => { const c = curto(v); return c.n + (c.u ? ' ' + c.u : ''); };
+const bigReais = (v, mais) => { const c = curto(v); return (mais && v > 0.5 ? '+' : '') + c.n + (c.u ? '<small>' + c.u + '</small>' : ''); };
+function lerNumero(txt){
+  let s = String(txt == null ? '' : txt).toLowerCase().replace(/r\$/g, '').replace(/%/g, '').replace(/\s+/g, '');
+  if (!s || s === '-') return null;
+  let mult = 1;
+  if (/(mi|mm|milh[õo]es|milh[ãa]o)$/.test(s)) { mult = 1e6; s = s.replace(/(mi|mm|milh[õo]es|milh[ãa]o)$/, ''); }
+  else if (/(mil|k)$/.test(s)) { mult = 1e3; s = s.replace(/(mil|k)$/, ''); }
+  s = s.replace(/−/g, '-').replace(/[^0-9.,-]/g, '');
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  const v = parseFloat(s);
+  return isNaN(v) ? undefined : v * mult;
+}
+const slug = s => String(s || 'negocio').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'negocio';
+function toast(msg, ms){ const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, ms || 2800); }
+const dataBR = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? m[3] + '/' + m[2] + '/' + m[1] : String(s || ''); };
+
+/* ---------- 2. regras e cálculo ---------- */
+// Fatos conferidos em 14/12/2026 (fontes em references/legislacao-e-cronograma.md). O JSON pode sobrescrever em "regras".
+const REGRAS_PADRAO = {data_referencia: '2026-12-14', aliquota_referencia_cbs: 10.5, aliquota_cbs: 10.4, aliquota_ibs: 0.1,
+  inicio_cbs: '2027-01-01', prazo_simples: '2026-12-20', pis_cofins_presumido: 3.65, pis_cofins_real: 9.25, irpj_csll_real_pct: 34};
+const RECOMENDACAO_BASE = 'Este sistema é uma <b>recomendação base</b>, feita por IA com os números que você informou e a lei conferida na data acima. Ele não decide por você. <b>Toda decisão de preço, contrato, regime e cadastro precisa ser validada com o seu contador</b>, que vai olhar o seu caso com as notas, a classificação de cada produto ou serviço e, principalmente, o <b>seu perfil de risco</b>: quanto de margem você aceita arriscar, quanto de caixa pode prender e quanta discussão com o Fisco topa ter.';
+const CEN = [
+  {k: 'conservador', nome: 'Conservador', mult: 0.7, ajuda: 'Você aproveita menos crédito do que imagina: fornecedor do Simples, despesa que não gera crédito, cadastro errado.'},
+  {k: 'base', nome: 'Base', mult: 1, ajuda: 'O crédito das compras que você informou.'},
+  {k: 'favoravel', nome: 'Favorável', mult: 1.2, ajuda: 'O crédito amplo pega despesas que hoje não geram crédito (serviços, marketing, software, energia).'}
+];
+const REGIME = {simples: 'Simples Nacional', presumido: 'Lucro Presumido', real: 'Lucro Real'};
+const TIPOS = [['real', 'Cliente no Lucro Real'], ['presumido', 'Cliente no Lucro Presumido'], ['simples', 'Cliente no Simples (no DAS)']];
+const REDUCOES = [[0, 'Nenhuma (alíquota cheia)'], [30, '30% (profissão regulamentada, academia)'], [40, '40% (bar, restaurante, hotel, turismo, transporte)'], [50, '50% (imóveis, obra, corretagem)'], [60, '60% (saúde, educação, alimentos e outros)'], [70, '70% (locação de imóvel)'], [100, '100% (alíquota zero, isento ou exportação)']];
+const TEMPO_PADRAO = [
+  {quando: '2026', data: '2026-01-01', titulo: 'Ano de teste', texto: 'CBS de 0,9% e IBS de 0,1% só destacados na nota e compensados com PIS e Cofins. Serve pra testar sistema e nota.'},
+  {quando: '20/12/2026', data: '2026-12-20', titulo: 'Último dia pro Simples desistir do regime regular', texto: 'ME e EPP do Simples que optaram por recolher IBS e CBS por fora (o Simples híbrido) podem cancelar no Portal do Simples Nacional até 20/12/2026 (Resolução CGSN 194/2026). Cai num domingo: não deixe pra última hora. O cancelamento também é irretratável.', chave: true, so_simples: true},
+  {quando: '01/01/2027', data: '2027-01-01', titulo: 'A CBS substitui PIS e Cofins', texto: 'Alíquota de referência de 10,5% (Resolução do Senado 61/2026, DOU de 11/12/2026). Em 2027 e 2028 a CBS padrão é 10,4% e o IBS é cobrado em teste a 0,1%. ICMS e ISS ficam fora da base da CBS. IPI zerado (menos Zona Franca). Cashback da CBS começa pra famílias de baixa renda. Multa por erro de boa-fé em obrigação acessória fica afastada em 2027 (Ato Conjunto RFB/CGIBS 9/2026).', chave: true},
+  {quando: 'mar/2027', data: '2027-03-01', titulo: 'Nova janela do Simples', texto: 'Quem está no Simples deve poder rever a escolha entre DAS e regime regular, com efeito a partir de 01/07/2027. [VERIFICAR] as datas no Portal do Simples: a fonte é técnica, não oficial.', so_simples: true},
+  {quando: '02/02/2027', data: '2027-02-02', titulo: 'Imposto Seletivo começa', texto: 'Cigarro, bebida alcoólica e açucarada, veículo, embarcação, aeronave, aposta e bem mineral (MP 1.399/2026, aprovada na Câmara em 09/12/2026 e no Senado ainda pendente). Em 2027 as alíquotas repetem o IPI de hoje.'},
+  {quando: 'mar a out/2027', data: '2027-03-01', titulo: 'Split payment em piloto, opcional e só entre empresas', texto: 'Piloto a partir de mar/2027 (TEF, depois TED e Pix) e liberação gradual a partir de ago/2027, com boleto e Pix dinâmico em out/2027. Cartão e venda pra pessoa física ficam fora. Ainda sem data de obrigatoriedade. [VERIFICAR] as datas: é cronograma do setor financeiro, não norma.'},
+  {quando: '2028', data: '2028-01-01', titulo: 'CBS ainda com 0,1 ponto a menos', texto: 'Último ano do IBS em teste a 0,1%. Novas alíquotas do Imposto Seletivo. Split obrigatório no B2B só por previsão do mercado, sem norma [VERIFICAR].'},
+  {quando: '2029 a 2032', data: '2029-01-01', titulo: 'ICMS e ISS caem, o IBS sobe', texto: 'ICMS e ISS ficam em 90%, 80%, 70% e 60% do que são hoje, um degrau por ano, e o IBS cresce no lugar. A alíquota do IBS ainda não foi fixada.'},
+  {quando: '2033', data: '2033-01-01', titulo: 'Modelo completo', texto: 'ICMS e ISS deixam de existir. Ficam CBS, IBS e Imposto Seletivo.'}
+];
+const SEG_PADRAO = {nome: '', reducao: 0, regime: 'geral', calculo: 'normal', credito_cliente: true, isento: false, base_legal: '', aviso: ''};
+
+function regras(D){ return Object.assign({}, REGRAS_PADRAO, D.regras || {}); }
+function segInfo(D){ const tri = D.tributos || {}, s = Object.assign({}, SEG_PADRAO, tri.segmento_info || {}); if (['normal', 'aproximado', 'contador'].indexOf(tri.calculo) >= 0) s.calculo = tri.calculo; if (typeof tri.credito_cliente === 'boolean') s.credito_cliente = tri.credito_cliente; return s; }
+function calc(D){
+  // Mesmas fórmulas de scripts/montar_sistema.py (references/estrutura-dados.md). P = o que o cliente paga no total.
+  const R = regras(D), neg = D.negocio || {}, fin = D.financeiro || {}, ven = D.vendas || {}, com = D.compras || {}, tri = D.tributos || {}, seg = segInfo(D);
+  const regime = REGIME[String(neg.regime_tributario || '').toLowerCase()] ? String(neg.regime_tributario).toLowerCase() : 'presumido';
+  const F = Math.max(0, nz(fin.faturamento_mensal, 0)), m0 = nz(fin.margem_liquida_pct, 0) / 100, L0 = F * m0;
+  const red = c01(nz(tri.reducao_pct, nz(seg.reducao, 0)) / 100);
+  const tc = (nz(R.aliquota_cbs, 10.4) + nz(R.aliquota_ibs, 0.1)) / 100, t = tc * (1 - red);
+  const isento = !!seg.isento, credCli = seg.credito_cliente !== false;
+  const pf = c01(nz(ven.pct_pf, 100) / 100), pj = 1 - pf;
+  const cl = ven.clientes_pj || {};
+  let w = {real: Math.max(0, nz(cl.real, 0)), presumido: Math.max(0, nz(cl.presumido, 0)), simples: Math.max(0, nz(cl.simples, 0))};
+  const sw = w.real + w.presumido + w.simples;
+  if (sw > 0) Object.keys(w).forEach(k => { w[k] /= sw; }); else w = {real: 1 / 3, presumido: 1 / 3, simples: 1 / 3};
+  const c27 = Math.max(0, nz(com.creditaveis_2027_pct, 0) / 100);
+  const cHoje = c01(nz(com.creditaveis_hoje_pct, nz(com.creditaveis_2027_pct, 0)) / 100);
+  const fs = c01(nz(com.de_fornecedor_simples_pct, 0) / 100), crS = Math.max(0, nz(com.credito_fornecedor_simples_pct, 0) / 100);
+  const sc = c01(nz(com.icms_iss_nas_compras_pct, 0) / 100);
+  const das = Math.max(0, nz(fin.pis_cofins_das_pct, 0) / 100);
+  const opcao = regime === 'simples' ? (String(tri.simples_opcao || 'das').toLowerCase() === 'regular' ? 'regular' : 'das') : 'regular';
+  const s = regime === 'simples' ? 0 : c01(nz(fin.icms_iss_pct, 0) / 100);
+  const irp = regime === 'presumido' ? c01(nz(fin.irpj_csll_pct, 0) / 100) : 0;
+  const irr = regime === 'real' && L0 > 0 ? c01(nz(fin.irpj_csll_pct, R.irpj_csll_real_pct) / 100) : 0;
+  const I0 = regime === 'presumido' ? R.pis_cofins_presumido / 100 * F : regime === 'real' ? R.pis_cofins_real / 100 * F * (1 - cHoje) : das * F;
+  const cr0 = {real: c01(nz(ven.credito_cliente_real_hoje_pct, R.pis_cofins_real) / 100), presumido: 0, simples: 0};
+  const Kf = regime === 'real' ? F * (1 - s) - I0 - (irr < 1 ? L0 / (1 - irr) : L0) : regime === 'presumido' ? F * (1 - s - irp) - I0 - L0 : F - I0 - L0;
+  const dias = Math.max(0, nz(fin.prazo_recolhimento_dias, 45)), split = c01(nz(ven.pct_recebido_split, 80) / 100), fechado = c01(nz(ven.contratos_preco_fechado_pct, 0) / 100);
+  function caminho(op){
+    const out = {};
+    CEN.forEach(c => {
+      const mult = nz(((D.cenarios || {})[c.k] || {}).mult_credito, c.mult);
+      const C27 = Math.min(F, c27 * mult * F);
+      let k, b, I1, crCli, A, B, Kx;
+      if (op === 'das') { k = das; b = 0; I1 = das * F; crCli = das; A = 1 - das; B = 0; Kx = Kf; }
+      else {
+        k = isento ? 0 : t * (1 - s) / (1 + t);
+        b = isento ? 0 : C27 * (1 - fs) * tc * (1 - sc) / (1 + tc) + C27 * fs * crS;
+        I1 = k * F - b; crCli = credCli ? k : 0;
+        if (regime === 'real') { A = (1 - irr) * (1 - s - k); B = (1 - irr) * b; Kx = (1 - irr) * Kf; }
+        else if (regime === 'presumido') { A = 1 - s - irp - k; B = b; Kx = Kf; }
+        else { A = 1 - k; B = b; Kx = Kf; }
+      }
+      const delta = I1 - I0, L1 = A * F + B - Kx;
+      const Fm = (A - m0) > 1e-4 ? (Kx - B) / (A - m0) : null, FL = A > 1e-4 ? (L0 + Kx - B) / A : null;
+      const cr1 = {real: crCli, presumido: crCli, simples: 0};
+      const cliente = p => { let h = 0, n = 0; Object.keys(w).forEach(x => { h += w[x] * (1 - cr0[x]); n += w[x] * (1 + p) * (1 - cr1[x]); }); return h ? (n / h - 1) * 100 : 0; };
+      const porTipo = p => TIPOS.map(([x]) => ({k: x, hoje: 100 * (1 - cr0[x]), novo: 100 * (1 + p) * (1 - cr1[x]), var: ((1 + p) * (1 - cr1[x]) / (1 - cr0[x]) - 1) * 100}));
+      const pM = Fm == null || !F ? null : Fm / F - 1, pL = FL == null || !F ? null : FL / F - 1;
+      const debB2B = op === 'das' ? das * F * pj : k * F * pj;
+      out[c.k] = {mult: mult, C27: C27, cred: b, deb: k * F, k: k, I1: I1, delta: delta, deltaPct: F ? delta / F * 100 : 0, L1: L1, m1: F ? L1 / F * 100 : 0, dL: L1 - L0,
+        pM: pM == null ? null : pM * 100, pL: pL == null ? null : pL * 100, crCli: crCli * 100,
+        cliMesmo: cliente(0), cliNovo: pM == null ? null : cliente(pM), cliLucro: pL == null ? null : cliente(pL), tipos: porTipo(pM || 0), tiposMesmo: porTipo(0),
+        debB2B: debB2B, capital: debB2B * split * dias / 30, riscoContrato: Math.max(0, delta) * fechado,
+        alivioIcms: op === 'das' ? 0 : s * k * F, alivioIr: op === 'das' ? 0 : irp * k * F,
+        lucroCom: r => { const Fr = F * (1 + r / 100), l = A * Fr + B - Kx; return {lucro: l, margem: Fr ? l / Fr * 100 : 0, cliente: cliente(r / 100)}; }};
+    });
+    return out;
+  }
+  const res = caminho(opcao);
+  const alt = regime === 'simples' ? caminho(opcao === 'das' ? 'regular' : 'das') : null;
+  return {R: R, seg: seg, calculavel: seg.calculo !== 'contador', regime: regime, opcao: opcao, tc: tc * 100, t: isento ? 0 : t * 100, red: red * 100, isento: isento,
+    s: s * 100, irp: irp * 100, irr: irr * 100, crReal: cr0.real * 100, F: F, m0: m0 * 100, L0: L0, I0: I0, I0pct: F ? I0 / F * 100 : 0, K: Kf, pf: pf * 100, pj: pj * 100, w: w,
+    dias: dias, split: split * 100, fechado: fechado * 100, res: res, alt: alt};
+}
+// Os 4 Cs: peso de cada um no negócio (alto | medio | baixo) e a ordem de leitura
+function quatroCs(C, r){
+  const soPF = C.pj < 5;
+  const carga = r.deltaPct > 1 ? 'alto' : r.deltaPct > 0.2 ? 'medio' : 'baixo';
+  const credito = soPF ? 'baixo' : (C.opcao === 'das' && C.pj >= 30) || C.pj >= 50 ? 'alto' : C.pj >= 20 ? 'medio' : 'baixo';
+  const contrato = r.riscoContrato <= 0.5 ? 'baixo' : C.L0 > 0 && r.riscoContrato / C.L0 > 0.05 ? 'alto' : 'medio';
+  const caixa = C.L0 > 0 && r.capital / C.L0 > 0.5 ? 'alto' : r.capital > 0.5 ? 'medio' : 'baixo';
+  const ordem = ['carga', 'credito', 'contrato', 'caixa'];                // ordem fixa do framework, igual em todo negócio
+  const comeco = soPF ? 'carga' : 'credito';                               // por onde o dono começa a ler (destacado)
+  return {soPF: soPF, peso: {carga: carga, credito: credito, contrato: contrato, caixa: caixa}, ordem: ordem, comeco: comeco};
+}
+const PESO = {alto: ['bad', 'pesa muito'], medio: ['warn', 'pesa médio'], baixo: ['ok', 'pesa pouco']};
+
+/* ---------- glossário do dono: o "?" ao lado de cada termo ----------
+   o = o que é · e = exemplo do dia a dia · p = por que importa pro preço. No máximo 1 "?" por termo por aba. */
+const GLOSS = {
+  carga: {t: 'Carga', o: 'É quanto de imposto vai dentro de cada venda sua.', e: 'Numa venda de R$ 1.000, hoje vão R$ 36,50 de PIS e Cofins no Lucro Presumido. Em 2027 vão R$ 105 de CBS e IBS, antes de descontar o crédito das compras.', p: 'Se o imposto da venda sobe e o preço fica igual, a diferença sai do seu lucro.'},
+  credito: {t: 'Crédito', o: 'É o imposto que você já pagou nas compras e pode descontar do que deve.', e: 'Você deve R$ 1.000 de CBS nas vendas e pagou R$ 300 de CBS nas compras: só paga R$ 700.', p: 'Quanto mais crédito, menos o preço precisa subir. E o seu cliente empresa também desconta o imposto que paga a você: pra ele, o custo real é o preço menos o crédito.'},
+  contrato: {t: 'Contrato', o: 'É o preço que você já combinou por escrito com um cliente, por um prazo.', e: 'Contrato de R$ 10 mil por mês até 2028: se o imposto dessa venda sobe R$ 500, esses R$ 500 saem do seu lucro todo mês até você renegociar.', p: 'Sem uma cláusula de reequilíbrio, o preço combinado não acompanha o imposto novo.'},
+  caixa: {t: 'Caixa', o: 'É quando o dinheiro do imposto sai da sua conta.', e: 'Hoje você vende em janeiro e paga o imposto só em fevereiro. Com o split payment, num Pix de R$ 1.105 entre empresas, os R$ 105 do imposto já saem na hora.', p: 'Imposto que sai mais cedo pede mais capital de giro, e dinheiro parado também custa.'},
+  cbs: {t: 'CBS', o: 'Contribuição sobre Bens e Serviços: o imposto federal novo que substitui PIS e Cofins em 01/01/2027.', e: 'Em 2027 ela é de 10,4%, por fora do preço: numa venda de R$ 1.000, mais R$ 104 de CBS na nota.', p: 'É ela que muda a conta do seu preço já em 2027.'},
+  ibs: {t: 'IBS', o: 'Imposto sobre Bens e Serviços: o imposto de estados e cidades que vai substituir o ICMS e o ISS.', e: 'Em 2027 e 2028 ele é só um teste de 0,1%: R$ 1 a cada R$ 1.000 vendidos.', p: 'Pesa pouco agora, mas cresce de 2029 a 2033 enquanto ICMS e ISS caem. O preço vai precisar de revisão a cada ano.'},
+  split: {t: 'Split payment', o: 'É o banco separar o imposto na hora do pagamento, antes do dinheiro cair na sua conta.', e: 'Um cliente empresa paga R$ 1.105 por Pix: R$ 105 de CBS e IBS vão direto pro governo e R$ 1.000 caem pra você.', p: 'Você deixa de ficar uns 45 dias com o dinheiro do imposto no caixa. Em 2027 começa em piloto e opcional, só entre empresas.'},
+  presumido: {t: 'Lucro Presumido', o: 'Regime em que o governo presume o seu lucro como uma % fixa do faturamento e cobra o imposto de renda em cima disso.', e: 'Numa consultoria, presume 32%: de R$ 100 mil faturados, o imposto de renda é calculado sobre R$ 32 mil.', p: 'Hoje paga 3,65% de PIS e Cofins sem descontar as compras. Em 2027 entra a CBS de 10,4% com crédito: a conta muda bastante.'},
+  real: {t: 'Lucro Real', o: 'Regime em que o imposto de renda é cobrado sobre o lucro de verdade, o que sobra depois de todos os custos.', e: 'Faturou R$ 100 mil e lucrou R$ 10 mil: o imposto de renda e a CSLL saem dos R$ 10 mil.', p: 'Hoje já paga 9,25% de PIS e Cofins e desconta o das compras. Cliente no Real olha o custo depois do crédito, não só o preço.'},
+  simples: {t: 'Simples Nacional', o: 'Regime das empresas menores: quase todos os impostos numa guia só por mês, o DAS.', e: 'Uma loja que fatura R$ 50 mil por mês paga uma % disso no DAS, e um pedaço dessa % é PIS e Cofins.', p: 'Quem compra de uma empresa no DAS só desconta o pouco imposto que vai dentro da guia. E a empresa no Simples não desconta crédito do que compra.'},
+  simples_hibrido: {t: 'Simples híbrido (CBS e IBS por fora)', o: 'É a empresa do Simples pagar a CBS e o IBS por fora do DAS, como uma empresa do regime regular.', e: 'Os outros impostos seguem no DAS, mas a nota sai com 10,5% de CBS e IBS destacados, que o cliente empresa desconta.', p: 'Seu cliente empresa desconta o crédito cheio e o seu preço fica mais competitivo pra ele. Em troca, a sua carga pode subir. Decida com o contador antes do prazo do Portal do Simples.'},
+  aliquota: {t: 'Alíquota', o: 'É a % de imposto cobrada sobre o valor da venda.', e: 'Alíquota de 10% numa venda de R$ 200 dá R$ 20 de imposto.', p: 'Ela define quanto do seu preço vira imposto. Alguns setores têm redução na CBS (30%, 40%, 60%).'},
+  margem: {t: 'Margem', o: 'É quanto sobra de lucro a cada R$ 100 que você vende, depois de pagar tudo.', e: 'Margem de 10%: de cada R$ 100 vendidos, R$ 10 ficam pra você.', p: 'Se o imposto sobe e o preço não, a margem cai. É o primeiro número pra olhar.'},
+  clausula: {t: 'Cláusula de reequilíbrio', o: 'É um parágrafo no contrato que permite ajustar o preço quando o imposto muda.', e: 'O imposto da sua venda sobe 3% em 2027: com a cláusula, o preço sobe 3% junto, sem refazer o contrato.', p: 'Sem ela, o imposto novo sai da sua margem até o fim do contrato.'},
+  cenario: {t: 'Cenários: conservador, base e favorável', o: 'São 3 hipóteses de quanto crédito das compras você vai conseguir descontar em 2027.', e: 'Se o base dá R$ 10 mil de crédito por mês, o conservador conta uns R$ 7 mil (fornecedor no Simples, nota errada) e o favorável uns R$ 12 mil.', p: 'Mais crédito é menos imposto: o reajuste muda de um cenário pro outro. Troque no topo e veja os números mudarem.'},
+  pis_cofins: {t: 'PIS e Cofins', o: 'São os 2 impostos federais sobre o faturamento que a CBS substitui em 01/01/2027.', e: 'No Lucro Presumido, somam 3,65%: R$ 365 a cada R$ 10 mil vendidos.', p: 'É o imposto de hoje que sai. A diferença pra CBS mostra quanto o preço precisa mudar.'},
+  icms_iss: {t: 'ICMS e ISS', o: 'O ICMS é o imposto do estado sobre mercadoria. O ISS é o da cidade sobre serviço.', e: 'ISS de 5% numa nota de R$ 10 mil: R$ 500.', p: 'Seguem como hoje até 2028 e ficam fora da base da CBS. De 2029 a 2032 caem aos poucos e o IBS entra no lugar.'}
+};
+let USADOS = new Set();
+const AJ = {}; let ajN = 0;
+function tela(){ USADOS = new Set(['cenario', C ? C.regime : '']); }
+const qb = (k, rot) => '<button class="q" type="button" data-termo="' + k + '" aria-expanded="false" aria-controls="pop" aria-label="O que é ' + esc(rot || GLOSS[k].t) + '?">?</button>';
+function termo(k, rot){
+  const r = rot == null ? GLOSS[k].t : rot; if (!GLOSS[k] || USADOS.has(k)) return r; USADOS.add(k);
+  const i = r.lastIndexOf(' ');   // só a última palavra fica colada no "?": o resto quebra linha normalmente
+  return (i > 0 ? r.slice(0, i + 1) : '') + '<span class="termo">' + r.slice(i + 1) + qb(k, GLOSS[k].t) + '</span>';
+}
+function soQ(k){ if (!GLOSS[k] || USADOS.has(k)) return ''; USADOS.add(k); return qb(k); }
+const AUTO = [[/split payment/i, 'split'], [/regime regular|por fora/i, 'simples_hibrido'], [/\bCBS\b/, 'cbs'], [/\bIBS\b/, 'ibs'], [/ICMS|ISS/, 'icms_iss'], [/reequil[ií]brio/i, 'clausula']];
+function autoQ(txt){ const s = String(txt || ''); for (const [re, k] of AUTO) if (re.test(s) && !USADOS.has(k)) return soQ(k); return ''; }
+function qAjuda(titulo, html){ const id = 'a' + (++ajN); AJ[id] = {t: titulo, h: html}; return '<button class="q no-print" type="button" data-ajuda="' + id + '" aria-expanded="false" aria-controls="pop" aria-label="Como é feita a conta: ' + esc(titulo) + '">?</button>'; }
+const POP = {btn: null};
+function abrirPop(btn){
+  const pop = $('#pop');
+  if (POP.btn === btn && !pop.hidden) { fecharPop(); return; }
+  fecharPop(true);
+  let tit, corpo;
+  if (btn.dataset.termo) { const g = GLOSS[btn.dataset.termo]; if (!g) return; tit = g.t;
+    corpo = '<dl><div><dt>O que é</dt><dd>' + esc(g.o) + '</dd></div><div><dt>No dia a dia</dt><dd>' + esc(g.e) + '</dd></div><div><dt>Por que importa pro preço</dt><dd>' + esc(g.p) + '</dd></div></dl>'; }
+  else { const a = AJ[btn.dataset.ajuda]; if (!a) return; tit = a.t; corpo = '<p class="pop-conta"><span class="label">De onde vem esse número</span>' + a.h + '</p>'; }
+  pop.innerHTML = '<div class="pop-top"><h3 class="pop-titulo" id="pop-titulo">' + esc(tit) + '</h3><button type="button" class="pop-x" data-popx aria-label="Fechar">×</button></div>' + corpo;
+  pop.hidden = false; POP.btn = btn; btn.setAttribute('aria-expanded', 'true');
+  posicionarPop();
+  try { pop.focus({preventScroll: true}); } catch (e) {}
+}
+function posicionarPop(){
+  const pop = $('#pop'), b = POP.btn; if (!b || pop.hidden) return;
+  if (window.innerWidth <= 600) { pop.style.left = ''; pop.style.top = ''; return; }
+  const r = b.getBoundingClientRect(), w = pop.offsetWidth, ph = pop.offsetHeight, vw = document.documentElement.clientWidth;
+  let left = Math.max(12, Math.min(r.left + r.width / 2 - 30, vw - w - 12)), top = r.bottom + 10;
+  if (top + ph > window.innerHeight - 12 && r.top - ph - 10 > 12) top = r.top - ph - 10;
+  pop.style.left = (left + window.scrollX) + 'px'; pop.style.top = (top + window.scrollY) + 'px';
+}
+function fecharPop(semFoco){
+  const pop = $('#pop'); if (!pop || pop.hidden) return;
+  pop.hidden = true; const b = POP.btn; POP.btn = null;
+  if (b) { b.setAttribute('aria-expanded', 'false'); if (!semFoco && document.body.contains(b)) { try { b.focus({preventScroll: true}); } catch (e) {} } }
+}
+
+/* ---------- 3. dados e salvamento ---------- */
+let SEED = null, D = null, C = null;
+const S = {aba: 'impacto', cen: 'base', reajuste: null, modo: 'memoria', db: null, salvoEm: null, pronto: false, checks: {}, editado: false};
+
+function normalizar(src){
+  const d = clone(src || {});
+  ['negocio', 'financeiro', 'vendas', 'compras', 'tributos', 'cenarios', 'estrategia', 'textos', 'regras'].forEach(k => { d[k] = d[k] && typeof d[k] === 'object' ? d[k] : {}; });
+  d.vendas.clientes_pj = d.vendas.clientes_pj || {};
+  const t = d.textos;
+  ['diagnostico', 'riscos', 'perguntas_contador', 'pontos_a_confirmar', 'premissas', 'fontes', 'monitorar'].forEach(k => { t[k] = Array.isArray(t[k]) ? t[k] : []; });
+  t.cs = t.cs || {}; t.plano = t.plano || {};
+  ['agora', 'proximos_90_dias', 'antes_de_cada_fase'].forEach(k => { t.plano[k] = Array.isArray(t.plano[k]) ? t.plano[k] : []; });
+  d.estimados = Array.isArray(d.estimados) ? d.estimados : [];
+  return d;
+}
+const EDITAVEIS = ['negocio', 'financeiro', 'vendas', 'compras', 'tributos'];
+function pacote(){
+  const ed = {}; if (S.editado) EDITAVEIS.forEach(k => { ed[k] = D[k]; });
+  return {v: 1, base: SEED.geradoEm || '', salvoEm: new Date().toISOString(), checks: S.checks, cen: S.cen, reajuste: S.reajuste, edicoes: S.editado ? ed : null};
+}
+function aplicar(p){
+  D = normalizar(SEED); S.checks = {}; S.editado = false;
+  if (!p) return;
+  if (p.checks && typeof p.checks === 'object') S.checks = p.checks;
+  if (p.cen && CEN.some(c => c.k === p.cen)) S.cen = p.cen;
+  if (num(p.reajuste) != null) S.reajuste = num(p.reajuste);
+  const e = p.edicoes;
+  if (e && String(p.salvoEm || '') > String(SEED.geradoEm || '')) { EDITAVEIS.forEach(k => { if (e[k]) D[k] = Object.assign(D[k], e[k]); }); S.editado = true; }
+}
+const chaveLS = () => 'sistema-reforma:' + slug(SEED.negocio && SEED.negocio.nome);
+function lerLS(){ try { const t = localStorage.getItem(chaveLS()); return t ? JSON.parse(t) : null; } catch (e) { return undefined; } }
+function setSalvo(){
+  const el = $('#salvo');
+  const txt = S.modo === 'db' ? 'Salvo na sua página' : S.modo === 'local' ? 'Salvo neste navegador' : 'Vale só com a página aberta';
+  el.className = 'salvo ' + (S.modo === 'memoria' ? 'warn' : 'ok');
+  el.lastElementChild.textContent = S.pronto ? txt : 'Carregando';
+}
+let tSalvar = null;
+function salvar(){
+  clearTimeout(tSalvar);
+  tSalvar = setTimeout(async () => {
+    const p = pacote(); S.salvoEm = p.salvoEm;
+    if (S.modo === 'db' && S.db) { try { await S.db.doc('sistemaReforma/estado').set(p); setSalvo(); return; } catch (e) { S.modo = 'local'; } }
+    if (S.modo !== 'memoria') { try { localStorage.setItem(chaveLS(), JSON.stringify(p)); } catch (e) { S.modo = 'memoria'; } }
+    setSalvo();
+  }, 500);
+}
+async function iniciarSalvamento(){
+  const local = lerLS();
+  S.modo = local === undefined ? 'memoria' : 'local';
+  if (local) { aplicar(local); tudo(); }
+  let db = null;
+  try { db = await Promise.race([Promise.resolve(window.claude && window.claude.use ? window.claude.use('db') : null), new Promise(r => setTimeout(() => r(null), 8000))]); } catch (e) { db = null; }
+  if (db) {
+    S.db = db; let primeira = true;
+    const fim = setTimeout(() => { if (primeira) { primeira = false; S.pronto = true; setSalvo(); } }, 8000);
+    try {
+      db.doc('sistemaReforma/estado').onSnapshot(s => {
+        const p = s && s.exists ? s.data() : null;
+        if (primeira) { primeira = false; clearTimeout(fim); S.modo = 'db'; S.pronto = true; if (p) { aplicar(p); tudo(); } setSalvo(); return; }
+        if (p && p.salvoEm && p.salvoEm !== S.salvoEm && !(document.activeElement && document.activeElement.classList.contains('vin'))) { S.salvoEm = p.salvoEm; aplicar(p); tudo(); }
+      }, () => { if (primeira) { primeira = false; clearTimeout(fim); S.pronto = true; setSalvo(); } });
+    } catch (e) { S.pronto = true; setSalvo(); }
+  } else { S.pronto = true; setSalvo(); }
+}
+
+/* ---------- 4. abas ---------- */
+const R0 = () => C.res[S.cen];
+const cenNome = () => CEN.find(c => c.k === S.cen).nome;
+const dia = s => new Date(String(s).slice(0, 10) + 'T00:00:00');
+function diasAte(s){ const h = new Date(); h.setHours(0, 0, 0, 0); return Math.round((dia(s) - h) / 864e5); }
+const ehSimples = () => C.regime === 'simples';
+const proximo = (aba, txt) => '<div class="proximo no-print"><button class="btn" type="button" data-ir="' + aba + '">' + txt + ' →</button></div>';
+
+function kpi(o){
+  return '<article class="kpi' + (o.destaque ? ' destaque' : '') + '"><div class="kpi-top"><span class="label">' + esc(o.nome) + '</span>' +
+    (o.ajuda ? qAjuda(o.nome, rich(o.ajuda)) : '') + '</div>' +
+    '<div class="kpi-num">' + o.big + '</div><div class="kpi-sec">' + o.sec + '</div>' + (o.pe ? '<div class="kpi-pe">' + o.pe + '</div>' : '') + '</article>';
+}
+const REC_CURTA = 'Toda decisão passa pelo seu contador: ele olha o seu caso e o seu perfil de risco.';
+function recBase(){
+  return '<aside class="rec-base" aria-label="Recomendação base"><span class="ast" aria-hidden="true"></span><div><p class="rb-tit">Recomendação base, não decisão.</p><p class="rb-txt">' + REC_CURTA + '</p></div>' +
+    '<details><summary>O que o contador vai olhar</summary><p>' + rich((D.textos || {}).recomendacao_base || RECOMENDACAO_BASE) + '</p><p>Lei conferida em ' + esc(dataBR(C.R.data_referencia)) + '. A Reforma ainda está sendo regulamentada e o STF pode mudar o calendário.</p></details></aside>';
+}
+const recCurta = txt => '<p class="rec-curta"><span class="ast" aria-hidden="true"></span><span><b>Recomendação base.</b> ' + txt + '</span></p>';
+function segBox(){
+  const g = C.seg; if (!g.nome && !g.aviso) return '';
+  const tag = !C.calculavel ? '<span class="chip bad">o sistema não calcula</span>' : g.calculo === 'aproximado' ? '<span class="chip warn">estimativa aproximada</span>' : (C.red ? '<span class="chip ok">redução de ' + pct(C.red, 0) + '</span>' : '<span class="chip neutro">alíquota cheia</span>');
+  return '<div class="seg-box"><div class="seg-top"><span class="label">Seu segmento na Reforma</span>' + tag + '</div><p class="seg-nome"><b>' + esc(g.nome || 'Seu segmento') + '</b>' + (g.base_legal ? ' <span>· ' + esc(g.base_legal) + '</span>' : '') + '</p>' +
+    (C.isento ? '<p class="seg-txt">Isento: não paga CBS e também não toma crédito das compras.</p>' : C.calculavel ? '<p class="seg-txt">' + termo('aliquota', 'Alíquota') + ' das suas vendas em 2027: <b>' + nf2.format(C.t) + '%</b>' + (C.red ? ' (a cheia é ' + nf2.format(C.tc) + '%). As compras de fornecedor no regime regular continuam dando crédito cheio.' : ', a cheia (CBS de ' + nf1.format(nz(C.R.aliquota_cbs, 10.4)) + '% + IBS de teste de ' + nf1.format(nz(C.R.aliquota_ibs, 0.1)) + '%).') + '</p>' : '') +
+    (g.aviso ? '<p class="seg-aviso">' + rich(g.aviso) + '</p>' : '') + '</div>';
+}
+function bloqueio(){
+  return '<section class="sec"><div class="bloqueio"><span class="chip bad">o sistema não calcula</span><h2>Seu segmento tem regime específico</h2><p class="bloq-lei">' + esc(C.seg.nome || 'Seu segmento') + (C.seg.base_legal ? ' · ' + esc(C.seg.base_legal) : '') + '</p><p>' + rich(C.seg.aviso || 'A base e a alíquota seguem regras próprias da LC 214/2025.') + '</p><p>Em vez de mostrar um número errado, o sistema manda essa conta pro seu contador. O plano, as perguntas e a cláusula das outras abas levam a conversa pronta.</p>' +
+    '<button class="btn no-print" type="button" data-ir="plano">Ver os prazos e o plano →</button></div></section>';
+}
+function regraRapida(Q){
+  return '<div class="regra"><span class="ast" aria-hidden="true"></span><div><b>Regra rápida.</b> ' + (Q.soPF ? 'Você vende só pra pessoa física: olhe <b>Carga</b> e <b>Caixa</b>. Crédito e contrato pesam pouco aqui.' : 'Você vende pra empresa (' + pct(C.pj, 0) + ' do faturamento): olhe os 4 Cs, e o <b>Crédito</b> primeiro. É ele que decide se o seu cliente acha o seu preço caro ou barato em 2027.') + '</div></div>';
+}
+
+function hero(r){
+  const caiu = r.m1 < C.m0 - 0.05, subiu = r.m1 > C.m0 + 0.05;
+  const varM = caiu ? 'cai ' + nf1.format(C.m0 - r.m1) + ' pontos' : subiu ? 'sobe ' + nf1.format(r.m1 - C.m0) + ' pontos' : 'fica igual';
+  const sinalP = v => v == null ? 'sem dado' : maisPct(v);
+  const chipD = '<span class="chip">' + (r.deltaPct > 1 ? 'impacto alto' : r.deltaPct > 0.2 ? 'atenção' : r.deltaPct < -0.2 ? 'oportunidade' : 'impacto baixo') + '</span>';
+  const perg = r.pM != null && r.pM < -0.05 && (r.pL == null || r.pL < -0.05) ? 'Quanto o preço pode baixar em 01/01/2027' : 'Quanto o preço precisa mudar em 01/01/2027';
+  return '<section class="hero" aria-labelledby="hero-tit"><div class="hero-top"><span class="label" id="hero-tit"><span class="ast" aria-hidden="true"></span>Seu resultado em 2027</span><span class="hero-cen">Cenário <b>' + cenNome().toLowerCase() + '</b> · troque no topo</span></div><div class="hero-grid">' +
+    '<div class="hero-bloco"><p class="hero-perg">Se você não mexer no preço</p><div class="hero-num">' + nf1.format(C.m0) + '<span class="seta">→</span><span class="ate">' + nf1.format(r.m1) + '</span><small>%</small></div>' +
+    '<p class="hero-rot">de ' + termo('margem', 'margem') + ' · <b>' + varM + '</b></p><ul class="hero-linhas">' +
+    '<li>Lucro: ' + curtoTxt(C.L0) + ' → <b>' + curtoTxt(r.L1) + '</b> por mês</li>' +
+    '<li>Imposto sobre a venda: ' + curtoTxt(C.I0) + ' → <b>' + curtoTxt(r.I1) + '</b> por mês</li>' +
+    '<li><b>' + (r.delta > 0.5 ? '+' : '') + curtoTxt(r.delta) + '</b> ' + (r.delta < -0.5 ? 'a menos' : 'a mais') + ' por mês, ' + maisPct(r.deltaPct) + ' do preço ' + chipD + '</li></ul></div>' +
+    '<div class="hero-bloco"><p class="hero-perg">' + perg + '</p><div class="hero-precos">' +
+    '<div class="hero-preco"><span class="label">Pra manter o lucro em R$</span><div class="hero-num">' + sinalP(r.pL) + '</div><p class="hero-rot">você segue ganhando <b>' + curtoTxt(C.L0) + '</b> por mês</p></div>' +
+    '<div class="hero-preco"><span class="label">Pra manter a margem de ' + pct(C.m0) + '</span><div class="hero-num">' + sinalP(r.pM) + '</div><p class="hero-rot">você segue ganhando <b>' + pct(C.m0) + '</b> de cada venda</p></div></div>' +
+    '<p class="hero-nota">Manter o lucro em R$ pede menos reajuste. Manter a margem protege a mesma fatia de cada venda. <b>Qual dos 2, e pra qual cliente, você decide com o contador.</b></p></div></div></section>';
+}
+function renderImpacto(){
+  tela();
+  const r = R0(), R = C.R, t = D.textos, est = D.estrategia, Q = quatroCs(C, r);
+  let h = (C.calculavel ? hero(r) : bloqueio()) + recBase() +
+    '<div class="frase"><div class="label"><span class="ast" aria-hidden="true"></span>A recomendação base em uma frase</div><p>' + rich(est.resumo_em_uma_frase || 'Preencha a estratégia para ver a recomendação.') + '</p>' +
+    (est.preco_2027 && C.calculavel ? '<div class="escala-rec"><b>Preço de 2027</b>' + rich(est.preco_2027) + '</div>' : '') + '</div>' + segBox();
+  // contagens
+  const dC = diasAte(R.inicio_cbs), dS = diasAte(R.prazo_simples);
+  const cont = [];
+  if (ehSimples()) cont.push('<div class="contagem alerta">' + (dS >= 0 ? '<div class="big menor">' + dS + '<small>dias</small></div><p>pra decidir se o Simples fica no DAS ou recolhe IBS e CBS ' + termo('simples_hibrido', 'por fora') + ': cancelar o regime regular só até <b>' + dataBR(R.prazo_simples) + '</b>, no Portal do Simples Nacional. Não prorroga.</p>' : '<div class="big menor">Fechado</div><p>A janela de ' + dataBR(R.prazo_simples) + ' passou. A próxima chance de rever é em mar/2027 [VERIFICAR].</p>') + '</div>');
+  cont.push('<div class="contagem">' + (dC > 0 ? '<div class="big menor">' + dC + '<small>dias</small></div><p>pra ' + termo('cbs', 'CBS') + ' substituir PIS e Cofins, em <b>' + dataBR(R.inicio_cbs) + '</b>. Preço, nota fiscal e contrato têm que estar prontos.</p>' : '<div class="big menor">Em vigor</div><p>A ' + termo('cbs', 'CBS') + ' já substituiu PIS e Cofins. Confira se preço e nota estão em dia.</p>') + '</div>');
+  if (!ehSimples()) cont.push('<div class="contagem"><div class="big menor">' + nf1.format(nz(R.aliquota_cbs, 10.4)) + '<small>%</small></div><p>de CBS padrão em 2027, mais <b>' + nf1.format(nz(R.aliquota_ibs, 0.1)) + '%</b> de ' + termo('ibs', 'IBS') + ' em teste. A referência do Senado é <b>' + nf1.format(nz(R.aliquota_referencia_cbs, 10.5)) + '%</b>.' + (C.isento ? ' Seu serviço é isento.' : C.red ? ' Seu setor tem redução de ' + pct(C.red, 0) + ': ' + nf2.format(C.t) + '% nas suas vendas.' : '') + '</p></div>');
+  h += '<section class="sec"><h2>O relógio da Reforma</h2><p class="sec-sub">As datas que pesam no seu negócio.</p><div class="contagens">' + cont.join('') + '</div></section>';
+  if (!C.calculavel) {
+    if (t.diagnostico.length) h += '<section class="sec"><h2>Diagnóstico</h2><div class="card diag">' + t.diagnostico.map(p => '<p>' + rich(p) + '</p>').join('') + '</div></section>';
+    h += proximo('plano', 'Ver os prazos e o plano');
+    $('#pg-impacto').innerHTML = h; return;
+  }
+  // a conta por trás do resultado
+  const K = [];
+  K.push({nome: 'Imposto sobre a venda hoje', big: bigReais(C.I0), sec: 'PIS e Cofins por mês · ' + pct(C.I0pct, 2) + ' do faturamento' + (C.s ? ' (ICMS e ISS seguem à parte)' : ''),
+    ajuda: C.regime === 'presumido' ? 'No Lucro Presumido, PIS e Cofins são cumulativos: 3,65% sobre o faturamento, sem crédito das compras.' : C.regime === 'real' ? 'No Lucro Real, PIS e Cofins somam 9,25% sobre o faturamento, menos o crédito das compras que hoje dão crédito.' : 'No Simples, é a parte do DAS que corresponde a PIS e Cofins (depende do anexo e da faixa).'});
+  K.push({nome: 'Imposto sobre a venda em 2027', big: bigReais(r.I1), sec: (C.opcao === 'das' ? 'CBS dentro do DAS' : 'CBS + IBS de teste, já descontado o crédito') + ' · ' + pct(C.F ? r.I1 / C.F * 100 : 0) + ' do faturamento',
+    ajuda: C.opcao === 'das' ? 'Ficando no DAS, a CBS entra no lugar da parte de PIS e Cofins da guia. A carga fica parecida; o que muda é o crédito do seu cliente empresa.' : C.isento ? 'Seu serviço é isento: não tem CBS na venda e o crédito das compras se perde.' : 'CBS e IBS de teste de ' + nf2.format(C.t) + '% por fora do preço, calculados sem o ICMS e o ISS (' + nf2.format(r.k * 100) + '% de quanto o cliente paga), menos o crédito do que você compra de fornecedor que gera crédito. Cenário ' + cenNome().toLowerCase() + '.'});
+  K.push({nome: 'Crédito das compras', big: C.opcao === 'das' ? 'Não se aplica' : bigReais(r.cred), sec: C.opcao === 'das' ? 'No DAS você não desconta crédito das compras.' : 'por mês que você desconta da CBS · ' + curtoTxt(r.C27) + ' em compras que geram crédito',
+    ajuda: 'A CBS que vem dentro das suas compras de fornecedor no regime regular (mercadoria, insumo, serviço, aluguel, software) volta como desconto do que você deve. Fornecedor do Simples passa menos. Muda com o cenário.'});
+  K.push({nome: 'Custo do seu cliente empresa', big: C.pj < 5 ? 'Não se aplica' : maisPct(r.cliNovo), sec: C.pj < 5 ? 'Você vende só pra pessoa física.' : 'se você subir ' + maisPct(r.pM) + ' (manter a margem), depois do crédito dele. No mesmo preço: <b>' + maisPct(r.cliMesmo) + '</b>',
+    ajuda: C.seg.credito_cliente === false ? 'No seu segmento o cliente empresa não toma crédito do que paga a você (regra do regime específico).' : 'Cliente no regime regular recupera como crédito a CBS que você cobra. Se o seu imposto vira crédito pra ele, você pode subir o preço e o custo dele ainda cair. Cliente do Simples não recupera nada.'});
+  K.push({nome: 'Caixa: split payment', big: C.pj < 5 ? 'Pesa pouco' : bigReais(r.capital), sec: C.pj < 5 ? 'Começa só entre empresas.' : 'de capital de giro que pode sair do caixa quando o split pegar o seu B2B',
+    ajuda: 'Em 2027 a CBS vence no último dia útil do mês seguinte: o imposto fica uns ' + nf0.format(C.dias) + ' dias no seu caixa. Com o split payment, a parte do imposto é separada na hora do Pix, boleto ou TED entre empresas. Começa em piloto e opcional em 2027, sem data de obrigatoriedade.'});
+  K.push({nome: 'Contratos sem cláusula', big: r.riscoContrato > 0.5 ? bigReais(r.riscoContrato) : 'Sem risco', sec: r.riscoContrato > 0.5 ? 'por mês de margem perdida enquanto o preço fechado não for revisto' : (C.fechado ? 'A carga não sobe no cenário ' + cenNome().toLowerCase() + '.' : 'Sem contrato de preço fechado.'),
+    ajuda: 'Parte do faturamento com preço fechado que passa de 2027 sem cláusula de reequilíbrio tributário. O imposto a mais sai da sua margem até renegociar.'});
+  h += '<section class="sec"><h2>A conta por trás do resultado</h2><p class="sec-sub">Cenário ' + cenNome().toLowerCase() + '. Toque no "?" de cada número pra ver de onde ele vem.</p><div class="kpis k3">' + K.map(kpi).join('') + '</div></section>';
+  // diagnóstico
+  if (t.diagnostico.length) h += '<section class="sec"><h2>Diagnóstico</h2><p class="sec-sub">O que muda neste negócio, na ordem de importância.</p><div class="card diag">' + t.diagnostico.map(p => '<p>' + rich(p) + '</p>').join('') + '</div></section>';
+  // 4 Cs resumo
+  h += '<section class="sec"><h2>Os 4 Cs do preço de 2027</h2><p class="sec-sub">Carga, Crédito, Contrato e Caixa: as 4 coisas que mudam o seu preço, sempre nesta ordem. O destacado é por onde você começa. Toque no "?" pra entender cada um.</p>' + regraRapida(Q) + '<div class="cs">' + Q.ordem.map((k, i) => cCard(k, r, Q, i, false)).join('') + '</div></section>';
+  h += proximo('cs', 'Ver os 4 Cs em detalhe');
+  $('#pg-impacto').innerHTML = h;
+}
+const CS_INFO = {
+  carga: {L: 'C', nome: 'Carga', perg: 'Quanto de imposto vai no que eu vendo?'},
+  credito: {L: 'C', nome: 'Crédito', perg: 'Quanto eu recupero do que compro, e quanto o meu cliente recupera do que compra de mim?'},
+  contrato: {L: 'C', nome: 'Contrato', perg: 'Meu preço fechado tem cláusula de reequilíbrio tributário?'},
+  caixa: {L: 'C', nome: 'Caixa', perg: 'Quando o imposto sai do meu caixa?'}
+};
+function cNumero(k, r){
+  if (k === 'carga') return {n: bigReais(r.delta, true), s: 'por mês · ' + maisPct(r.deltaPct) + ' do preço'};
+  if (k === 'credito') return C.pj < 5 ? {n: pct(C.F ? r.cred / C.F * 100 : 0), s: 'do faturamento volta como crédito das compras'} : {n: maisPct(r.cliNovo), s: 'no custo do cliente empresa se você subir ' + maisPct(r.pM) + ' (manter a margem), depois do crédito dele'};
+  if (k === 'contrato') return {n: r.riscoContrato > 0.5 ? bigReais(r.riscoContrato) : 'R$ 0', s: 'por mês em risco nos contratos fechados'};
+  return {n: C.pj < 5 ? bigReais(r.I1) : bigReais(r.capital), s: C.pj < 5 ? 'de imposto por mês pra separar no caixa' : 'de capital de giro com o split payment'};
+}
+function cTexto(k, r){
+  if (k === 'carga') return C.opcao === 'das' ? 'No DAS, a CBS entra no lugar de PIS e Cofins e a carga fica parecida com a de hoje.' : C.isento ? 'Serviço isento: sai o PIS e a Cofins e não entra CBS, mas o crédito das compras se perde.' : 'PIS e Cofins de ' + pct(C.I0pct, 2) + ' do faturamento viram CBS e IBS de teste de ' + nf2.format(C.t) + '% por fora do preço' + (C.s ? ', sem o ICMS ou o ISS na base' : '') + ', com crédito das compras. ' + (r.delta > 0.5 ? 'Aqui a conta piora: pouco insumo pra abater.' : 'Aqui a conta melhora ou empata: o crédito das compras compensa.');
+  if (k === 'credito') return C.pj < 5 ? 'Você recupera a CBS do que compra de fornecedor no regime regular (' + curtoTxt(r.cred) + ' por mês). Seu cliente é pessoa física e não recupera nada.' : (C.opcao === 'das' ? 'No DAS, seu cliente empresa só aproveita como crédito o que foi pago dentro da guia (' + pct(r.crCli, 1) + ' do preço). Fornecedor do regime regular dá ' + pct(C.tc / (1 + C.tc / 100), 1) + '.' : C.seg.credito_cliente === false ? 'No seu segmento o cliente empresa não toma crédito do que paga a você.' : 'Seu cliente no regime regular recupera ' + pct(r.crCli, 1) + ' do que paga a você. ' + (C.crReal < 0.05 ? 'Hoje nem o do Presumido nem o do Real recuperam nada.' : 'Hoje o do Presumido não recupera nada e o do Real recupera ' + pct(C.crReal, 2) + '.'));
+  if (k === 'contrato') return C.fechado ? pct(C.fechado, 0) + ' do faturamento está em contrato de preço fechado. Sem cláusula de reequilíbrio, a diferença de imposto sai da sua margem.' : 'Sem contrato de preço fechado informado. Proposta e orçamento novos já saem com a cláusula.';
+  return C.pj < 5 ? 'O split payment começa só entre empresas. Seu risco de caixa é o recolhimento: a CBS sai todo mês e precisa estar separada.' : 'Hoje o imposto sai uns ' + nf0.format(C.dias) + ' dias depois da venda. Com o split, sai na hora do pagamento entre CNPJs (' + pct(C.split, 0) + ' do que você recebe de empresa).';
+}
+function cCard(k, r, Q, i, det){
+  const I = CS_INFO[k], p = Q.peso[k], N = cNumero(k, r), acao = (D.textos.cs || {})[k];
+  const foco = k === Q.comeco, leve = Q.soPF && (k === 'credito' || k === 'contrato');
+  return '<article class="c-card' + (foco ? ' foco' : '') + (leve ? ' leve' : '') + '"><span class="c-ordem"><span class="chip ' + PESO[p][0] + '">' + PESO[p][1] + '</span></span>' +
+    '<div class="c-letra">' + (i + 1) + '</div><h3>' + termo(k, I.nome) + '</h3>' + (foco ? '<span class="chip comece">comece por aqui</span>' : '') + '<p class="c-pergunta">' + esc(I.perg) + '</p>' +
+    '<div class="c-num">' + N.n + '</div><div class="kpi-sec">' + N.s + '</div>' + (det ? '' : '<div class="c-txt">' + rich(cTexto(k, r)) + '</div>') +
+    (acao && !det ? '<div class="c-acao"><b>O que fazer</b>' + rich(acao) + '</div>' : '') + '</article>';
+}
+
+function renderCs(){
+  tela();
+  if (!C.calculavel) { $('#pg-cs').innerHTML = bloqueio(); return; }
+  const r = R0(), Q = quatroCs(C, r);
+  let h = '<section class="sec"><h2>Os 4 Cs no seu negócio</h2><p class="sec-sub">Cenário ' + cenNome().toLowerCase() + '. Cada C com a conta e o que fazer. Toque no "?" ao lado do nome pra ver o que ele quer dizer.</p>' + regraRapida(Q) + '<div class="cs-det">';
+  Q.ordem.forEach((k, i) => {
+    const I = CS_INFO[k], p = Q.peso[k], N = cNumero(k, r), acao = (D.textos.cs || {})[k];
+    let lado = '';
+    if (k === 'carga') lado = '<table class="mini"><tr><th>Imposto hoje</th><td>' + reais(C.I0) + '</td></tr><tr><th>Débito de ' + termo('cbs', 'CBS') + ' e IBS</th><td>' + reais(C.opcao === 'das' ? r.I1 : r.deb) + '</td></tr><tr><th>Crédito das compras</th><td>' + (C.opcao === 'das' ? 'não se aplica' : MENOS + reais(r.cred)) + '</td></tr><tr><th>Imposto em 2027</th><td><b>' + reais(r.I1) + '</b></td></tr><tr><th>Diferença</th><td class="' + (r.delta > 0.5 ? 'neg' : 'pos') + '">' + maisReais(r.delta) + '</td></tr>' +
+      '</table>' +
+      (r.alivioIcms + r.alivioIr > 0.5 ? '<div class="disputa"><span class="label">Em disputa <span class="chip neutro">fora da conta</span></span><div class="d-num">até ' + reais(r.alivioIcms + r.alivioIr) + '<small>a menos por mês</small></div><p>Se a Justiça ou a lei tirarem a CBS da base do ' + (C.s ? 'ICMS ou ISS' : '') + (C.s && C.irp ? ' e da receita do ' : C.irp ? 'receita do ' : '') + (C.irp ? 'Presumido' : '') + ', você paga menos. Ainda não está decidido: o sistema não conta com isso.</p></div>' : '');
+    if (k === 'credito') lado = C.pj < 5 ? '<table class="mini"><tr><th>Compras com crédito</th><td>' + reais(r.C27) + '</td></tr><tr><th>Crédito por mês</th><td><b>' + reais(r.cred) + '</b></td></tr></table>' :
+      '<table class="mini"><tr><th></th><td><small>hoje</small></td><td><small>2027</small></td></tr>' + r.tipos.map(x => '<tr><th>' + esc(TIPOS.find(y => y[0] === x.k)[1]) + ' <small>(' + pct(C.w[x.k] * 100, 0) + ')</small></th><td>' + nf1.format(x.hoje) + '</td><td class="' + (x.var > 0.05 ? 'neg' : 'pos') + '">' + nf1.format(x.novo) + '</td></tr>').join('') + '</table><p class="mudo" style="font-size:12px;margin:0">Custo líquido pro cliente de cada R$ 100 que ele paga hoje, com o preço de 2027 pra manter a margem.</p>';
+    if (k === 'contrato') lado = '<table class="mini"><tr><th>Faturamento em preço fechado</th><td>' + pct(C.fechado, 0) + '</td></tr><tr><th>Em R$ por mês</th><td>' + reais(C.F * C.fechado / 100) + '</td></tr><tr><th>Margem em risco</th><td class="' + (r.riscoContrato > 0.5 ? 'neg' : '') + '"><b>' + reais(r.riscoContrato) + '</b></td></tr></table><button class="btn contorno sm no-print" type="button" data-ir="contador">Ver a cláusula pronta</button>';
+    if (k === 'caixa') lado = '<table class="mini"><tr><th>Imposto por mês em 2027</th><td>' + reais(r.I1) + '</td></tr><tr><th>Débito nas vendas pra empresa</th><td>' + reais(r.debB2B) + '</td></tr><tr><th>Recebido por Pix, boleto, TED</th><td>' + pct(C.split, 0) + '</td></tr><tr><th>Capital de giro no ' + termo('split', 'split payment') + '</th><td><b>' + reais(r.capital) + '</b></td></tr></table>';
+    h += '<article class="c-card' + (k === Q.comeco ? ' foco' : '') + '"><div class="c-col"><div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><span class="c-letra">' + (i + 1) + '</span><h3>' + termo(k, I.nome) + '</h3><span class="chip ' + PESO[p][0] + '">' + PESO[p][1] + '</span>' + (k === Q.comeco ? '<span class="chip comece">comece por aqui</span>' : '') + '</div><p class="c-pergunta">' + esc(I.perg) + '</p>' +
+      '<div class="c-num">' + N.n + '</div><div class="kpi-sec">' + N.s + '</div><div class="c-txt">' + rich(cTexto(k, r)) + '</div>' + (acao ? '<div class="c-acao"><b>O que fazer</b>' + rich(acao) + '</div>' : '') + '</div><div class="c-col lado">' + lado + '</div></article>';
+  });
+  h += '</div></section>';
+  if (C.alt) {
+    const a = C.alt[S.cen];
+    h += '<section class="sec"><h2>Simples: ficar no DAS ou recolher por fora?</h2><p class="sec-sub">As 2 escolhas lado a lado, cenário ' + cenNome().toLowerCase() + '. Prazo pra cancelar o regime regular: ' + dataBR(C.R.prazo_simples) + '.</p><div class="tabela"><table><thead><tr><th scope="col">Escolha</th><th scope="col">Imposto/mês 2027</th><th scope="col">Margem</th><th scope="col">Crédito do cliente empresa</th><th scope="col">Custo do cliente empresa</th></tr></thead><tbody>' +
+      [[C.opcao, r], [C.opcao === 'das' ? 'regular' : 'das', a]].map(([op, x]) => '<tr class="' + (op === C.opcao ? 'rec' : '') + '"><th scope="row"><b>' + (op === 'das' ? 'Ficar no DAS' : 'Regime regular (IBS e CBS ' + termo('simples_hibrido', 'por fora') + ')') + '</b>' + (op === C.opcao ? ' <span class="chip">o que está nos seus dados</span>' : '') + '</th><td>' + reais(x.I1) + '</td><td>' + pct(x.m1) + '</td><td>' + pct(x.crCli, 1) + ' do preço</td><td>' + maisPct(x.cliMesmo) + '<small>no mesmo preço</small></td></tr>').join('') +
+      '</tbody></table></div></section>';
+  }
+  h += proximo('preco', 'Ver o preço e os cenários');
+  $('#pg-cs').innerHTML = h;
+}
+
+function cenCards(){
+  return '<div class="cen-cards">' + CEN.map(c => { const x = C.res[c.k]; return '<article class="cen-card' + (c.k === S.cen ? ' rec' : '') + '"><h3>' + c.nome + (c.k === S.cen ? ' <span class="chip">escolhido</span>' : '') + '</h3><p class="nota">' + esc(((D.cenarios || {})[c.k] || {}).nota || c.ajuda) + '</p><table class="mini">' +
+    '<tr><th>Imposto por mês em 2027</th><td>' + reais(x.I1) + '</td></tr><tr><th>Diferença por mês</th><td>' + maisReais(x.delta) + '</td></tr><tr><th>Impacto no preço</th><td>' + maisPct(x.deltaPct) + '</td></tr>' +
+    '<tr><th>Margem no mesmo preço</th><td>' + pct(C.m0) + ' → ' + pct(x.m1) + '</td></tr><tr><th>Preço pra manter a margem</th><td><b>' + maisPct(x.pM) + '</b></td></tr><tr><th>Preço pra manter o lucro</th><td>' + maisPct(x.pL) + '</td></tr>' +
+    (C.pj < 5 ? '' : '<tr><th>Custo do cliente empresa</th><td>' + maisPct(x.cliNovo) + '</td></tr>') + '</table></article>'; }).join('') + '</div>';
+}
+function renderPreco(){
+  tela(); fecharPop(true);
+  if (!C.calculavel) { $('#pg-preco').innerHTML = bloqueio(); return; }
+  const r = R0();
+  let h = '<section class="sec"><h2>3 cenários pra 2027</h2><p class="sec-sub">Mesma venda, 3 hipóteses de crédito das compras. ' + termo('aliquota', 'Alíquota') + ' de ' + nf2.format(C.t) + '% nas suas vendas (CBS + IBS de teste' + (C.red ? ', com redução de ' + pct(C.red, 0) : '') + '). A linha escura é o cenário escolhido no topo.</p>' +
+    '<div class="tabela cen-tabela"><table><thead><tr><th scope="col">Cenário</th><th scope="col">Imposto/mês<br>2027</th><th scope="col">Impacto<br>no preço</th><th scope="col">' + termo('margem', 'Margem') + '<br>mesmo preço</th><th scope="col">Preço de 2027<br>pra manter a margem</th><th scope="col">Custo do<br>cliente empresa</th></tr></thead><tbody>' +
+    CEN.map(c => { const x = C.res[c.k]; return '<tr class="' + (c.k === S.cen ? 'rec' : '') + '"><th scope="row"><b>' + c.nome + '</b>' + (c.k === S.cen ? ' <span class="chip">escolhido</span>' : '') + '<small>' + esc(((D.cenarios || {})[c.k] || {}).nota || c.ajuda) + '</small></th>' +
+      '<td>' + reais(x.I1) + '<small>' + maisReais(x.delta) + '</small></td><td>' + maisPct(x.deltaPct) + '</td><td>' + pct(x.m1) + '<small>hoje ' + pct(C.m0) + '</small></td><td><b>' + maisPct(x.pM) + '</b><small>lucro em R$: ' + maisPct(x.pL) + '</small></td><td>' + (C.pj < 5 ? '<span class="mudo">só PF</span>' : maisPct(x.cliNovo)) + '</td></tr>'; }).join('') +
+    '</tbody></table></div>' + cenCards() + '<p class="sec-sub" style="margin-top:10px">Impacto no preço: imposto a mais (ou a menos) dividido pelo faturamento. Preço pra manter a margem: o reajuste em 01/01/2027 que deixa a margem igual à de hoje, já com a CBS e o que mais sobe junto com o preço.</p></section>';
+  // simulador
+  const sug = r.pM == null ? 0 : Math.round(r.pM * 10) / 10, aj = S.reajuste == null ? sug : S.reajuste, s = r.lucroCom(aj);
+  h += '<section class="sec"><h2>Teste o seu preço de 2027</h2><p class="sec-sub">Arraste a bolinha ou toque num atalho. Margem, lucro e o custo do seu cliente empresa mudam na hora. Fica salvo.</p><div class="sim"><div class="card">' +
+    '<div class="sim-row"><label for="sim-r">Reajuste do preço em 01/01/2027</label><output id="sim-o">' + maisPct(aj) + '</output></div><input type="range" id="sim-r" min="-10" max="25" step="0.1" value="' + aj + '" aria-label="Reajuste em porcentagem">' +
+    '<div class="marcas" role="group" aria-label="Atalhos de reajuste">' + [[0, 'Manter o preço'], [r.pL == null ? 0 : Math.round(r.pL * 10) / 10, 'Manter o lucro (' + maisPct(r.pL) + ')'], [r.pM == null ? 0 : Math.round(r.pM * 10) / 10, 'Manter a margem (' + maisPct(r.pM) + ')']].map(([v, n]) => { const on = Math.abs(v - aj) < 0.05; return '<button class="btn sm' + (on ? '' : ' contorno') + '" type="button" aria-pressed="' + on + '" data-reaj="' + v + '">' + n + '</button>'; }).join('') + '</div><p class="sim-dica">O botão cheio é o reajuste que está no teste agora.</p></div>' +
+    '<div class="card"><div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))">' +
+    kpi({nome: 'Margem em 2027', destaque: true, big: nf1.format(s.margem) + '<small>%</small>', sec: 'hoje ' + pct(C.m0)}) +
+    kpi({nome: 'Lucro por mês', big: bigReais(s.lucro), sec: 'hoje ' + curtoTxt(C.L0)}) +
+    '</div><p style="margin:12px 0 0;font-size:14px">' + (C.pj < 5 ? 'Seu cliente é pessoa física: ele sente o reajuste inteiro no preço.' : 'Seu cliente empresa sente <b>' + maisPct(s.cliente) + '</b> no custo dele, depois do crédito.') + '</p></div></div></section>';
+  h += recCurta('Antes de mudar o preço, valide o reajuste com o seu contador: ele olha o seu caso e o seu perfil de risco.');
+  h += proximo('plano', 'Ver os prazos e o plano');
+  $('#pg-preco').innerHTML = h;
+}
+
+const COLS = [['agora', 'Fazer agora', 'agora'], ['proximos_90_dias', 'Próximos 90 dias', 'c90'], ['antes_de_cada_fase', 'Antes de cada fase', 'fase']];
+const NIVEL = {critico: ['bad', 'Crítico'], alto: ['warn', 'Alto'], moderado: ['neutro', 'Moderado'], oportunidade: ['ok', 'Oportunidade']};
+function renderPlano(){
+  tela();
+  const t = D.textos, hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const tempo = (Array.isArray(D.linha_do_tempo) && D.linha_do_tempo.length ? D.linha_do_tempo : TEMPO_PADRAO).filter(x => !x.so_simples || ehSimples());
+  let h = '<section class="sec"><h2>Linha do tempo</h2><p class="sec-sub">De 2026 a 2033. Em destaque, o que pede ação sua agora.</p><ol class="tl">' +
+    tempo.map(x => '<li class="' + (x.chave ? 'chave ' : '') + (x.data && dia(x.data) < hoje && !x.chave ? 'passou' : '') + '"><span class="ano">' + esc(x.quando) + '</span><span class="pt"></span><div class="tl-box"><h3>' + rich(x.titulo) + autoQ(x.titulo) + (x.chave && x.data && diasAte(x.data) >= 0 ? '<span class="chip bad">faltam ' + diasAte(x.data) + ' dias</span>' : '') + '</h3><p>' + rich(x.texto) + '</p></div></li>').join('') + '</ol></section>';
+  let feitos = 0, todos = 0;
+  h += '<section class="sec"><h2>Plano de ação</h2><p class="sec-sub">Marque o que já fez. O progresso fica salvo.</p><div class="plano p3">' +
+    COLS.map(([k, nome, cls]) => {
+      const its = t.plano[k] || []; let f = 0;
+      const lis = its.map((x, i) => { const id = k + ':' + i, o = typeof x === 'string' ? {acao: x} : x, ok = !!S.checks[id]; if (ok) f++;
+        return '<label class="item' + (ok ? ' feito' : '') + '"><input type="checkbox" data-check="' + esc(id) + '"' + (ok ? ' checked' : '') + '><span>' + rich(o.acao) + (o.quem || o.quando ? '<small>' + esc([o.quem, o.quando].filter(Boolean).join(' · ')) + '</small>' : '') + '</span></label>'; }).join('');
+      feitos += f; todos += its.length;
+      return '<div class="col ' + cls + '"><div class="col-top"><span class="label">' + nome + '</span><small>' + f + ' de ' + its.length + '</small></div><div class="prog"><i style="width:' + (its.length ? f / its.length * 100 : 0) + '%"></i></div>' + (lis || '<p class="mudo" style="font-size:13px">Nada aqui.</p>') + '</div>';
+    }).join('') + '</div><p class="sec-sub" style="margin-top:10px">' + feitos + ' de ' + todos + ' ações feitas.</p></section>';
+  if (t.monitorar.length) h += '<section class="sec"><h2>Monitorar</h2><div class="card"><ul class="lista">' + t.monitorar.map(x => '<li>' + rich(x) + '</li>').join('') + '</ul></div></section>';
+  if (t.riscos.length) h += '<section class="sec"><h2>Riscos e oportunidades</h2><p class="sec-sub">Do mais grave para a oportunidade.</p><div class="grid3">' +
+    t.riscos.slice().sort((a, b) => Object.keys(NIVEL).indexOf(a.nivel) - Object.keys(NIVEL).indexOf(b.nivel)).map(x => { const n = NIVEL[x.nivel] || NIVEL.moderado;
+      return '<article class="card risco ' + esc(x.nivel) + '"><span class="chip ' + n[0] + '">' + n[1] + '</span><h3>' + rich(x.titulo) + '</h3><p>' + rich(x.texto) + '</p></article>'; }).join('') + '</div></section>';
+  h += recCurta('Leve este plano pro seu contador antes de agir: ele ajusta ao seu caso e ao seu perfil de risco.');
+  h += proximo('contador', 'Ver as perguntas pro contador e a cláusula');
+  $('#pg-plano').innerHTML = h;
+}
+
+function textoPerguntas(){ return 'Perguntas pro meu contador sobre a Reforma Tributária (' + (D.negocio.nome || '') + ')\n\n' + D.textos.perguntas_contador.map((x, i) => (i + 1) + '. ' + String(x).replace(/<\/?[bi]>/g, '')).join('\n'); }
+function textoClausula(){ return String(D.textos.clausula_reequilibrio || '').replace(/<\/?[bi]>/g, ''); }
+function renderContador(){
+  tela();
+  const t = D.textos;
+  let h = recBase() + '<section class="sec"><div class="copiar-linha"><h2>Perguntas pro seu contador</h2><button class="btn sm no-print" type="button" data-copia="perguntas">Copiar as perguntas</button></div><p class="sec-sub">Leve na próxima conversa. São as que mudam a sua decisão antes de 01/01/2027.</p>' +
+    (t.perguntas_contador.length ? '<ol class="perguntas">' + t.perguntas_contador.map(x => '<li><span>' + rich(x) + '</span></li>').join('') + '</ol>' : '<p class="mudo">Peça ao Claude as perguntas pro seu contador.</p>') + '</section>';
+  h += '<section class="sec"><div class="copiar-linha"><h2>' + termo('clausula', 'Cláusula de reequilíbrio tributário') + '</h2><button class="btn sm no-print" type="button" data-copia="clausula">Copiar a cláusula</button></div><p class="sec-sub">Rascunho pra contratos e propostas com preço fechado. Ajuste os nomes e os números e peça pro seu advogado revisar.</p>' +
+    (t.clausula_reequilibrio ? '<div class="clausula">' + String(t.clausula_reequilibrio).split(/\n\s*\n/).map(p => '<p>' + rich(p) + '</p>').join('') + '</div>' : '<p class="mudo">Peça ao Claude o rascunho da cláusula.</p>') +
+    '<p class="aviso-ia" style="margin-top:14px"><b>Não substitui advogado nem contador.</b> É um rascunho pra começar a conversa. Contrato assinado só muda com aditivo que as 2 partes assinam.</p></section>';
+  if (t.pontos_a_confirmar.length) h += '<section class="sec"><h2>Pontos a confirmar</h2><p class="sec-sub">O que ainda depende de regulamentação, decisão do STF ou de um número seu.</p><div class="card"><ul class="lista">' + t.pontos_a_confirmar.map(x => '<li>' + rich(x) + '</li>').join('') + '</ul></div></section>';
+  h += '<section class="sec"><div class="card"><h2>Peça ao Claude</h2><p class="sec-sub">O botão copia o pedido com os seus números. Cole no chat.</p><div style="display:grid;gap:8px">' +
+    [['aviso', 'Aviso de reajuste pros clientes'], ['aditivo', 'Aditivo pros contratos que já estão assinados'], ['contador', 'Roteiro da reunião com o contador'], ['fornecedores', 'Mensagem pros fornecedores sobre crédito e nota']].map(([k, n]) => '<button class="btn contorno pedido" type="button" data-pedir="' + k + '">' + n + '</button>').join('') + '</div></div></section>';
+  h += proximo('dados', 'Ver e corrigir os seus dados');
+  $('#pg-contador').innerHTML = h;
+}
+
+const CAMPOS = [
+  ['financeiro', 'faturamento_mensal', 'Faturamento por mês (R$)', 'Média dos últimos 12 meses.', 0],
+  ['financeiro', 'margem_liquida_pct', 'Margem líquida (%)', 'Lucro líquido sobre o faturamento. Na DRE de Donos é a última linha.', 1],
+  ['financeiro', 'icms_iss_pct', 'ICMS e ISS sobre a venda (% do faturamento)', 'ICMS efetivo (comércio, indústria) ou ISS (serviço). Fica fora da base da CBS até 2032.', 2],
+  ['financeiro', 'irpj_csll_pct', 'IRPJ e CSLL (%)', 'Presumido: % do faturamento. Real: % do lucro (padrão 34%). Simples: não se aplica.', 2],
+  ['vendas', 'pct_pf', 'Vendas pra pessoa física (%)', 'O resto é venda pra empresa.', 0],
+  ['vendas.clientes_pj', 'real', 'Clientes empresa no Lucro Real (%)', 'Do que você vende pra empresa.', 0],
+  ['vendas.clientes_pj', 'presumido', 'Clientes empresa no Presumido (%)', 'Do que você vende pra empresa.', 0],
+  ['vendas.clientes_pj', 'simples', 'Clientes empresa no Simples (%)', 'Do que você vende pra empresa.', 0],
+  ['vendas', 'contratos_preco_fechado_pct', 'Faturamento em preço fechado (%)', 'Contratos e propostas que passam de 2027 sem cláusula.', 0],
+  ['vendas', 'pct_recebido_split', 'Recebido de empresa por Pix, boleto, TED (%)', 'É o que o split payment pega primeiro.', 0],
+  ['vendas', 'credito_cliente_real_hoje_pct', 'Crédito de PIS e Cofins que o cliente no Real toma hoje (% do preço)', '9,25 se o que você vende é insumo pra ele; 0 se não é (consultoria e treinamento, em geral).', 2],
+  ['compras', 'creditaveis_2027_pct', 'Compras com crédito em 2027 (% do faturamento)', 'Mercadoria, insumo, serviço, aluguel, software de fornecedor no regime regular.', 1],
+  ['compras', 'creditaveis_hoje_pct', 'Compras com crédito hoje (% do faturamento)', 'Só conta no Lucro Real.', 1],
+  ['compras', 'de_fornecedor_simples_pct', 'Dessas, de fornecedor do Simples (%)', 'Ele só passa o crédito do que pagou no DAS.', 0],
+  ['compras', 'credito_fornecedor_simples_pct', 'Crédito do fornecedor do Simples (% da compra)', 'Estimativa: depende do anexo e da faixa dele.', 1],
+  ['compras', 'icms_iss_nas_compras_pct', 'ICMS ou ISS dentro das compras (% da compra)', 'Sai da base da CBS do fornecedor e diminui o seu crédito. Mercadoria com ICMS: uns 10% a 18%.', 1],
+  ['financeiro', 'pis_cofins_das_pct', 'PIS e Cofins dentro do DAS (% do faturamento)', 'Só no Simples. O contador tem esse número.', 2],
+  ['financeiro', 'prazo_recolhimento_dias', 'Dias entre vender e pagar o imposto', 'Hoje, em média. Padrão: 45.', 0]
+];
+function pegar(caminho){ return caminho.split('.').reduce((o, k) => (o || {})[k], D); }
+const TERMO_CAMPO = {margem_liquida_pct: 'margem', icms_iss_pct: 'icms_iss', pct_recebido_split: 'split', creditaveis_2027_pct: 'credito', pis_cofins_das_pct: 'pis_cofins'};
+function renderDados(){
+  tela();
+  const t = D.textos, est = new Set(D.estimados);
+  const fid = (g, k) => 'f-' + (g + '-' + k).replace(/[^a-z0-9_-]/gi, '-');
+  let h = '<section class="sec"><div class="tabela-topo" style="padding:0 0 10px;border:0"><h2 style="margin:0">Seus dados</h2>' + (S.editado ? '<button class="btn contorno sm no-print" type="button" id="bt-reset">Voltar aos números originais</button>' : '') + '</div><p class="sec-sub">Tudo o que o sistema usa pra calcular.</p>' +
+    '<p class="dados-dica no-print"><span class="ast" aria-hidden="true"></span><span><b>Toque num número pra corrigir.</b> Ao sair do campo, todas as abas recalculam e a sua edição fica salva. <span class="est">estimado</span> marca o número que o Claude estimou pela faixa do segmento: vale conferir.</span></p><div class="campos">' +
+    CAMPOS.filter(c => !(c[1] === 'pis_cofins_das_pct' && !ehSimples()) && !(c[1] === 'creditaveis_hoje_pct' && C.regime !== 'real') && !((c[1] === 'icms_iss_pct' || c[1] === 'irpj_csll_pct') && ehSimples())).map(([g, k, n, d, casas]) => { const v = (pegar(g) || {})[k], id = g + '.' + k, tk = TERMO_CAMPO[k];
+      return '<div class="campo"><div class="campo-top"><label for="' + fid(g, k) + '">' + esc(n) + '</label>' + (tk ? soQ(tk) : '') + (est.has(id) ? '<span class="est">estimado</span>' : '') + '</div><input class="vin" id="' + fid(g, k) + '" data-g="' + esc(g) + '" data-k="' + esc(k) + '" inputmode="decimal" autocomplete="off" value="' + (v == null || v === '' ? '' : (casas === 2 ? nf2 : casas === 1 ? nf1 : nf0).format(v)) + '" placeholder="sem dado"><small>' + esc(d) + '</small></div>'; }).join('') +
+    '<div class="campo"><div class="campo-top"><label for="f-regime">Regime de hoje</label></div><select id="f-regime" data-sel="negocio.regime_tributario">' + Object.keys(REGIME).map(k => '<option value="' + k + '"' + (C.regime === k ? ' selected' : '') + '>' + REGIME[k] + '</option>').join('') + '</select><small>Muda o imposto de hoje.</small></div>' +
+    '<div class="campo"><div class="campo-top"><label for="f-reducao">Redução de alíquota do seu setor</label>' + soQ('aliquota') + '</div><select id="f-reducao" data-sel="tributos.reducao_pct">' + REDUCOES.map(([v, n]) => '<option value="' + v + '"' + (Math.round(C.red) === v ? ' selected' : '') + '>' + n + (C.seg.nome && v === Math.round(nz(C.seg.reducao, 0)) ? ' · padrão do seu segmento' : '') + '</option>').join('') + '</select><small>' + esc(C.seg.nome ? 'Segmento: ' + C.seg.nome + '. ' : '') + 'Confirme o enquadramento com o contador.</small></div>' +
+    (ehSimples() ? '<div class="campo"><div class="campo-top"><label for="f-simples">No Simples, em 2027</label>' + soQ('simples_hibrido') + '</div><select id="f-simples" data-sel="tributos.simples_opcao"><option value="das"' + (C.opcao === 'das' ? ' selected' : '') + '>Fico no DAS</option><option value="regular"' + (C.opcao === 'regular' ? ' selected' : '') + '>Recolho IBS e CBS por fora</option></select><small>Cancelar o regime regular: até ' + dataBR(C.R.prazo_simples) + '.</small></div>' : '') +
+    '</div></section>';
+  if (t.premissas.length) h += '<section class="sec"><h2>Premissas</h2><p class="sec-sub">O que entrou no cálculo sem ser um número exato seu.</p><div class="card"><ul class="lista">' + t.premissas.map(x => '<li>' + rich(x) + '</li>').join('') + '</ul></div></section>';
+  h += '<section class="sec"><h2>Fontes</h2><p class="sec-sub">Lei conferida em ' + dataBR(C.R.data_referencia) + '. Confira se mudou antes de decidir.</p>' + (t.fontes.length ? '<ul class="fontes">' + t.fontes.map(f => '<li>' + (f.url ? '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.titulo) + '</a>' : esc(f.titulo)) + (f.data ? ' · ' + esc(f.data) : '') + '</li>').join('') + '</ul>' : '') +
+    '<p class="sec-sub" style="max-width:none;margin-top:12px">Como o sistema calcula: PIS e Cofins de hoje (3,65% no Presumido; 9,25% menos crédito no Real; a parte do DAS no Simples) contra CBS e IBS de teste em 2027 (' + nf2.format(C.t) + '% por fora do preço nas suas vendas, sem o ICMS e o ISS na base, menos o crédito das compras pela alíquota cheia de ' + nf2.format(C.tc) + '%). Mesmo volume de venda, fornecedores mantendo o preço final. ICMS, ISS e o IRPJ e a CSLL do Presumido seguem na mesma % do que o cliente paga (hipótese conservadora: se a CBS sair da base deles, a conta melhora). No Real, o IR e a CSLL caem junto com o lucro. O split payment é uma estimativa do capital de giro em jogo, não do imposto a mais. É uma recomendação base: não substitui contador nem advogado.</p></section>';
+  $('#pg-dados').innerHTML = h;
+}
+
+/* ---------- 5. ações e partida ---------- */
+function renderHead(){
+  const n = D.negocio;
+  $('#h-negocio').textContent = n.nome || 'Seu negócio';
+  $('#h-sub').innerHTML = [esc(n.segmento), esc(n.cidade_uf), '<span class="termo">' + REGIME[C.regime] + qb(C.regime, REGIME[C.regime]) + '</span>', C.pf >= 95 ? 'vende pra pessoa física' : C.pf <= 5 ? 'vende pra empresa' : pct(C.pj, 0) + ' das vendas pra empresa'].filter(Boolean).join(' · ');
+  $('#h-eyebrow').textContent = 'Sistema da Reforma · CBS em 2027';
+  $('#aviso').innerHTML = '<span class="ast" aria-hidden="true"></span><span><b>Recomendação base feita por IA</b>, com a lei conferida em <span class="data">' + esc(dataBR(C.R.data_referencia)) + '</span>. Toda decisão passa pelo seu contador.</span>';
+  const g = SEED.geradoEm ? new Date(SEED.geradoEm) : null;
+  $('#rodape-info').textContent = ['Sistema da Reforma', 'layout ' + ((document.querySelector('meta[name="sistema-reforma-layout"]') || {}).content || ''), g && !isNaN(g) ? 'análise de ' + g.toLocaleDateString('pt-BR') : '', 'valores em R$ por mês'].filter(Boolean).join(' · ');
+  document.title = 'Sistema da Reforma · ' + (n.nome || 'Seu negócio');
+  $$('.cen-bt').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cen === S.cen)));
+}
+function mostrarAba(){
+  $$('.pagina').forEach(p => { p.hidden = p.id !== 'pg-' + S.aba; });
+  fecharPop(true);
+  $$('.tab').forEach(t => { const on = t.dataset.aba === S.aba; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+  const at = $('.tab[aria-selected="true"]'); if (at && at.scrollIntoView && window.innerWidth < 760) { try { at.scrollIntoView({block: 'nearest', inline: 'center'}); } catch (e) {} }
+}
+function tudo(){ fecharPop(true); C = calc(D); renderHead(); renderImpacto(); renderCs(); renderPreco(); renderPlano(); renderContador(); renderDados(); mostrarAba(); setSalvo(); }
+function refrescarMenosDados(){ fecharPop(true); C = calc(D); renderHead(); renderImpacto(); renderCs(); renderPreco(); renderPlano(); renderContador(); mostrarAba(); setSalvo(); }
+
+function textoParaClaude(pedido){
+  const P = {
+    aviso: 'Escreva o aviso de reajuste pros meus clientes por causa da CBS em 01/01/2027, curto e transparente, com o percentual do meu Sistema da Reforma.',
+    aditivo: 'Escreva o aditivo de reequilíbrio tributário pros contratos que já estão assinados, a partir da cláusula do meu Sistema da Reforma.',
+    contador: 'Monte o roteiro da reunião com o meu contador: o que levar, as perguntas do sistema e o que ele precisa ajustar em nota, cadastro e preço.',
+    fornecedores: 'Escreva a mensagem pros meus fornecedores perguntando o regime deles em 2027 e pedindo nota com CBS destacada.'
+  };
+  const r = R0();
+  const tri = Object.assign({}, D.tributos); delete tri.segmento_info;
+  const resumo = {negocio: D.negocio, financeiro: D.financeiro, vendas: D.vendas, compras: D.compras, tributos: tri, cenario: S.cen,
+    resultado: C.calculavel ? {imposto_hoje: Math.round(C.I0), imposto_2027: Math.round(r.I1), diferenca_mes: Math.round(r.delta), margem_hoje: +C.m0.toFixed(1), margem_2027: +r.m1.toFixed(1),
+      preco_para_manter_margem_pct: r.pM == null ? null : +r.pM.toFixed(1), preco_para_manter_lucro_pct: r.pL == null ? null : +r.pL.toFixed(1), reajuste_escolhido_pct: S.reajuste} : 'regime específico: o sistema não calcula, levar ao contador',
+    plano_feito: Object.keys(S.checks).filter(k => S.checks[k])};
+  return (pedido ? P[pedido] : 'Revise o meu Sistema da Reforma com os números abaixo, que estão no meu painel agora, e me diga o que mudou na recomendação.') +
+    '\n\nUse a skill Consultor da Reforma Tributária do Manual de Donos. Dados do meu Sistema da Reforma:\n\n' + JSON.stringify(resumo, null, 1);
+}
+async function copiarTexto(t, ok){
+  try { await navigator.clipboard.writeText(t); toast(ok || 'Copiado. Cole no chat com o Claude.', 3500); }
+  catch (e) {
+    const m = $('#modal');
+    m.innerHTML = '<div class="modal-box" role="dialog" aria-modal="true" aria-label="Copiar"><h2>Copie o texto</h2><p class="sec-sub" style="margin:0">Selecione tudo e copie.</p><textarea readonly></textarea><button class="btn" type="button" data-fechar>Fechar</button></div>';
+    m.hidden = false; const ta = $('textarea', m); ta.value = t; ta.focus(); ta.select();
+  }
+}
+let EMBUTIDO = false; try { EMBUTIDO = window.self !== window.top; } catch (e) { EMBUTIDO = true; }
+function confirmar(inp){
+  const v = lerNumero(inp.value), g = pegar(inp.dataset.g);
+  if (v === undefined) { toast('Não entendi esse número. Use só algarismos, como 2500 ou 2,5 mil.'); tudo(); return; }
+  if (!g || g[inp.dataset.k] === v) return;
+  g[inp.dataset.k] = v; S.editado = true; salvar(); refrescarMenosDados();
+  if (!$('#bt-reset')) renderDados();
+  toast('Recalculado: todas as abas já usam o número novo.');
+}
+function selecionar(el){
+  const [g, k] = el.dataset.sel.split('.'); D[g] = D[g] || {};
+  D[g][k] = k === 'reducao_pct' ? Number(el.value) : el.value; S.editado = true; salvar(); tudo();
+}
+function ligar(){
+  if (EMBUTIDO) $('#bt-print').hidden = true;
+  document.addEventListener('click', ev => {
+    const t = ev.target.closest('button, [data-fechar]');
+    if (!$('#pop').hidden && !ev.target.closest('#pop') && !(t && t.classList.contains('q'))) fecharPop(true);
+    if (!t) { if (ev.target.id === 'modal') ev.target.hidden = true; return; }
+    if ('popx' in t.dataset) { fecharPop(); return; }
+    if (t.classList.contains('q')) { ev.preventDefault(); abrirPop(t); return; }
+    if (t.classList.contains('tab') || t.dataset.ir) { S.aba = t.dataset.aba || t.dataset.ir; mostrarAba(); window.scrollTo({top: 0}); if (t.dataset.ir) { const at = $('.tab[aria-selected="true"]'); if (at) try { at.focus({preventScroll: true}); } catch (e) {} } }
+    else if (t.dataset.cen) { S.cen = t.dataset.cen; S.reajuste = null; salvar(); tudo(); }
+    else if (t.id === 'bt-copiar') copiarTexto(textoParaClaude());
+    else if (t.dataset.pedir) copiarTexto(textoParaClaude(t.dataset.pedir));
+    else if (t.dataset.copia === 'perguntas') copiarTexto(textoPerguntas(), 'Perguntas copiadas. Cole no WhatsApp ou no e-mail do contador.');
+    else if (t.dataset.copia === 'clausula') copiarTexto(textoClausula(), 'Cláusula copiada. Cole no contrato e mande pro advogado revisar.');
+    else if (t.dataset.reaj != null) { S.reajuste = Number(t.dataset.reaj); salvar(); renderPreco(); }
+    else if (t.id === 'bt-print') window.print();
+    else if (t.id === 'bt-reset') { const ch = S.checks; D = normalizar(SEED); S.checks = ch; S.editado = false; S.reajuste = null; salvar(); tudo(); toast('Números originais de volta.'); }
+    else if ('fechar' in t.dataset) $('#modal').hidden = true;
+  });
+  document.addEventListener('change', ev => {
+    const t = ev.target;
+    if (t.dataset && t.dataset.check) { const id = t.dataset.check; S.checks[id] = t.checked; salvar(); renderPlano(); const v = $('[data-check="' + id + '"]'); if (v) try { v.focus({preventScroll: true}); } catch (e) {} }
+    else if (t.dataset && t.dataset.sel) selecionar(t);
+    else if (t.id === 'sim-r') { S.reajuste = Number(t.value); salvar(); renderPreco(); }
+  });
+  document.addEventListener('input', ev => {
+    const t = ev.target;
+    if (t.id === 'sim-r') { const s = R0().lucroCom(Number(t.value)); $('#sim-o').textContent = maisPct(Number(t.value)); const ks = $$('#pg-preco .sim .kpi-num'); if (ks[0]) ks[0].innerHTML = nf1.format(s.margem) + '<small>%</small>'; if (ks[1]) ks[1].innerHTML = bigReais(s.lucro); }
+  });
+  window.addEventListener('resize', posicionarPop);
+  document.addEventListener('focusin', ev => { if (ev.target.classList && ev.target.classList.contains('vin')) setTimeout(() => { try { ev.target.select(); } catch (e) {} }, 0); });
+  document.addEventListener('focusout', ev => { if (ev.target.classList && ev.target.classList.contains('vin')) confirmar(ev.target); });
+  document.addEventListener('keydown', ev => {
+    const t = ev.target;
+    if (ev.key === 'Escape' && !$('#pop').hidden) { fecharPop(); return; }
+    if (ev.key === 'Escape' && !$('#modal').hidden) $('#modal').hidden = true;
+    if (t.classList && t.classList.contains('tab') && (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft' || ev.key === 'Home' || ev.key === 'End')) {
+      ev.preventDefault(); const ts = $$('.tab'), i = ts.indexOf(t);
+      const n = ev.key === 'Home' ? 0 : ev.key === 'End' ? ts.length - 1 : (i + (ev.key === 'ArrowRight' ? 1 : -1) + ts.length) % ts.length;
+      S.aba = ts[n].dataset.aba; mostrarAba(); ts[n].focus();
+    }
+    if (ev.key === 'Enter' && t.classList && t.classList.contains('vin')) { ev.preventDefault(); const todos = $$('#pg-dados .vin'), i = todos.indexOf(t); if (todos[i + 1]) todos[i + 1].focus(); else t.blur(); }
+  });
+}
+function iniciar(){
+  try { SEED = JSON.parse($('#dados').textContent); } catch (e) { SEED = null; }
+  if (!SEED || !SEED.negocio || !SEED.financeiro || !num(SEED.financeiro.faturamento_mensal)) {
+    $('main').innerHTML = '<div class="card"><h2>Os números deste sistema não carregaram</h2><p class="sec-sub" style="margin:6px 0 0">Volte ao chat e peça ao Claude: "monta o meu sistema da reforma tributária com o consultor da reforma". Se você abriu o arquivo de modelo, ele ainda está sem dados.</p></div>';
+    $('#salvo').hidden = true; $$('.top-acoes .btn, .nav').forEach(b => { b.hidden = true; }); return;
+  }
+  D = normalizar(SEED);
+  ligar(); tudo(); iniciarSalvamento();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();
+</script>
+</body>
+</html>

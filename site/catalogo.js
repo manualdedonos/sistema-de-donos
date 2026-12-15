@@ -125,8 +125,8 @@ export const SKILLS = [
   {
     "nome": "Reforma Tributária",
     "area": "Finanças",
-    "paraQue": "Explica o impacto da reforma no seu negócio e monta o plano de ação.",
-    "exemplo": "Como a reforma tributária afeta o meu negócio?"
+    "paraQue": "Monta o seu Sistema da Reforma: o impacto da CBS em 2027 no preço, na margem, nos contratos e no caixa, com o plano de ação.",
+    "exemplo": "Monta o meu sistema da reforma tributária com o consultor da reforma."
   },
   {
     "nome": "Diretor Financeiro",

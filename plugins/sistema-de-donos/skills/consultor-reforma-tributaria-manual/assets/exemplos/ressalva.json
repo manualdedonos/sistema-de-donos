@@ -1,0 +1,246 @@
+{
+ "negocio": {
+  "nome": "Ressalva",
+  "segmento": "Varejo de moda masculina: 3 lojas em shopping e e-commerce",
+  "atividade": "comercio",
+  "cidade_uf": "São Paulo, SP",
+  "regime_tributario": "presumido"
+ },
+ "financeiro": {
+  "faturamento_mensal": 833333,
+  "margem_liquida_pct": 10,
+  "icms_iss_pct": 9,
+  "irpj_csll_pct": 3.08,
+  "prazo_recolhimento_dias": 45
+ },
+ "vendas": {
+  "pct_pf": 100,
+  "contratos_preco_fechado_pct": 0,
+  "pct_recebido_split": 0
+ },
+ "compras": {
+  "creditaveis_2027_pct": 42.5,
+  "de_fornecedor_simples_pct": 35,
+  "credito_fornecedor_simples_pct": 2,
+  "icms_iss_nas_compras_pct": 10
+ },
+ "tributos": {
+  "segmento": "varejo",
+  "reducao_pct": 0
+ },
+ "cenarios": {
+  "conservador": {
+   "mult_credito": 0.7,
+   "nota": "Crédito 30% menor: mais confecção no DAS, nota sem CBS, aluguel e taxas sem crédito."
+  },
+  "base": {
+   "mult_credito": 1,
+   "nota": "42,5% do faturamento em compras com crédito: mercadoria (36%), marketing, parte do aluguel, das taxas e das outras despesas."
+  },
+  "favoravel": {
+   "mult_credito": 1.2,
+   "nota": "Crédito amplo pegando mais taxa de cartão e marketplace, e confecção indo pro regime regular."
+  }
+ },
+ "estimados": [
+  "compras.creditaveis_2027_pct",
+  "compras.de_fornecedor_simples_pct",
+  "compras.credito_fornecedor_simples_pct",
+  "compras.icms_iss_nas_compras_pct"
+ ],
+ "estrategia": {
+  "resumo_em_uma_frase": "Sem mexer no preço, a CBS tira R$ 19,5 mil por mês do lucro e a margem cai de 10% pra 7,7%. A recomendação base é um reajuste médio de 3,4% na coleção de outono pra manter a margem. Antes disso, cobre nota com CBS de todo fornecedor: crédito perdido pesa tanto quanto o reajuste.",
+  "preco_2027": "Recomendação base: reajuste médio de 3,4% pra manter a margem de 10% (2,9% pra manter o lucro em R$). Entre com o preço novo na coleção de outono, não no meio da liquidação de janeiro, e reajuste mais as peças que vendem pelo estilo do que as de preço de entrada. Etiqueta sempre com o preço final. O quanto repassar e quando é decisão sua com o contador, de acordo com o risco de venda que você aceita correr."
+ },
+ "textos": {
+  "recomendacao_base": "Este sistema é uma <b>recomendação base</b>, feita por IA com os números da planilha e a lei conferida em 14/12/2026. O reajuste de 3,4% é um ponto de partida, não uma decisão. <b>Valide preço, cadastro de produto e fornecedores com o seu contador</b>: ele vai olhar as notas, a classificação de cada produto e, principalmente, o <b>seu perfil de risco</b>, quanto de venda você aceita arriscar com o reajuste e quanta discussão com o Fisco topa ter.",
+  "diagnostico": [
+   "<b>Carga.</b> Hoje a Ressalva paga PIS e Cofins cumulativos de 3,65% no Lucro Presumido: R$ 30,4 mil por mês. Em 2027 entra a CBS de 10,4% mais 0,1% de IBS em teste, por fora do preço e calculada sem o ICMS. O débito vai a R$ 72,1 mil e o crédito da mercadoria e das outras compras abate R$ 22,2 mil. O imposto sobre a venda vai a R$ 49,9 mil: R$ 19,5 mil a mais por mês, 2,3% do preço. Sem reajuste, a margem cai de 10% pra 7,7%.",
+   "<b>Crédito.</b> Vocês vendem só pra pessoa física, então o crédito que importa é o das compras. 35% delas (estimado) vêm de confecção do Simples, que só passa o que pagou no DAS. Cada fornecedor que vai pro regime regular ou troca por um que gera crédito cheio melhora a conta. Em 2027 mudar pro Lucro Real não muda a CBS: ela é igual nos 2 regimes.",
+   "<b>Caixa.</b> O split payment começa só entre empresas e sem cartão: não pega a venda da loja em 2027. O risco de caixa é outro: a CBS de R$ 49,9 mil vence todo mês, no último dia útil do mês seguinte, e precisa estar separada.",
+   "<b>Pode melhorar.</b> Duas discussões abertas não entram na conta: o ICMS sobre a CBS (São Paulo diz que entra; o TJSP suspendeu as liminares contra) e o IRPJ e a CSLL do Presumido sobre a CBS. Juntas valem até R$ 8,7 mil por mês."
+  ],
+  "cs": {
+   "carga": "Peça ao contador a conta da CBS com as notas de 2026 e o cadastro de cada produto (NCM) certo no PDV e no e-commerce antes de 01/01/2027.",
+   "credito": "Pergunte a cada confecção o regime de 2027 e negocie desconto com quem fica no DAS. A partir de 01/01, compra só com nota com CBS destacada.",
+   "contrato": "Sem contrato de preço fechado com cliente. Revise o contrato de aluguel dos shoppings: o aluguel passa a ter CBS com redução de 70%.",
+   "caixa": "Separe a CBS de cada mês numa conta própria: R$ 49,9 mil por mês no cenário base, vencendo no último dia útil do mês seguinte."
+  },
+  "riscos": [
+   {
+    "nivel": "critico",
+    "titulo": "Margem cai de 10% pra 7,7% se nada mudar",
+    "texto": "R$ 19,5 mil por mês, R$ 233,7 mil por ano, saem do lucro com o preço de hoje."
+   },
+   {
+    "nivel": "alto",
+    "titulo": "Crédito perdido em fornecedor do Simples",
+    "texto": "No cenário conservador o imposto vai a R$ 56,5 mil por mês. Cada nota sem CBS é margem que some."
+   },
+   {
+    "nivel": "alto",
+    "titulo": "Cadastro de produto e PDV",
+    "texto": "Produto com NCM errado ou PDV sem CBS em 01/01/2027 gera nota errada nas 3 lojas e no e-commerce."
+   },
+   {
+    "nivel": "moderado",
+    "titulo": "Calendário ainda em disputa no STF",
+    "texto": "ADI 8.053 e a ação da CNS estão sem decisão até 14/12/2026. A Receita mantém 01/01/2027."
+   },
+   {
+    "nivel": "oportunidade",
+    "titulo": "Até R$ 8,7 mil por mês em discussões abertas",
+    "texto": "ICMS e IRPJ e CSLL do Presumido calculados sem a CBS. Fica fora da conta até a lei ou a Justiça resolverem."
+   }
+  ],
+  "plano": {
+   "agora": [
+    {
+     "acao": "Levar este sistema ao contador e validar as premissas estimadas, o reajuste e o seu perfil de risco",
+     "quem": "Sócios e contador",
+     "quando": "até 18/12/2026"
+    },
+    {
+     "acao": "Conferir NCM de cada produto e se o PDV e o e-commerce saem com CBS e IBS de teste em 01/01/2027",
+     "quem": "Financeiro e TI",
+     "quando": "até 23/12/2026"
+    },
+    {
+     "acao": "Mandar mensagem a todas as confecções pedindo o regime de 2027 e nota com CBS destacada",
+     "quem": "Compras",
+     "quando": "até 23/12/2026"
+    },
+    {
+     "acao": "Conferir se o STF decidiu a ADI 8.053 ou a ação da CNS antes de mexer no preço",
+     "quem": "Contador",
+     "quando": "até 30/12/2026"
+    }
+   ],
+   "proximos_90_dias": [
+    {
+     "acao": "Definir o reajuste da coleção de outono com o contador, peça por peça",
+     "quem": "Sócios e compras",
+     "quando": "até fev/2027"
+    },
+    {
+     "acao": "Negociar desconto com fornecedor que fica no DAS ou trocar por quem gera crédito cheio",
+     "quem": "Compras",
+     "quando": "até mar/2027"
+    },
+    {
+     "acao": "Fechar janeiro e comparar o imposto real com este sistema",
+     "quem": "Financeiro e contador",
+     "quando": "fev/2027"
+    },
+    {
+     "acao": "Revisar o contrato de aluguel dos shoppings com a CBS da locação",
+     "quem": "Sócios e advogado",
+     "quando": "até mar/2027"
+    }
+   ],
+   "antes_de_cada_fase": [
+    {
+     "acao": "Antes do 2º semestre de 2027: ver quais confecções podem optar pelo regime regular na próxima janela do Simples (prevista pra mar/2027, [VERIFICAR])",
+     "quem": "Compras",
+     "quando": "fev/2027"
+    },
+    {
+     "acao": "Antes de 2028: refazer o preço com a CBS que o Senado fixar pra 2028",
+     "quem": "Sócios e contador",
+     "quando": "out/2027"
+    },
+    {
+     "acao": "Antes de 2029: refazer a conta com o IBS entrando no lugar do ICMS, quando a alíquota do IBS sair",
+     "quem": "Contador",
+     "quando": "2028"
+    },
+    {
+     "acao": "Antes de 2033: revisar contratos de aluguel e de fornecimento pro modelo completo",
+     "quem": "Advogado",
+     "quando": "2032"
+    }
+   ]
+  },
+  "monitorar": [
+   "STF: ADI 8.053 e a ação da CNS, sem decisão até 14/12/2026.",
+   "ICMS sobre a CBS em São Paulo: TJSP suspendeu as liminares a favor do contribuinte em 09/11/2026.",
+   "Regime de 2027 de cada confecção fornecedora.",
+   "Atos conjuntos da Receita e do Comitê Gestor que saem até o fim de dezembro de 2026."
+  ],
+  "perguntas_contador": [
+   "O sistema estima a CBS de 2027 em R$ 49,9 mil por mês contra R$ 30,4 mil de PIS e Cofins hoje. Você chega no mesmo número com as nossas notas de 2026?",
+   "Quais compras geram crédito? O sistema usou 42,5% do faturamento: mercadoria, marketing e parte do aluguel, das taxas e das outras despesas.",
+   "Quanto crédito a confecção do Simples passa na nota? O sistema usou 2% da compra.",
+   "Reajuste médio de 3,4% (manter a margem) ou de 2,9% (manter o lucro em R$): qual faz sentido pro nosso risco de venda?",
+   "O ICMS de São Paulo vai incidir sobre a CBS? Vale entrar com ação ou o risco não compensa pra nós?",
+   "O PDV, o e-commerce e o cadastro de NCM estão prontos pra nota com CBS em 01/01/2027?",
+   "Ficar no Presumido ou ir pro Real em 2027? A CBS é igual nos 2; a diferença fica no IRPJ e na CSLL."
+  ],
+  "clausula_reequilibrio": "<b>Cláusula X. Reequilíbrio tributário.</b> Os preços deste contrato de fornecimento foram fixados considerando os tributos vigentes na data da assinatura. Se houver criação, extinção ou alteração de tributo, alíquota, base de cálculo ou regime de apuração que afete o preço das mercadorias, inclusive a substituição de PIS e Cofins pela Contribuição sobre Bens e Serviços (CBS) e pelo Imposto sobre Bens e Serviços (IBS) prevista na Emenda Constitucional 132/2023 e na Lei Complementar 214/2025, os preços serão revistos para restabelecer o equilíbrio econômico-financeiro original, para mais ou para menos.\n\n<b>Parágrafo 1º.</b> A partir de 01/01/2027, o fornecedor emitirá nota fiscal com CBS e IBS destacados, nas alíquotas vigentes na data de cada fato gerador, e informará por escrito qualquer mudança de regime (Simples Nacional, regime regular) com 30 dias de antecedência.\n\n<b>Parágrafo 2º.</b> Se o fornecedor deixar de destacar a CBS e o IBS ou mudar de regime de forma que reduza o crédito do comprador, as partes renegociarão o preço em até 30 dias.\n\n<b>Parágrafo 3º.</b> Se as partes não chegarem a acordo em 30 dias, qualquer uma pode encerrar o fornecimento sem multa, pagos os pedidos já entregues.",
+  "pontos_a_confirmar": [
+   "[VERIFICAR] STF: ADI 8.053 (CNA, CNC e CNT) e a ação da CNS de 09/12/2026. Sem decisão até 14/12/2026.",
+   "[VERIFICAR] ICMS sobre a CBS: São Paulo e Paraná dizem que entra; há liminares contra, suspensas pelo TJSP em 09/11/2026. O sistema supõe que entra (conservador).",
+   "[VERIFICAR] IRPJ e CSLL do Presumido sobre a CBS: tese de que fica fora da receita bruta, sem posição da Receita. O sistema supõe que entra.",
+   "[VERIFICAR] Compras com crédito (42,5%), fornecedor do Simples (35%), crédito que ele passa (2%) e ICMS dentro das compras (10%): estimados a partir da DRE.",
+   "[VERIFICAR] Crédito da taxa de cartão e da comissão do marketplace: o sistema contou metade."
+  ],
+  "premissas": [
+   "Empresa fictícia da planilha oficial da aula (Manual de IA Nº 35). DRE, faturamento, margem, regime, ICMS efetivo e IRPJ/CSLL vêm da planilha.",
+   "Compras com crédito (42,5%): mercadoria 36%, marketing 2,5%, aluguel 1,6% (só a parte de aluguel, com a redução de 70%), metade das taxas de cartão e e-commerce 1,4% e outras 1,0%. A classificação é estimada.",
+   "100% da venda é pra pessoa física (lojas e e-commerce), sem contrato de preço fechado.",
+   "Mesmo volume de venda e fornecedores mantendo o preço final. ICMS e IRPJ/CSLL do Presumido seguem na mesma % do que o cliente paga."
+  ],
+  "fontes": [
+   {
+    "titulo": "Agência Senado: Senado fixa em 10,5% a alíquota de referência da CBS pra 2027 (PRS 76/2026)",
+    "url": "https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027",
+    "data": "09/12/2026"
+   },
+   {
+    "titulo": "Resolução do Senado nº 61/2026 (DOU de 11/12/2026): CBS de 10,5% e redutor de 39,7% nas compras públicas",
+    "url": "https://portaldori.com.br/2026/12/14/senado-fixa-em-105-a-aliquota-de-referencia-da-cbs-para-2027-e-em-397-o-redutor-das-compras-publicas/",
+    "data": "14/12/2026"
+   },
+   {
+    "titulo": "LC 214/2025, texto atualizado com a LC 227/2026 (Câmara dos Deputados): arts. 12, 47 a 52, 127 a 130, 344 e 347",
+    "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.pdf",
+    "data": "conferido em 14/12/2026"
+   },
+   {
+    "titulo": "Regulamento da CBS (Decreto 12.955/2026, atualizado pelo Decreto 13.194/2026): vencimento no último dia útil do mês seguinte (art. 45)",
+    "url": "https://www2.camara.leg.br/legin/fed/decret/2026/decreto-12955-29-abril-2026-799019-normaatualizada-pe.html",
+    "data": "conferido em 14/12/2026"
+   },
+   {
+    "titulo": "Ato Conjunto RFB/CGIBS 9/2026: sem multa por divergência de interpretação de boa-fé em 2027",
+    "url": "https://pradvogados.com.br/2026/12/08/ato-conjunto-rfb-cgibs-no-9-2026-regulamenta-o-programa-nacional-de-conformidade-tributaria-e-afasta-penalidades-por-divergencias-interpretativas-em-2027/",
+    "data": "08/12/2026"
+   },
+   {
+    "titulo": "Portal Contábeis: cronograma do split payment em 2027 (piloto em março, liberação a partir de agosto)",
+    "url": "https://www.contabeis.com.br/noticias/80411/split-payment-comeca-a-ser-implementado-em-2027-veja-o-cronograma/",
+    "data": "28/10/2026"
+   },
+   {
+    "titulo": "Capital Aberto: CBS e IBS na base do ICMS chegam à Justiça; TJSP suspende decisões a favor dos contribuintes",
+    "url": "https://capitalaberto.com.br/regulacao/2026/12/reforma-tributaria-chega-aos-tribunais-antes-de-2027",
+    "data": "dez/2026"
+   },
+   {
+    "titulo": "ConJur: IBS e CBS não compõem a base do IRPJ e da CSLL no Lucro Presumido (tese, sem posição da Receita)",
+    "url": "https://www.conjur.com.br/2026-jul-18/ibs-e-cbs-nao-compoem-a-base-do-irpj-e-da-csll-no-lucro-presumido/",
+    "data": "18/07/2026"
+   },
+   {
+    "titulo": "Atlas Público: Toffoli pede informações em 5 dias na ADI 8.053 (adiamento da CBS)",
+    "url": "https://atlaspublico.com.br/stf/noticias/toffoli-pede-informacoes-em-cinco-dias-sobre-acao-que-quer-107391",
+    "data": "03/12/2026"
+   },
+   {
+    "titulo": "Times Brasil: CNS aciona o STF contra a cobrança da CBS em janeiro (noventena)",
+    "url": "https://timesbrasil.com.br/brasil/cns-aciona-stf-contra-cobranca-da-cbs-em-janeiro/",
+    "data": "09/12/2026"
+   }
+  ]
+ }
+}
