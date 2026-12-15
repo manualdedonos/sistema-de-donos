@@ -1,56 +1,65 @@
-# Temas específicos: Simples Nacional, split payment e lei complementar
+# Temas específicos: Simples Nacional, split payment, Presumido x Real e o que está em disputa
 
-Leia quando o caso do dono envolver um destes três temas. Aqui só entra o que é conhecido com segurança sobre a estrutura da Reforma. **Alíquotas, prazos, percentuais e detalhes operacionais ficam "a confirmar com o contador e na legislação vigente"**: a regulamentação ainda está saindo, e esta skill não inventa número.
+Leia quando o caso do dono envolver um destes temas. Fatos, datas e fontes em `legislacao-e-cronograma.md` (referência: 14/12/2026). O que vale por segmento está em `segmentos.md`. Antes de concluir, pesquise se houve norma ou decisão nova; sem web, avise o dono e marque "[VERIFICAR]".
 
-Data de redação: 22/10/2026. Antes de concluir, pesquise na internet se houve norma nova. Sem web, avise o dono e marque como "a confirmar".
+## 1. Simples Nacional
 
-## 1. A base legal (o que dá para afirmar)
+O que é certo (LC 214/2025, arts. 41 e 47, § 9º; Resolução CGSN 194/2026):
 
-- **Emenda Constitucional 132/2023**: a emenda que criou a Reforma Tributária do consumo (IBS, CBS e Imposto Seletivo) e definiu a transição.
-- **Lei Complementar 214/2025**: a lei complementar que instituiu o IBS, a CBS e o Imposto Seletivo e detalhou as regras gerais (incidência, créditos, regimes diferenciados e específicos, split payment, cashback, transição).
-- **Comitê Gestor do IBS**: órgão que administra o IBS em nome de estados e municípios. A regulamentação do funcionamento dele foi tratada em projeto de lei complementar próprio; número da lei, status e datas: a confirmar com o contador e na legislação vigente.
-- Regulamentos, atos da Receita Federal e do Comitê Gestor detalham a operação. São eles que costumam mudar prazos e campos de nota. Sempre conferir a versão vigente.
-
-## 2. Simples Nacional
-
-O que é estrutural na Reforma:
-
-- **O Simples Nacional continua existindo.**
-- A empresa do Simples pode **continuar recolhendo tudo dentro do Simples** (no DAS, a guia única) ou **optar por recolher IBS e CBS pelo regime regular**, fora do DAS, mantendo os demais tributos no Simples.
-- Por que isso importa: **quem compra de uma empresa do Simples que ficou 100% no DAS só aproveita como crédito o valor de IBS/CBS efetivamente recolhido dentro do Simples**, que tende a ser menor. Quem vende para empresa (B2B) pode perder competitividade frente a fornecedores que geram crédito cheio.
+- O Simples continua. A empresa escolhe entre **ficar no DAS** (CBS e IBS dentro da guia, no lugar de PIS e Cofins) ou **recolher CBS e IBS pelo regime regular**, por fora (o "Simples híbrido"), mantendo o resto no DAS.
+- **Quem compra de empresa do Simples que ficou no DAS só toma crédito do que foi pago dentro do DAS**: tende a ser pouco. Quem vende pra empresa no regime regular perde competitividade.
+- **Prazos de 2027**: opção de 01/09 a 30/10/2026 (efeito em 01/01/2027, 1º semestre). **Cancelamento de 03/11 a 20/12/2026**, no Portal do Simples, também irretratável. 20/12/2026 é domingo: não conte com prorrogação.
+- **Próxima janela** (2º semestre de 2027): fonte técnica fala em março de 2027 com efeito em 01/07/2027 [VERIFICAR no Portal do Simples].
+- Quem recebeu ressarcimento de crédito no regime regular não volta pro DAS no mesmo ano nem no seguinte (art. 41, § 5º).
+- **MEI**: valor fixo de CBS (R$ 0,994) e IBS (R$ 0,006) por mês em 2027 e 2028, dentro do DAS-MEI.
 
 Como usar no diagnóstico:
 
-- **Vende para consumidor final (B2C)?** O crédito do cliente pesa pouco; ficar 100% no Simples tende a continuar fazendo sentido. Conferir com o contador.
-- **Vende para empresa (B2B), principalmente para empresas no regime regular?** Vale simular os dois caminhos: ficar no DAS (carga menor, crédito menor para o cliente) versus recolher IBS/CBS por fora (mais obrigação e possivelmente mais imposto, mas crédito cheio para o cliente e preço mais competitivo).
-- Na simulação, use cenários e premissas explícitas. Não afirme qual caminho é melhor sem os números do dono e sem a validação do contador.
+- **Vende pra pessoa física?** O crédito do cliente pesa pouco; ficar no DAS tende a continuar fazendo sentido.
+- **Vende pra empresa no regime regular?** Simule os 2 caminhos (o sistema mostra lado a lado): DAS (carga parecida, crédito pequeno pro cliente) x regime regular (CBS cheia com crédito das compras, crédito cheio pro cliente, mais obrigação). Não afirme qual é melhor sem os números do dono e sem o contador.
+- A parte do DAS que é PIS e Cofins (e vira CBS) depende do anexo e da faixa: peça ao contador; se não tiver, estime e marque.
 
-A confirmar com o contador e na legislação vigente: a forma e o prazo da opção, a periodicidade com que ela pode ser trocada, as alíquotas de cada caminho e as regras de crédito em casos específicos.
+## 2. Split payment
 
-## 3. Split payment
+O que é: o imposto é separado na hora do pagamento (Pix, boleto, TED) e vai direto pro Fisco, em vez de passar pelo caixa da empresa e ser recolhido depois (LC 214, arts. 31 a 35).
 
-O que é: um mecanismo de **recolhimento na liquidação do pagamento**. Quando o cliente paga (por exemplo, cartão, Pix ou boleto), a parte correspondente ao IBS e à CBS pode ser separada e enviada direto ao fisco, em vez de passar pelo caixa da empresa e ser recolhida depois.
+Situação em 14/12/2026:
 
-Por que importa para o dono:
+- **Implantação por ato conjunto** da Receita e do Comitê Gestor. Testes técnicos desde 15/10/2026.
+- **Cronograma do setor financeiro (não é norma)**: piloto com grupo restrito a partir de mar/2027 (TEF), maio (TED e Pix estático), julho (boleto e Pix dinâmico); liberação a partir de ago/2027 e out/2027. **Opcional, só entre empresas.** **Cartão e venda pra pessoa física ficam fora.**
+- **Obrigatoriedade sem data oficial.** A previsão antiga de "obrigatório no B2B em 2028" não tem norma: trate como [VERIFICAR].
+- **Até o split existir, o crédito vale pelo destaque correto na nota** (art. 48).
 
-- **Caixa**: o dinheiro do imposto deixa de ficar na conta da empresa até o vencimento da guia. Quem hoje usa esse intervalo como capital de giro sente o aperto.
-- **Preço e conciliação**: o valor que cai na conta passa a ser líquido do imposto separado. Conciliação financeira, maquininha, gateway e ERP precisam estar preparados.
-- **Crédito**: o desenho prevê integração entre o que foi recolhido e o crédito de quem compra.
+No diagnóstico: trate o split como **risco de caixa no B2B a partir do 2º semestre de 2027**, não como imposto a mais. O sistema estima o capital de giro em jogo: débito de CBS nas vendas pra empresa × % recebido por Pix, boleto e TED × dias entre vender e pagar o imposto ÷ 30. Em 2027 a CBS vence no último dia útil do mês seguinte (uns 45 dias).
 
-A confirmar com o contador e na legislação vigente: quando o split payment passa a valer, para quais meios de pagamento e operações e com que cronograma de implantação.
+## 3. Lucro Presumido x Lucro Real em 2027
 
-No diagnóstico: sempre que o dono depender de prazo entre receber e pagar imposto, trate o split payment como risco de caixa a monitorar, com a data marcada como "a confirmar".
+- **A CBS é a mesma nos 2 regimes.** Em 2027 a escolha entre Presumido e Real passa a mudar só o IRPJ e a CSLL. Trocar de regime não foge da CBS.
+- **Presumido:** sai o PIS e a Cofins cumulativos (3,65% do faturamento, sem crédito) e entra a CBS não cumulativa (10,4% + 0,1% de IBS, por fora, sem o ICMS e o ISS na base), com crédito das compras. **Serviço com pouco insumo paga mais**; comércio e indústria com muita compra podem empatar ou pagar menos. Em compensação, o cliente empresa no regime regular, que hoje não recupera nada do PIS e da Cofins de quem está no Presumido, passa a recuperar a CBS: dá pra reajustar e o custo líquido dele ainda cair.
+- **Real:** hoje 9,25% não cumulativo, com crédito restrito ao conceito de insumo. Em 2027 o crédito fica amplo (serviço, marketing, software, quase tudo menos uso pessoal), mas o fornecedor do Simples que fica no DAS passa só o que pagou na guia, quando hoje o Real toma 9,25% cheio sobre a compra dele. No Real, o IR e a CSLL caem junto com o lucro: o sistema desconta isso (34% padrão).
+- **LC 224/2025** (não é Reforma do consumo): desde 2026, presunção 10% maior no Presumido sobre a receita acima de R$ 5 milhões por ano. Confira se a DRE do dono já tem isso.
 
-## 4. Outros pontos da lei complementar que costumam aparecer
+## 4. O que está em disputa (fica fora da conta do sistema)
 
-Só a lógica, sem números:
+| Tema | O que se discute | Hipótese do sistema |
+|---|---|---|
+| ICMS sobre a CBS | Sefaz SP e PR: a CBS e o IBS entram na base do ICMS a partir de 2027. Liminares contra, suspensas pelo TJSP em 09/11/2026. | Entra (conservador). O alívio possível aparece na aba dos 4 Cs. |
+| ISS sobre a CBS | A lei não diz; o ISS é sobre o "preço do serviço" (LC 116/2003, art. 7º). | Entra (conservador). |
+| IRPJ e CSLL do Presumido sobre a CBS | Tese: CBS cobrada por fora e destacada fica fora da receita bruta (DL 1.598/1977, art. 12, § 4º). Sem posição da Receita. | Entra (conservador). |
+| Calendário de 2027 | ADI 8.053 (adiamento) e ação da CNS (noventena) no STF, sem decisão até 14/12/2026. | 01/01/2027 mantido. |
 
-- **Crédito amplo (não cumulatividade)**: a regra geral é tomar crédito do IBS/CBS pago nas compras usadas na atividade, com exceções previstas em lei. Quais itens geram crédito no caso do dono: confirmar com o contador.
-- **Regimes diferenciados**: alguns setores e profissões têm redução de alíquota ou alíquota zero. Lista e percentuais: a confirmar na LC 214/2025 e com o contador.
-- **Regimes específicos**: setores como combustíveis, serviços financeiros, imóveis e outros têm regras próprias. Se o dono for de um deles, não aplique a regra geral; confirmar na legislação.
-- **Cashback**: devolução de parte do IBS/CBS a famílias de baixa renda. Percentuais e operacionalização: a confirmar.
-- **Princípio do destino**: o IBS/CBS vai para o local do consumo, não da origem. Afeta quem vende para outros estados e municípios.
+Quando a discussão pesa no caso (comércio com ICMS alto, serviço no Presumido), diga o valor em jogo e pergunte ao contador se vale ir à Justiça, **de acordo com o perfil de risco do dono**.
+
+## 5. Outros pontos da lei que costumam aparecer
+
+- **Crédito amplo**, menos uso pessoal (art. 57): joias, arte, bebida alcoólica, tabaco, armas, bens e serviços recreativos, esportivos e estéticos, e o que é dado a sócio, administrador, empregado e parentes (imóvel residencial, veículo, combustível, seguro), salvo uso preponderante na atividade.
+- **Redução não estorna crédito** (art. 47, § 10); **alíquota zero mantém** (art. 52); **isenção anula** (art. 51), menos na exportação.
+- **Bar, restaurante e hotel**: o cliente empresa não toma crédito.
+- **Cashback** da CBS pra famílias de baixa renda começa em jan/2027.
+- **Destino**: o IBS vai pro estado e município de quem compra. Pesa em quem vende pra fora do estado.
+- **Compras públicas**: CBS com redutor de 39,7% em 2027 nas compras de órgãos, autarquias e fundações (menos Simples e MEI).
+- **2027 sem multa por erro de boa-fé** em obrigação acessória (Ato Conjunto 9/2026), mas o tributo é devido.
 
 ## Lembrete de fechamento
 
-Toda conclusão tirada deste arquivo é orientação para a conversa com o contador, não decisão pronta. Antes de mudar preço, contrato ou regime, o dono valida com o contador ou tributarista.
+Toda conclusão tirada daqui é **recomendação base** pra conversa com o contador, não decisão pronta. Antes de mudar preço, contrato, regime ou cadastro, o dono valida com o contador ou tributarista, que vai considerar o caso e o perfil de risco dele.

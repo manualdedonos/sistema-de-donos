@@ -1,0 +1,271 @@
+{
+ "negocio": {
+  "nome": "IA de Donos",
+  "segmento": "Serviço B2B: implementação de IA e treinamento pra PMEs",
+  "atividade": "servico",
+  "cidade_uf": "São Paulo, SP",
+  "regime_tributario": "presumido"
+ },
+ "financeiro": {
+  "faturamento_mensal": 1000000,
+  "margem_liquida_pct": 40,
+  "icms_iss_pct": 5,
+  "irpj_csll_pct": 10.68,
+  "prazo_recolhimento_dias": 45
+ },
+ "vendas": {
+  "pct_pf": 0,
+  "clientes_pj": {
+   "real": 20,
+   "presumido": 40,
+   "simples": 40
+  },
+  "contratos_preco_fechado_pct": 25,
+  "pct_recebido_split": 90,
+  "credito_cliente_real_hoje_pct": 0
+ },
+ "compras": {
+  "creditaveis_2027_pct": 8.4,
+  "de_fornecedor_simples_pct": 45,
+  "credito_fornecedor_simples_pct": 2,
+  "icms_iss_nas_compras_pct": 2
+ },
+ "tributos": {
+  "segmento": "servico_b2b",
+  "reducao_pct": 0
+ },
+ "cenarios": {
+  "conservador": {
+   "mult_credito": 0.7,
+   "nota": "Só 5,9% do faturamento gera crédito: dev PJ no MEI, escritório sem nota com CBS, despesa mal cadastrada."
+  },
+  "base": {
+   "mult_credito": 1,
+   "nota": "8,4% do faturamento em compras com crédito: software e IA, marketing, escritório, devs PJ e serviços de terceiros (linhas da DRE da planilha)."
+  },
+  "favoravel": {
+   "mult_credito": 1.2,
+   "nota": "10,1% do faturamento com crédito, puxando mais despesa pra fornecedor do regime regular."
+  }
+ },
+ "estimados": [
+  "vendas.clientes_pj.real",
+  "vendas.clientes_pj.presumido",
+  "vendas.clientes_pj.simples",
+  "vendas.contratos_preco_fechado_pct",
+  "vendas.pct_recebido_split",
+  "vendas.credito_cliente_real_hoje_pct",
+  "compras.creditaveis_2027_pct",
+  "compras.de_fornecedor_simples_pct",
+  "compras.credito_fornecedor_simples_pct",
+  "compras.icms_iss_nas_compras_pct"
+ ],
+ "estrategia": {
+  "resumo_em_uma_frase": "Sem mexer no preço, a CBS custa R$ 48,7 mil a mais por mês e a margem cai de 40% pra 35,1%. A recomendação base é reajustar 6,5% em 01/01/2027, com a CBS destacada: o lucro em R$ fica igual e o cliente no Presumido e no Real paga 3,1% menos depois do crédito. Antes disso, cláusula de reequilíbrio nos contratos que passam da virada.",
+  "preco_2027": "Recomendação base: reajuste de 6,5% na tabela a partir de 01/01/2027 pra manter o lucro de R$ 400 mil por mês. Manter os 40% de margem pediria 13,8%, e o cliente do Simples (40% da carteira, estimado) sentiria tudo. Na proposta, preço sem imposto e CBS destacada. Quanto do reajuste repassar, e pra qual cliente, é decisão sua com o contador, de acordo com o risco de perder cliente que você aceita correr."
+ },
+ "textos": {
+  "recomendacao_base": "Este sistema é uma <b>recomendação base</b>, feita por IA com os números da planilha e a lei conferida em 14/12/2026. O reajuste de 6,5% é um ponto de partida, não uma decisão. <b>Valide preço, contrato e cadastro com o seu contador</b>: ele vai olhar as notas, a classificação de cada serviço e, principalmente, o <b>seu perfil de risco</b>, quanto de margem e de cliente você aceita arriscar e quanta discussão com o Fisco topa ter.",
+  "diagnostico": [
+   "<b>Carga.</b> Hoje vocês pagam PIS e Cofins cumulativos de 3,65% no Lucro Presumido: R$ 36,5 mil por mês. Em 2027 entra a CBS de 10,4% mais 0,1% de IBS em teste, por fora do preço e calculada sem o ISS. O débito vai a R$ 90,3 mil e o crédito das compras abate só R$ 5,1 mil, porque serviço tem pouco insumo. O imposto sobre a venda vai a R$ 85,2 mil: R$ 48,7 mil a mais por mês, 4,9% do preço. Sem reajuste, a margem cai de 40% pra 35,1%.",
+   "<b>Crédito.</b> É aqui que está a saída. 100% da venda é pra empresa. O cliente no Presumido e no Real hoje não recupera nada do PIS e da Cofins de uma consultoria; em 2027 recupera 9% do que paga a vocês. Com o reajuste de 6,5%, o custo líquido dele cai 3,1%. O cliente do Simples (40% da carteira, estimado) não toma crédito e sente o reajuste inteiro: com ele a conversa é caso a caso.",
+   "<b>Contrato e caixa.</b> 25% do faturamento (estimado) está em proposta de preço fechado que passa de 01/01/2027. Sem cláusula, são R$ 12,2 mil por mês de margem em risco. No caixa, a CBS vence no último dia útil do mês seguinte; quando o split payment pegar o B2B (piloto opcional em 2027, sem data de obrigatoriedade), até R$ 121,9 mil deixam de ficar na conta entre receber e recolher.",
+   "<b>Pode melhorar.</b> Duas discussões ainda abertas não entram na conta: o ISS sobre a CBS e o IRPJ e a CSLL do Presumido sobre a CBS. Se as duas forem resolvidas a favor do contribuinte, vocês pagam até R$ 14,2 mil a menos por mês. O sistema não conta com isso."
+  ],
+  "cs": {
+   "carga": "Peça ao contador a conta da CBS com as notas de 2026 e confirme que treinamento e implementação de IA ficam na alíquota cheia (curso livre não está no Anexo II).",
+   "credito": "Separe a carteira por regime do cliente. Pro Presumido e pro Real, reajuste com a CBS destacada e mostre que o custo líquido cai 3,1%. Pro Simples, negocie: parte do reajuste vira escopo ou prazo.",
+   "contrato": "Cláusula de reequilíbrio em toda proposta nova a partir de agora e aditivo nos projetos que atravessam 01/01/2027.",
+   "caixa": "Faça o caixa de 2027 com a CBS saindo no último dia útil do mês seguinte e reserve R$ 122 mil pro dia em que o split pegar o B2B."
+  },
+  "riscos": [
+   {
+    "nivel": "critico",
+    "titulo": "Margem cai 4,9 pontos se nada mudar",
+    "texto": "R$ 48,7 mil por mês, R$ 584,6 mil por ano, saem do lucro se o preço ficar igual em 01/01/2027."
+   },
+   {
+    "nivel": "alto",
+    "titulo": "Proposta de preço fechado sem cláusula",
+    "texto": "R$ 12,2 mil por mês de margem em risco nos projetos que passam da virada, até renegociar."
+   },
+   {
+    "nivel": "alto",
+    "titulo": "Cliente do Simples sente o reajuste inteiro",
+    "texto": "Ele não toma crédito de CBS. Com 40% da carteira no Simples (estimado), é o cliente com mais chance de cancelar."
+   },
+   {
+    "nivel": "moderado",
+    "titulo": "Calendário ainda em disputa no STF",
+    "texto": "ADI 8.053 (adiamento) e a ação da CNS (noventena) estão sem decisão até 14/12/2026. A Receita mantém 01/01/2027."
+   },
+   {
+    "nivel": "oportunidade",
+    "titulo": "Cliente empresa no regime regular fica mais barato",
+    "texto": "Com 6,5% de reajuste, o custo líquido do cliente no Presumido e no Real cai 3,1%. Dá pra usar na renovação."
+   },
+   {
+    "nivel": "oportunidade",
+    "titulo": "Até R$ 14,2 mil por mês em discussões abertas",
+    "texto": "ISS e IRPJ e CSLL do Presumido calculados sem a CBS. Fica fora da conta até a lei ou a Justiça resolverem."
+   }
+  ],
+  "plano": {
+   "agora": [
+    {
+     "acao": "Levar este sistema ao contador e validar as premissas marcadas como estimadas, o reajuste e o seu perfil de risco",
+     "quem": "Sócios e contador",
+     "quando": "até 18/12/2026"
+    },
+    {
+     "acao": "Mandar aditivo com cláusula de reequilíbrio tributário pros projetos que atravessam 01/01/2027",
+     "quem": "Sócio comercial e advogado",
+     "quando": "até 23/12/2026"
+    },
+    {
+     "acao": "Fechar a tabela de 2027 com a CBS destacada e o reajuste decidido com o contador",
+     "quem": "Sócios",
+     "quando": "até 30/12/2026"
+    },
+    {
+     "acao": "Conferir no emissor de NFS-e que o serviço sai com CBS e IBS de teste em 01/01/2027",
+     "quem": "Financeiro",
+     "quando": "até 30/12/2026"
+    },
+    {
+     "acao": "Conferir se o STF decidiu a ADI 8.053 ou a ação da CNS antes de mandar o aviso de reajuste",
+     "quem": "Contador",
+     "quando": "até 30/12/2026"
+    }
+   ],
+   "proximos_90_dias": [
+    {
+     "acao": "Colocar a cláusula de reequilíbrio no modelo de proposta e de contrato",
+     "quem": "Comercial",
+     "quando": "jan/2027"
+    },
+    {
+     "acao": "Separar a carteira por regime do cliente e renovar com o custo líquido de cada um na mão",
+     "quem": "Comercial",
+     "quando": "até mar/2027"
+    },
+    {
+     "acao": "Pedir aos devs PJ e fornecedores o regime de 2027 e nota com CBS destacada",
+     "quem": "Financeiro",
+     "quando": "até fev/2027"
+    },
+    {
+     "acao": "Fechar janeiro e comparar o imposto real com este sistema",
+     "quem": "Financeiro e contador",
+     "quando": "fev/2027"
+    }
+   ],
+   "antes_de_cada_fase": [
+    {
+     "acao": "Antes do piloto do split (mar a out/2027): falar com o banco e a plataforma de cobrança e reservar o capital de giro",
+     "quem": "Financeiro",
+     "quando": "fev/2027"
+    },
+    {
+     "acao": "Antes de 2028: refazer o preço com a CBS que o Senado fixar pra 2028",
+     "quem": "Sócios e contador",
+     "quando": "out/2027"
+    },
+    {
+     "acao": "Antes de 2029: refazer a conta com o IBS entrando no lugar do ISS, quando a alíquota do IBS sair",
+     "quem": "Contador",
+     "quando": "2028"
+    },
+    {
+     "acao": "Antes de 2033: revisar todos os contratos longos pro modelo completo",
+     "quem": "Advogado",
+     "quando": "2032"
+    }
+   ]
+  },
+  "monitorar": [
+   "STF: ADI 8.053 (adiamento da CBS) e a ação da CNS (noventena), as 2 sem decisão até 14/12/2026.",
+   "ISS e IRPJ e CSLL do Presumido sobre a CBS: até R$ 14,2 mil por mês em jogo.",
+   "Cronograma oficial do split payment (hoje é cronograma do setor financeiro, não norma).",
+   "Atos conjuntos da Receita e do Comitê Gestor que saem até o fim de dezembro de 2026."
+  ],
+  "perguntas_contador": [
+   "O sistema estima a CBS de 2027 em R$ 85,2 mil por mês contra R$ 36,5 mil de PIS e Cofins hoje. Você chega no mesmo número com as nossas notas de 2026?",
+   "Implementação de IA e treinamento corporativo ficam mesmo na alíquota cheia, sem a redução de 60% da educação?",
+   "Quais despesas nossas geram crédito de CBS? O sistema usou 8,4% do faturamento (software, marketing, escritório, devs PJ e serviços).",
+   "Os devs PJ e os fornecedores do Simples passam quanto de crédito? O sistema usou 2% da compra.",
+   "Reajuste de 6,5% (manter o lucro) ou de 13,8% (manter a margem): qual faz sentido pro nosso caixa e pro risco de perder cliente do Simples?",
+   "Como a NFS-e vai sair em 01/01/2027: preço sem imposto e CBS destacada? O emissor já está pronto?",
+   "Vale discutir o ISS e o IRPJ e a CSLL do Presumido sobre a CBS (até R$ 14,2 mil por mês), ou o risco não compensa pra nós?",
+   "A LC 224/2025 aumentou a presunção do Presumido acima de R$ 5 milhões por ano. A nossa DRE já considera isso?"
+  ],
+  "clausula_reequilibrio": "<b>Cláusula X. Reequilíbrio tributário.</b> Os preços deste contrato foram fixados considerando os tributos vigentes na data da assinatura, inclusive PIS e Cofins. Se houver criação, extinção ou alteração de tributo, alíquota, base de cálculo ou regime de apuração que afete o custo da prestação dos serviços, inclusive a substituição de PIS e Cofins pela Contribuição sobre Bens e Serviços (CBS) e pelo Imposto sobre Bens e Serviços (IBS) prevista na Emenda Constitucional 132/2023 e na Lei Complementar 214/2025, os preços serão revistos para restabelecer o equilíbrio econômico-financeiro original, para mais ou para menos.\n\n<b>Parágrafo 1º.</b> A partir de 01/01/2027, os preços serão expressos sem CBS e IBS, que serão destacados no documento fiscal e acrescidos ao valor, nas alíquotas vigentes na data de cada fato gerador.\n\n<b>Parágrafo 2º.</b> A parte que pedir a revisão enviará à outra, por escrito, o cálculo do impacto e a norma que o causou. O novo preço vale a partir do mês seguinte ao pedido ou da vigência da norma, o que vier depois.\n\n<b>Parágrafo 3º.</b> Se as partes não chegarem a acordo em 30 dias, qualquer uma pode rescindir o contrato sem multa, com aviso prévio de 30 dias, pagos os serviços já prestados.",
+  "pontos_a_confirmar": [
+   "[VERIFICAR] STF: ADI 8.053 (CNA, CNC e CNT, relator Dias Toffoli) e a ação da CNS de 09/12/2026 pedem adiamento ou noventena. Sem decisão até 14/12/2026.",
+   "[VERIFICAR] ISS sobre a CBS: a lei não diz. O sistema supõe que sim (conservador).",
+   "[VERIFICAR] IRPJ e CSLL do Presumido sobre a CBS: há tese de que a CBS fica fora da receita bruta (DL 1.598/1977, art. 12, § 4º), sem posição da Receita. O sistema supõe que entra (conservador).",
+   "[VERIFICAR] Carteira por regime do cliente (40% Simples, 40% Presumido, 20% Real) e 25% em preço fechado: estimados, não estão na planilha.",
+   "[VERIFICAR] Crédito de PIS e Cofins que o cliente no Real toma hoje: o sistema usou 0, porque consultoria e treinamento raramente entram como insumo.",
+   "[VERIFICAR] Split payment: o cronograma de 2027 é do setor financeiro, não norma. Obrigatoriedade sem data."
+  ],
+  "premissas": [
+   "Empresa fictícia da planilha oficial da aula (Manual de IA Nº 35). DRE, faturamento, margem, regime, ISS e IRPJ/CSLL vêm da planilha.",
+   "Compras com crédito (8,4%) somam as linhas da DRE: software e IA 2,5%, devs PJ 3,2%, marketing 1,5%, escritório 0,8% e outras 0,4%. A classificação é estimada.",
+   "Carteira por regime, contratos de preço fechado, recebimento por Pix e boleto, fornecedores do Simples e crédito do cliente no Real são estimativas.",
+   "Mesmo volume de venda e fornecedores mantendo o preço final. ISS e IRPJ/CSLL do Presumido seguem na mesma % do que o cliente paga.",
+   "Não considera a LC 224/2025 (presunção maior acima de R$ 5 milhões por ano): a DRE da planilha usa 32% cheio."
+  ],
+  "fontes": [
+   {
+    "titulo": "Agência Senado: Senado fixa em 10,5% a alíquota de referência da CBS pra 2027 (PRS 76/2026)",
+    "url": "https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027",
+    "data": "09/12/2026"
+   },
+   {
+    "titulo": "Resolução do Senado nº 61/2026 (DOU de 11/12/2026): CBS de 10,5% e redutor de 39,7% nas compras públicas",
+    "url": "https://portaldori.com.br/2026/12/14/senado-fixa-em-105-a-aliquota-de-referencia-da-cbs-para-2027-e-em-397-o-redutor-das-compras-publicas/",
+    "data": "14/12/2026"
+   },
+   {
+    "titulo": "LC 214/2025, texto atualizado com a LC 227/2026 (Câmara dos Deputados): arts. 12, 47 a 52, 127 a 130, 344 e 347",
+    "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.pdf",
+    "data": "conferido em 14/12/2026"
+   },
+   {
+    "titulo": "Regulamento da CBS (Decreto 12.955/2026, atualizado pelo Decreto 13.194/2026): vencimento no último dia útil do mês seguinte (art. 45)",
+    "url": "https://www2.camara.leg.br/legin/fed/decret/2026/decreto-12955-29-abril-2026-799019-normaatualizada-pe.html",
+    "data": "conferido em 14/12/2026"
+   },
+   {
+    "titulo": "Ato Conjunto RFB/CGIBS 9/2026: sem multa por divergência de interpretação de boa-fé em 2027",
+    "url": "https://pradvogados.com.br/2026/12/08/ato-conjunto-rfb-cgibs-no-9-2026-regulamenta-o-programa-nacional-de-conformidade-tributaria-e-afasta-penalidades-por-divergencias-interpretativas-em-2027/",
+    "data": "08/12/2026"
+   },
+   {
+    "titulo": "Portal Contábeis: cronograma do split payment em 2027 (piloto em março, liberação a partir de agosto)",
+    "url": "https://www.contabeis.com.br/noticias/80411/split-payment-comeca-a-ser-implementado-em-2027-veja-o-cronograma/",
+    "data": "28/10/2026"
+   },
+   {
+    "titulo": "Capital Aberto: CBS e IBS na base do ICMS chegam à Justiça; TJSP suspende decisões a favor dos contribuintes",
+    "url": "https://capitalaberto.com.br/regulacao/2026/12/reforma-tributaria-chega-aos-tribunais-antes-de-2027",
+    "data": "dez/2026"
+   },
+   {
+    "titulo": "ConJur: IBS e CBS não compõem a base do IRPJ e da CSLL no Lucro Presumido (tese, sem posição da Receita)",
+    "url": "https://www.conjur.com.br/2026-jul-18/ibs-e-cbs-nao-compoem-a-base-do-irpj-e-da-csll-no-lucro-presumido/",
+    "data": "18/07/2026"
+   },
+   {
+    "titulo": "Atlas Público: Toffoli pede informações em 5 dias na ADI 8.053 (adiamento da CBS)",
+    "url": "https://atlaspublico.com.br/stf/noticias/toffoli-pede-informacoes-em-cinco-dias-sobre-acao-que-quer-107391",
+    "data": "03/12/2026"
+   },
+   {
+    "titulo": "Times Brasil: CNS aciona o STF contra a cobrança da CBS em janeiro (noventena)",
+    "url": "https://timesbrasil.com.br/brasil/cns-aciona-stf-contra-cobranca-da-cbs-em-janeiro/",
+    "data": "09/12/2026"
+   }
+  ]
+ }
+}
