@@ -2,6 +2,8 @@
 // mudar um texto, um passo ou uma skill é mexer só neste arquivo.
 
 export const MARKETPLACE = "manualdedonos/sistema-de-donos";
+// O que o botão Copiar entrega: com https://, porque sem ele o campo do app trava.
+export const MARKETPLACE_URL = "https://github.com/manualdedonos/sistema-de-donos";
 export const URL_CLAUDE = "https://claude.ai";
 export const FRASE_TESTE = "testar o sistema de donos";
 
