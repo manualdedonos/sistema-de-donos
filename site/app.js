@@ -1,7 +1,7 @@
 // Tela do guia: desenha o estado e repassa cliques para a jornada.
 // Nenhuma regra mora aqui; se for preciso perguntar "isso pode?", a resposta está em jornada.js.
 
-import { PASSOS, PLANOS, SKILLS, AREAS, PROBLEMAS, MENUS, URL_CLAUDE, MARKETPLACE } from "./conteudo.js";
+import { PASSOS, PLANOS, SKILLS, AREAS, PROBLEMAS, MENUS, URL_CLAUDE, MARKETPLACE, MARKETPLACE_URL } from "./conteudo.js";
 import {
   estadoInicial,
   escolherPlano,
@@ -42,11 +42,11 @@ function situacaoDoPasso(passoId) {
 
 const asterisco = '<svg aria-hidden="true"><use href="#asterisco"/></svg>';
 
-function blocoCopiar(conteudo, { endereco = false } = {}) {
+function blocoCopiar(conteudo, { endereco = false, valor = conteudo } = {}) {
   return `
     <div class="copiar${endereco ? " copiar-endereco" : ""}">
       <code>${escapar(conteudo)}</code>
-      <button type="button" class="botao botao-copiar" data-copiar="${escapar(conteudo)}">Copiar</button>
+      <button type="button" class="botao botao-copiar" data-copiar="${escapar(valor)}">Copiar</button>
     </div>`;
 }
 
@@ -71,7 +71,7 @@ function listaDeAcoes(acoes, menus, idioma) {
     (a) => `
       <li class="acao">
         <p>${comNegrito(texto(a.texto, menus))}</p>
-        ${a.copiar ? blocoCopiar(a.copiar, { endereco: a.copiar === MARKETPLACE }) : ""}
+        ${a.copiar ? blocoCopiar(a.copiar, { endereco: a.copiar === MARKETPLACE, valor: a.copiar === MARKETPLACE ? MARKETPLACE_URL : a.copiar }) : ""}
         ${a.imagem ? figuraDoPrint(a.imagem, idioma) : ""}
       </li>`
   ).join("");
