@@ -54,10 +54,10 @@ Depois da 5ª, uma mensagem de confirmação com os números e o que foi estimad
 
 ## 3. Pesquise o que mudou antes de calcular
 
-A Reforma ainda está em regulamentação e o calendário está em disputa. **Antes de calcular, pesquise na internet** o que mudou desde a data de referência de `references/legislacao-e-cronograma.md` (14/12/2026). No mínimo:
+A Reforma ainda está em regulamentação e o calendário está em disputa. **Antes de calcular, pesquise na internet** o que mudou desde a data de referência de `references/legislacao-e-cronograma.md` (16/12/2026). No mínimo:
 
 - alíquota da CBS do ano (resolução do Senado; 2027: 10,5%, Resolução 61/2026) e o IBS de teste;
-- **STF: ADI 8.053** (adiamento) e a **ação da CNS** (noventena): houve decisão?
+- **STF: ADI 8.053** (adiamento) e a **ação da CNS** (noventena): liminares negadas em 16/12/2026; o plenário confirmou?
 - calendário oficial do split payment;
 - prazos do Simples (cancelamento do regime regular até 20/12/2026; próxima janela);
 - ICMS e ISS sobre a CBS e receita do Presumido sem a CBS: saiu lei ou decisão?
@@ -65,7 +65,7 @@ A Reforma ainda está em regulamentação e o calendário está em disputa. **An
 
 Prioridade: **legislação oficial > Senado, Receita Federal, Comitê Gestor do IBS, Portal do Simples > fontes técnicas confiáveis.** Se algo mudou, atualize `regras` e `linha_do_tempo` no JSON e cite a fonte em `textos.fontes`.
 
-**Sem pesquisa na web:** avise o dono logo no começo, diga que vai usar a legislação de `references/legislacao-e-cronograma.md` com data de 14/12/2026 e marque como "[VERIFICAR]" tudo o que depende de alíquota, prazo ou decisão posterior.
+**Sem pesquisa na web:** avise o dono logo no começo, diga que vai usar a legislação de `references/legislacao-e-cronograma.md` com data de 16/12/2026 e marque como "[VERIFICAR]" tudo o que depende de alíquota, prazo ou decisão posterior.
 
 **Nunca invente alíquota, regra, data, benefício ou número de lei.** Separe: regra confirmada · interpretação · hipótese usada · pendente de regulamentação. O que não conseguir confirmar vira "[VERIFICAR]" em `pontos_a_confirmar`.
 

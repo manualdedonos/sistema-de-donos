@@ -1,6 +1,6 @@
 # Temas específicos: Simples Nacional, split payment, Presumido x Real e o que está em disputa
 
-Leia quando o caso do dono envolver um destes temas. Fatos, datas e fontes em `legislacao-e-cronograma.md` (referência: 14/12/2026). O que vale por segmento está em `segmentos.md`. Antes de concluir, pesquise se houve norma ou decisão nova; sem web, avise o dono e marque "[VERIFICAR]".
+Leia quando o caso do dono envolver um destes temas. Fatos, datas e fontes em `legislacao-e-cronograma.md` (referência: 16/12/2026). O que vale por segmento está em `segmentos.md`. Antes de concluir, pesquise se houve norma ou decisão nova; sem web, avise o dono e marque "[VERIFICAR]".
 
 ## 1. Simples Nacional
 
@@ -46,7 +46,7 @@ No diagnóstico: trate o split como **risco de caixa no B2B a partir do 2º seme
 | ICMS sobre a CBS | Sefaz SP e PR: a CBS e o IBS entram na base do ICMS a partir de 2027. Liminares contra, suspensas pelo TJSP em 09/11/2026. | Entra (conservador). O alívio possível aparece na aba dos 4 Cs. |
 | ISS sobre a CBS | A lei não diz; o ISS é sobre o "preço do serviço" (LC 116/2003, art. 7º). | Entra (conservador). |
 | IRPJ e CSLL do Presumido sobre a CBS | Tese: CBS cobrada por fora e destacada fica fora da receita bruta (DL 1.598/1977, art. 12, § 4º). Sem posição da Receita. | Entra (conservador). |
-| Calendário de 2027 | ADI 8.053 (adiamento) e ação da CNS (noventena) no STF, sem decisão até 14/12/2026. | 01/01/2027 mantido. |
+| Calendário de 2027 | Liminares de adiamento (ADI 8.053) e de noventena (CNS) negadas pelo STF em 16/12/2026; falta o plenário. | 01/01/2027 mantido. |
 
 Quando a discussão pesa no caso (comércio com ICMS alto, serviço no Presumido), diga o valor em jogo e pergunte ao contador se vale ir à Justiça, **de acordo com o perfil de risco do dono**.
 
