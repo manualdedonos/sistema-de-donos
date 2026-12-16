@@ -1,6 +1,6 @@
 # Legislação e cronograma da Reforma Tributária do consumo
 
-**Data de referência: 14/12/2026.** Antes de calcular, pesquise na internet o que mudou depois desta data (no mínimo: decisão do STF, resolução do Senado de 2028, atos conjuntos da Receita e do Comitê Gestor, Simples, split payment). Sem pesquisa na web, diga ao dono que os fatos valem até 14/12/2026 e marque o resto como "[VERIFICAR]".
+**Data de referência: 16/12/2026.** Antes de calcular, pesquise na internet o que mudou depois desta data (no mínimo: decisão do STF, resolução do Senado de 2028, atos conjuntos da Receita e do Comitê Gestor, Simples, split payment). Sem pesquisa na web, diga ao dono que os fatos valem até 16/12/2026 e marque o resto como "[VERIFICAR]".
 
 Legenda: **[VERIFICADO]** conferido em fonte primária ou em mais de uma fonte séria, com data · **[DEDUZIDO]** leitura da lei feita aqui, sem norma ou posição oficial que confirme · **[VERIFICAR]** previsão, fonte só técnica ou ainda sem regulamentação · **[DESCONHECIDO]** não existe resposta pública na data.
 
@@ -101,20 +101,21 @@ Ainda em 2026, a Receita anunciou cerca de 30 atos conjuntos até o fim do ano (
 
 - **ADI 8.053** (CNA, CNC e CNT), ajuizada em 25/11/2026, relator Dias Toffoli. Pede manter em 2027 a sistemática de teste de 2026, ou cobrar só 90 dias depois das normas que faltam e da resolução do Senado, ou um ano sem multa. Em 02/12/2026 o relator pediu informações em 5 dias corridos (Congresso, Fazenda, Receita, CGIBS) e depois 3 dias pra AGU e 3 pra PGR, **sem analisar a cautelar**. [VERIFICADO] Atlas Público, Correio Braziliense, Capital Aberto
 - **Ação da CNS** (Confederação Nacional de Serviços), protocolada em 09/12/2026 com pedido de cautelar: quer respeitar a noventena (CF, art. 195, § 6º) entre a resolução do Senado e a cobrança, o que jogaria a CBS de 01/01/2027 pra frente. Pediu distribuição ao ministro Toffoli. [VERIFICADO] Times Brasil
-- **Até 14/12/2026 não há decisão conhecida em nenhuma das 2.** A Receita mantém 01/01/2027. [VERIFICADO até a data] · [VERIFICAR] antes de cada decisão de preço
+- **Em 16/12/2026 o ministro Toffoli negou as liminares das 2 ações** (ADI 8.053 e ação da CNS): o cronograma fica mantido e a CBS começa em 01/01/2027. A decisão vai ao plenário virtual do STF, em sessão extraordinária ainda sem data. [VERIFICADO] Agência Brasil, Exame, Gazeta do Povo (16/12/2026) · [VERIFICAR] se o plenário confirmou
 
-## 11. Novidades de 01/12 a 14/12/2026
+## 11. Novidades de 01/12 a 16/12/2026
 
 - 01/12: Ato Conjunto RFB/CGIBS 9/2026 (sem multa por divergência de boa-fé em 2027).
 - 02/12: Decreto 13.194/2026 e Resolução CGIBS 23/2026 revisam os regulamentos da CBS e do IBS. Toffoli pede informações na ADI 8.053.
 - 07/12: Receita anuncia cerca de 30 atos conjuntos até o fim do ano.
 - 09/12: Senado aprova a CBS de 10,5% e o redutor de 39,7%. Câmara aprova as regras do Imposto Seletivo de 2027. CNS entra no STF pedindo a noventena. Ato Conjunto 12/2026 (documentos fiscais).
 - 11/12: Resolução do Senado 61/2026 publicada no DOU, em vigor.
+- 16/12: Toffoli nega as liminares de adiamento (ADI 8.053 e ação da CNS) e leva o caso ao plenário virtual.
 - 15/12/2026: prazo das cooperativas pra opção pelo regime específico de 2027 (prorrogado por decisão judicial, segundo a Receita e o CGIBS). [VERIFICAR] fonte única (Mix Vale, 12/12)
 
 ## 12. O que ainda não se sabe (marque como [VERIFICAR] no sistema)
 
-- Decisão do STF (ADI 8.053 e ação da CNS).
+- Voto do plenário do STF sobre as liminares negadas em 16/12/2026 (ADI 8.053 e ação da CNS).
 - Se o ICMS e o ISS incidem sobre a CBS e o IBS; se a receita bruta do Presumido inclui a CBS.
 - Data oficial do split payment e da obrigatoriedade.
 - Alíquota da CBS de 2028 e alíquotas do IBS de 2029 em diante.
@@ -138,6 +139,7 @@ Ainda em 2026, a Receita anunciou cerca de 30 atos conjuntos até o fim do ano (
 - ICMS sobre CBS (Capital Aberto, dez/2026): https://capitalaberto.com.br/regulacao/2026/12/reforma-tributaria-chega-aos-tribunais-antes-de-2027
 - ICMS sobre CBS (Jettax): https://www.jettax.com.br/blog/ibs-e-cbs-na-base-do-icms-em-2027-o-que-muda-do-cadastro-ao-preco/
 - IRPJ e CSLL do Presumido (ConJur, 18/07/2026): https://www.conjur.com.br/2026-jul-18/ibs-e-cbs-nao-compoem-a-base-do-irpj-e-da-csll-no-lucro-presumido/
+- STF nega a liminar (Agência Brasil, 16/12/2026): https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/toffoli-nega-liminar-para-adiar-implementacao-de-reforma-tributaria
 - ADI 8.053 (Atlas Público, 03/12/2026): https://atlaspublico.com.br/stf/noticias/toffoli-pede-informacoes-em-cinco-dias-sobre-acao-que-quer-107391
 - Ação da CNS (Times Brasil, 09/12/2026): https://timesbrasil.com.br/brasil/cns-aciona-stf-contra-cobranca-da-cbs-em-janeiro/
 - Imposto Seletivo (Agência Câmara, 05/11/2026): https://www.camara.leg.br/noticias/1316363-medida-provisoria-regulamenta-o-imposto-seletivo-para-2027

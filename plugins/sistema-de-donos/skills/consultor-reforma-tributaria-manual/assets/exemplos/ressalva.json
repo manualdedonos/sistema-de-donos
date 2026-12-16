@@ -84,8 +84,8 @@
    },
    {
     "nivel": "moderado",
-    "titulo": "Calendário ainda em disputa no STF",
-    "texto": "ADI 8.053 e a ação da CNS estão sem decisão até 14/12/2026. A Receita mantém 01/01/2027."
+    "titulo": "Calendário mantido; falta o plenário do STF",
+    "texto": "Em 16/12/2026 o STF negou a liminar de adiamento (ADI 8.053 e ação da CNS). O plenário ainda vota, sem data. A CBS começa em 01/01/2027."
    },
    {
     "nivel": "oportunidade",
@@ -111,7 +111,7 @@
      "quando": "até 23/12/2026"
     },
     {
-     "acao": "Conferir se o STF decidiu a ADI 8.053 ou a ação da CNS antes de mexer no preço",
+     "acao": "Acompanhar o plenário do STF sobre a ADI 8.053 (a liminar de adiamento foi negada em 16/12)",
      "quem": "Contador",
      "quando": "até 30/12/2026"
     }
@@ -178,7 +178,7 @@
   ],
   "clausula_reequilibrio": "<b>Cláusula X. Reequilíbrio tributário.</b> Os preços deste contrato de fornecimento foram fixados considerando os tributos vigentes na data da assinatura. Se houver criação, extinção ou alteração de tributo, alíquota, base de cálculo ou regime de apuração que afete o preço das mercadorias, inclusive a substituição de PIS e Cofins pela Contribuição sobre Bens e Serviços (CBS) e pelo Imposto sobre Bens e Serviços (IBS) prevista na Emenda Constitucional 132/2023 e na Lei Complementar 214/2025, os preços serão revistos para restabelecer o equilíbrio econômico-financeiro original, para mais ou para menos.\n\n<b>Parágrafo 1º.</b> A partir de 01/01/2027, o fornecedor emitirá nota fiscal com CBS e IBS destacados, nas alíquotas vigentes na data de cada fato gerador, e informará por escrito qualquer mudança de regime (Simples Nacional, regime regular) com 30 dias de antecedência.\n\n<b>Parágrafo 2º.</b> Se o fornecedor deixar de destacar a CBS e o IBS ou mudar de regime de forma que reduza o crédito do comprador, as partes renegociarão o preço em até 30 dias.\n\n<b>Parágrafo 3º.</b> Se as partes não chegarem a acordo em 30 dias, qualquer uma pode encerrar o fornecimento sem multa, pagos os pedidos já entregues.",
   "pontos_a_confirmar": [
-   "[VERIFICAR] STF: ADI 8.053 (CNA, CNC e CNT) e a ação da CNS de 09/12/2026. Sem decisão até 14/12/2026.",
+   "[VERIFICAR] STF: o plenário ainda vota a liminar negada em 16/12/2026 (ADI 8.053 e ação da CNS).",
    "[VERIFICAR] ICMS sobre a CBS: São Paulo e Paraná dizem que entra; há liminares contra, suspensas pelo TJSP em 09/11/2026. O sistema supõe que entra (conservador).",
    "[VERIFICAR] IRPJ e CSLL do Presumido sobre a CBS: tese de que fica fora da receita bruta, sem posição da Receita. O sistema supõe que entra.",
    "[VERIFICAR] Compras com crédito (42,5%), fornecedor do Simples (35%), crédito que ele passa (2%) e ICMS dentro das compras (10%): estimados a partir da DRE.",
@@ -232,9 +232,9 @@
     "data": "18/07/2026"
    },
    {
-    "titulo": "Atlas Público: Toffoli pede informações em 5 dias na ADI 8.053 (adiamento da CBS)",
-    "url": "https://atlaspublico.com.br/stf/noticias/toffoli-pede-informacoes-em-cinco-dias-sobre-acao-que-quer-107391",
-    "data": "03/12/2026"
+    "titulo": "Agência Brasil: Toffoli nega liminar para adiar a reforma tributária",
+    "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/toffoli-nega-liminar-para-adiar-implementacao-de-reforma-tributaria",
+    "data": "16/12/2026"
    },
    {
     "titulo": "Times Brasil: CNS aciona o STF contra a cobrança da CBS em janeiro (noventena)",
